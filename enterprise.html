@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111114">
+<title>企业版与品牌合作方案 · Crazy Friday.</title>
+<meta name="description" content="小红书AI运营工作台企业版与品牌合作方案：零售年卡 499/年，企业版按席位 39,800 起，品牌授权 128,000 起（独立部署）。平台负责零售与交付，合作方负责企业客户；调价提前在后台通知；数据只存客户本机。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#ff2442; --red2:#e01b36; --gold:#f2b84b;
+  --ink:#111114; --ink2:#3c3c46; --mut:#8b8b96; --line:#ececf0;
+  --bg:#ffffff; --soft:#f7f7f9;
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.65;font-size:15px}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
+.brand i{color:var(--red);font-style:normal}
+.top-nav{display:flex;gap:16px;align-items:center;font-size:12.5px;font-weight:700}
+.top-nav a{text-decoration:none;color:var(--ink2)}
+.top-nav a:hover{color:var(--red)}
+.top-nav .mini{background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px}
+.top-nav .mini:hover{background:var(--red);color:#fff}
+@media(max-width:640px){.top-nav a:not(.mini){display:none}}
+
+.hero{background:
+  radial-gradient(circle at 88% 8%,rgba(255,36,66,.45),transparent 50%),
+  radial-gradient(circle at 12% 92%,rgba(242,184,75,.16),transparent 46%),
+  #111114;color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding:60px 22px 52px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.4px;
+  color:#ffd9a0;background:rgba(242,184,75,.12);border:1px solid rgba(242,184,75,.35);border-radius:999px;padding:5px 14px}
+.badge b{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+.hero h1{font-size:40px;line-height:1.24;font-weight:900;letter-spacing:-1.2px;margin:20px 0 0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{font-size:15.5px;color:#c9c9d2;margin-top:16px;max-width:660px}
+.hero .sub b{color:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:12px;
+  font-size:14px;font-weight:800;text-decoration:none;transition:.16s}
+.btn.primary{background:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red2)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:620px}
+.stat{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04)}
+.stat b{display:block;font-size:25px;font-weight:900;letter-spacing:-.5px;line-height:1.15}
+.stat span{font-size:11.5px;color:#a3a3b0}
+
+.pathbar{background:linear-gradient(90deg,#fff5f6,#fffaf0);border-bottom:1px solid #ffe0e5}
+.pathbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px}
+.pathbar .pt{font-size:13px;color:var(--ink2);line-height:1.65}
+.pathbar .pt b{color:var(--red);font-weight:900}
+.pathbar a{flex:0 0 auto;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:10px;
+  font-size:13px;font-weight:900;color:#fff;background:var(--ink);text-decoration:none;white-space:nowrap}
+.pathbar a:hover{background:var(--red)}
+
+section{padding:52px 0}
+.sec-k{font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--red);text-transform:uppercase}
+h2{font-size:26px;line-height:1.35;font-weight:900;letter-spacing:-.4px;margin-top:8px}
+.sec-p{font-size:14px;color:var(--mut);margin-top:10px;max-width:680px}
+
+.prod{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:22px}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff}
+.pcard h3{font-size:16px;font-weight:900}
+.pcard p{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.8}
+.pcard .mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pcard .mods span{font-size:11.5px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:var(--ink2)}
+.pcard .link{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;color:var(--red);text-decoration:none}
+
+.tbl{margin-top:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#fafafc;font-size:11.5px;color:var(--mut);font-weight:800;letter-spacing:.4px}
+tr:last-child td{border-bottom:0}
+td b{font-weight:900}
+td:first-child{font-weight:800}
+tr.hot td{background:#fff8f9}
+.tnote{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.8}
+
+.duty{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.dcol{border-radius:16px;padding:22px;border:1px solid var(--line);background:#fff}
+.dcol.me{background:#111114;color:#fff;border-color:#111114}
+.dcol h4{font-size:14px;font-weight:900}
+.dcol ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.dcol li{font-size:12.5px;line-height:1.7}
+.dcol.me li{color:#d8d8e0}
+.dcol li b{font-weight:800}
+
+.notice{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:24px}
+.notice h3{font-size:15px;font-weight:900}
+.nlist{margin-top:14px;display:grid;gap:10px}
+.nrow{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.nrow .nk{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--red);letter-spacing:.6px;padding-top:2px}
+.nrow h5{font-size:13.5px;font-weight:900}
+.nrow p{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:3px}
+
+.privacy{margin-top:22px;border:1px solid #ffd9a0;border-radius:18px;background:linear-gradient(135deg,#fffaf0,#fff5f6);padding:24px}
+.privacy h3{font-size:15px;font-weight:900}
+.privacy .p-lead{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.8}
+.plist{margin-top:14px;display:grid;gap:9px}
+.plist .pi{background:#fff;border:1px solid #ffe3c0;border-radius:12px;padding:12px 16px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.plist .pi b{color:var(--ink);font-weight:900}
+
+.road{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.rcol{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.rcol h4{font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
+.rcol .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.rcol.now .dot{background:var(--gold)}
+.rcol ul{list-style:none;margin-top:12px;display:grid;gap:9px}
+.rcol li{font-size:12.5px;color:var(--ink2);line-height:1.7}
+.rcol li::before{content:"→ ";color:var(--red);font-weight:800}
+.rcol.now li::before{content:"✓ ";color:var(--gold)}
+.rcol li b{font-weight:800;color:var(--ink)}
+
+.tline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.tl{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.tl b{display:block;font-size:12px;font-weight:900;color:var(--red);letter-spacing:.4px}
+.tl h4{font-size:13.5px;font-weight:900;margin-top:4px}
+.tl p{font-size:12px;color:var(--mut);line-height:1.7;margin-top:4px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.step b{display:block;font-size:24px;font-weight:900;color:var(--red);line-height:1}
+.step h4{font-size:14px;font-weight:900;margin-top:8px}
+.step p{font-size:12px;color:var(--mut);line-height:1.7;margin-top:4px}
+
+.faq{margin-top:22px;display:grid;gap:10px}
+.qagrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.qa{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+.qa h4{font-size:13.5px;font-weight:900;display:flex;gap:8px;line-height:1.5}
+.qa h4 i{font-style:normal;color:var(--red);flex:0 0 auto}
+.qa p{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:6px}
+.qa.wide{grid-column:1/-1;background:linear-gradient(135deg,#fff5f6,#fffaf0);border-color:#ffd9e0}
+.fq{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff}
+.fq h4{font-size:13.5px;font-weight:900}
+.fq p{font-size:12.5px;color:var(--ink2);line-height:1.8;margin-top:5px}
+
+.final{margin:8px 0 0;background:#111114;color:#fff;border-radius:22px;padding:34px 28px;text-align:center}
+.final h3{font-size:22px;font-weight:900;letter-spacing:-.4px}
+.final p{font-size:13px;color:#c9c9d2;margin-top:10px}
+.final .cta{justify-content:center}
+.limit{font-size:12px;color:#8b8b96;margin-top:18px;line-height:1.8}
+.foot{text-align:center;font-size:11.5px;color:var(--mut);padding:26px 0 40px;line-height:1.9}
+
+@media(max-width:760px){
+  .hero h1{font-size:30px}
+  .prod{grid-template-columns:1fr}
+  .duty{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .road{grid-template-columns:1fr}
+  .tline{grid-template-columns:repeat(2,1fr)}
+  .qagrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  h2{font-size:22px}
+  section{padding:40px 0}
+  .final{padding:28px 18px}
+  .pathbar .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+  .tbl{border:0;overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  tbody tr{display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:8px 0}
+  tbody tr.hot{border-color:var(--red)}
+  tbody td{display:flex;gap:12px;border-bottom:0;padding:5px 16px;font-size:12.5px}
+  tbody td:before{content:attr(data-l);flex:0 0 52px;color:var(--mut);font-size:11.5px;font-weight:800}
+}
+section[id]{scroll-margin-top:68px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><img src="icon-192.png" alt="Crazy Friday."><span>Crazy Friday<i>.</i></span></div>
+    <div class="top-nav">
+      <a href="partner.html" id="navPartner" style="color:var(--red)">星火合伙人计划</a>
+      <a href="#price">价格</a>
+      <a href="#duty">分工</a>
+      <a href="#privacy">隐私</a>
+      <a href="#plan">规划</a>
+      <a href="#faq">问答</a>
+      <a class="mini" href="intro.html" id="prodLink">看产品 →</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge"><b></b>企业版 · 团队席位 · 品牌授权</div>
+    <h1>一套系统，<em>按席位开</em><br>一个品牌，<em>按年授权</em></h1>
+    <p class="sub">小红书AI运营工作台：8 大模块 52 个功能点。<b>零售照常卖年度会员</b>；团队要多人用，<b>按席位开</b>；要换成你自己的品牌，<b>按年授权、独立部署</b>。</p>
+    <div class="cta">
+      <a class="btn primary" href="#price">看四种买法</a>
+      <a class="btn ghost" href="intro.html" id="prodLink2">先看产品 →</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>52</b><span>个功能点 · 8 大模块</span></div>
+      <div class="stat"><b>137</b><span>次更新 · 一直在发</span></div>
+      <div class="stat"><b>0</b><span>条内容上传 · 数据在本机</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="pathbar">
+  <div class="wrap">
+    <div class="pt">想做渠道 / 代理，不自己买？<br><b>星火合伙人计划</b>：12,800 起，首年分成最高 60%，专属后台看客户与返点。</div>
+    <a href="partner.html" id="partnerLink3">看星火合伙人计划 →</a>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-k">01 / 你在买什么</div>
+    <h2>一个人 + AI，就是一家公司的开始</h2>
+    <p class="sec-p">从找选题到变现，一条链路放在一个网页里：不用注册、不用下载、打开就能用。企业版是同一套系统，只是<b>按席位开多个号</b>，团队各用各的、互不干扰。</p>
+    <div class="prod">
+      <div class="pcard">
+        <h3>8 大模块</h3>
+        <p>选题 → 写文案 → 做配图 → 发布前检查 → 排期 → 复盘 → 变现，全在一个页面里。数据存在客户自己的浏览器里，我们看不到。</p>
+        <div class="mods">
+          <span>AI 创作</span><span>找爆款</span><span>学风格</span><span>发布前质检</span>
+          <span>数据与诊断</span><span>变现</span><span>运营管理</span><span>一人公司</span>
+        </div>
+        <a class="link" href="intro.html" id="prodLink3">看完整功能说明（52 个功能点）→</a>
+      </div>
+      <div class="pcard">
+        <h3>给谁用</h3>
+        <p>个人博主、一人公司、3–20 人的内容团队、代运营公司、想做自有品牌的机构。</p>
+        <p style="margin-top:12px;color:var(--mut)">企业版不新做一套产品：客户用的是同一个版本，功能更新自动用上，不额外收费。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">02 / 四种买法</div>
+    <h2>零售归零售，团队归团队，品牌归品牌</h2>
+    <p class="sec-p">价格公开可查，不做一客一价。零售由平台卖；企业版和品牌授权单独谈。</p>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr><th>形态</th><th>价格</th><th>含什么</th><th>适合谁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-l="形态">零售年度会员</td>
+            <td data-l="价格"><b>¥499</b> / 年</td>
+            <td data-l="含什么">全部功能 · 1 个激活码 · 不自动续费</td>
+            <td data-l="适合谁">个人、一人公司</td>
+          </tr>
+          <tr>
+            <td data-l="形态">行业定制版</td>
+            <td data-l="价格"><b>¥3,980</b> 起</td>
+            <td data-l="含什么">按行业配置模块与话术 · 1 个激活码</td>
+            <td data-l="适合谁">有明确行业的小团队</td>
+          </tr>
+          <tr class="hot">
+            <td data-l="形态">企业版（团队席位）</td>
+            <td data-l="价格"><b>¥39,800</b> 起</td>
+            <td data-l="含什么">5 个激活码（席位）· 各自独立使用 · 加席位 ¥2,980 / 席 / 年</td>
+            <td data-l="适合谁">3–20 人的内容团队</td>
+          </tr>
+          <tr>
+            <td data-l="形态">品牌授权</td>
+            <td data-l="价格"><b>¥128,000</b> 起 / 年</td>
+            <td data-l="含什么">独立部署 · 换你的 Logo 与域名 · 含 5 个席位 · 首年只接 1 家</td>
+            <td data-l="适合谁">要做自有品牌的机构</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">老客户续费永久 ¥299，不随调价变动。企业版席位按年开通，不加席位不额外收费；席位到期前 30 天后台会提醒。</p>
+  </div>
+</section>
+
+<section id="duty" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">03 / 分工</div>
+    <h2>谁卖什么，谁管什么</h2>
+    <div class="duty">
+      <div class="dcol me">
+        <h4>平台负责</h4>
+        <ul>
+          <li><b>零售</b>：年度会员（499/年）与单独授权的销售</li>
+          <li><b>收款</b>：客户款走平台，统一开号</li>
+          <li><b>交付</b>：开通、上手、使用答疑</li>
+          <li><b>售后</b>：客户问题由平台承接</li>
+          <li><b>更新</b>：版本持续发，客户自动用上</li>
+        </ul>
+      </div>
+      <div class="dcol">
+        <h4>合作方负责</h4>
+        <ul>
+          <li><b>企业客户</b>：企业版席位与品牌授权的客户对接</li>
+          <li><b>自己的销售</b>：报价、谈单、签约</li>
+          <li><b>自己的交付</b>：品牌授权客户的部署与培训</li>
+          <li><b>边界</b>：平台不抢你签下的企业客户，也不做一客一价</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="notice" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">04 / 价格与调价</div>
+    <h2>涨价降价，后台先说</h2>
+    <p class="sec-p">价格会随版本和成本调整，但不会悄悄变：所有调价都走后台公告，已买的按当时价格算。</p>
+    <div class="notice">
+      <h3>四条规则</h3>
+      <div class="nlist">
+        <div class="nrow"><div class="nk">01</div><div><h5>调价提前 7 天公告</h5><p>涨价或降价，提前 7 天在后台发公告，渠道与合作伙伴后台首页同步显示，不会先涨后说。</p></div></div>
+        <div class="nrow"><div class="nk">02</div><div><h5>已购不追溯</h5><p>已购客户按购买时的价格用到到期；老客户续费锁 ¥299，不随新价变动。</p></div></div>
+        <div class="nrow"><div class="nk">03</div><div><h5>合同期内不涨价</h5><p>企业版与品牌授权在合同期内价格锁定，续签时按当期政策另谈。</p></div></div>
+        <div class="nrow"><div class="nk">04</div><div><h5>统一价，不单独议价</h5><p>零售价对所有人一致；企业版与品牌授权按方案报价，不跟零售价打架。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">05 / 隐私与使用规范</div>
+    <h2>数据在客户手里，规矩写在前面</h2>
+    <p class="sec-p">这一段是给客户和合作方一起看的：什么能做、什么请勿做，写在签约之前。</p>
+    <div class="privacy">
+      <h3>数据与隐私</h3>
+      <p class="p-lead">选题、草稿、素材、数据记录全部保存在客户自己的浏览器本地，不经过服务器，平台看不到、也拿不到。无需注册账号，不收集手机号等个人信息。</p>
+      <div class="plist">
+        <div class="pi"><b>请勿分享激活码</b>：一个激活码对应一个客户，请勿转赠、转售或二次分发。</div>
+        <div class="pi"><b>请勿拆卖席位</b>：企业版席位按客户整体开通，不得拆开单卖；品牌授权不得再授权给第三方。</div>
+        <div class="pi"><b>请勿用于违规内容</b>：不得用于刷量、搬运、侵权、虚假宣传等违规用途，由此产生的责任由使用者承担。</div>
+        <div class="pi"><b>请勿留存客户信息</b>：合作方不得收集、留存或倒卖客户个人信息。</div>
+        <div class="pi"><b>不承诺收益</b>：本产品是运营效率工具，不承诺涨粉、不承诺收益。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="plan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">06 / 更新与规划</div>
+    <h2>产品还在长，交付之后也在长</h2>
+    <p class="sec-p">线上版本 <b>V7.12.7</b>，累计发布 <b>137 次更新</b>；12 月 22–24 日三天内连发 8 个版本。客户和合作方用同一个版本，新功能自动用上，不额外收费。</p>
+    <div class="road">
+      <div class="rcol now">
+        <h4><span class="dot"></span>已经在跑（最近四次更新）</h4>
+        <ul>
+          <li><b>V7.12.0</b>：修 5 个「点了没反应」的 AI 按钮；新增「爆款公式库」（7 个标题公式 + 4 个正文结构 + 3 个封面公式）</li>
+          <li><b>V7.12.5</b>：换新 Logo；默认深色界面，打开不再先白一下</li>
+          <li><b>V7.12.6</b>：深色下 9 类白底白字按钮全部修掉；主题色统一品牌红</li>
+          <li><b>V7.12.7</b>：渠道看板加「这是什么」说明；一键复制客户体验链接与购买链接</li>
+        </ul>
+      </div>
+      <div class="rcol">
+        <h4><span class="dot"></span>接下来 90 天</h4>
+        <ul>
+          <li><b>双首页</b>：全能版 / 省心版两个入口，新客户按熟练度分流</li>
+          <li><b>年度账本</b>：到期前 60 天自动推送，客户续不续一眼看清</li>
+          <li><b>一键自动化</b>：选题 → 成稿 → 排期，一条命令跑完</li>
+          <li><b>企业版席位管理</b>：席位到期提醒 + 席位看板，谁在用、哪天到期</li>
+          <li><b>后台公告</b>：调价与版本更新在后台首页提示，代理与客户同步看到</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tline">
+      <div class="tl"><b>第 1 周</b><h4>开通 / 部署</h4><p>企业版发席位码；品牌授权做独立部署、换 Logo 与域名，并做一次培训。</p></div>
+      <div class="tl"><b>第 30 天</b><h4>回访跑通</h4><p>看第一个月的使用情况，帮客户跑通「选题 → 成稿 → 排期」整条流水线。</p></div>
+      <div class="tl"><b>每季度</b><h4>版本同步</h4><p>新功能清单、新玩法与新素材同步给合作方，先给合伙人用。</p></div>
+      <div class="tl"><b>到期前 60 天</b><h4>年度复盘</h4><p>年度账本 + 使用复盘，续约价格提前锁定，不临时涨价。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">07 / 怎么开始</div>
+    <h2>四步，谈完就能开</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h4>谈定档位</h4><p>零售 / 企业版 / 品牌授权，确定席位数量与期限。</p></div>
+      <div class="step"><b>2</b><h4>签约付款</h4><p>签协议、付款；价格与调价规则写进合同。</p></div>
+      <div class="step"><b>3</b><h4>开号 / 部署</h4><p>企业版按席位发激活码；品牌授权做独立部署与换标。</p></div>
+      <div class="step"><b>4</b><h4>交付培训</h4><p>开通、上手、答疑；后台可查席位与到期时间。</p></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">08 / 常问 15 问</div>
+    <h2>客户和合作方最常问的，一次答完</h2>
+    <p class="sec-p">都是能核对的事实：版本号、更新次数、价格、席位、数据放在哪，一条条写清楚，签之前就能自己查。</p>
+    <div class="qagrid">
+      <div class="qa"><h4><i>Q01</i>这个工作台，一句话说是什么？</h4><p>一个人 + AI 的运营团队。找选题、写文案、做配图、发布前检查、排期、复盘、变现，8 大模块 52 个功能点全在一个网页里，不用注册、不用下载。</p></div>
+      <div class="qa"><h4><i>Q02</i>和普通 AI 写作工具差在哪？</h4><p>普通工具只给一段文案。这里给的是整条链路：选题雷达 + 今日热点先定题，AI 创作带账号人设，发布前质检查违规查重，发完看数据复盘，最后接商单与带货。</p></div>
+      <div class="qa"><h4><i>Q03</i>我不会用 AI，多久能上手？</h4><p>打开就有演示账号：12 篇笔记、8 条排期、12 笔带货订单、30 天增长曲线，全部能点能改，不用注册不用输码。三步：打开链接 → 点免费体验 → 想开通拿激活码。</p></div>
+      <div class="qa"><h4><i>Q04</i>AI 还要另外付钱吗？</h4><p>会员期全部功能开放，没有隐藏订阅。AI 调用接你自己的 Key（设置里填一次），按量计费，几块钱能用很久，成本你自己看得见。</p></div>
+      <div class="qa"><h4><i>Q05</i>我的数据会不会被你们看到？</h4><p>看不到。选题、草稿、素材、数据都保存在你自己的浏览器本地，不经过服务器，平台无法读取，也不收集手机号。后台只记录激活码是否有效。</p></div>
+      <div class="qa"><h4><i>Q06</i>换手机 / 换电脑，数据会丢吗？</h4><p>设置 → 数据备份，导出文件，新设备导入即可恢复，建议每月备份一次。产品升级不影响数据，只增不减。</p></div>
+      <div class="qa"><h4><i>Q07</i>会不会买完就不更新了？</h4><p>V7.12.7，累计 137 次更新，12 月 22–24 日三天内连发 8 个版本。每次更新都写在「设置 → 更新记录」里，客户和合作方同步用上，不额外收费。</p></div>
+      <div class="qa"><h4><i>Q08</i>后面涨价怎么办？</h4><p>调价（涨或降）提前 7 天在后台公告；已购按当时价格用到到期，不追溯；老客户续费永久 ¥299；企业版与品牌授权在合同期内价格锁定。</p></div>
+      <div class="qa"><h4><i>Q09</i>我们 3 个人要买几席？</h4><p>企业版 39,800 起，含 5 个席位，按人数发多个激活码，各用各的、互不干扰；加人按 ¥2,980 / 席 / 年，不用重新签。</p></div>
+      <div class="qa"><h4><i>Q10</i>能不能换成我们自己的品牌？</h4><p>可以，走品牌授权：128,000 起 / 年，独立部署 + 你的 Logo 与域名 + 5 个席位，首年只接 1 家。不做公开的贴牌批发，只按项目谈，避免价格体系打架。</p></div>
+      <div class="qa"><h4><i>Q11</i>能不能先试试再决定？</h4><p>可以，点体验链接直接进演示工作台，全部功能都能点，不用注册、不用输码。</p></div>
+      <div class="qa"><h4><i>Q12</i>能保证有效果吗？</h4><p>不承诺涨粉、不承诺收益——这是效率工具，不是流量保证。能保证的是：52 个功能点、一条完整链路、持续更新、有人负责售后；效果取决于账号定位与执行。</p></div>
+      <div class="qa"><h4><i>Q13</i>我这行能用吗？</h4><p>不挑行业：美妆、家居、母婴、职场、美食、穿搭、数码、健身、旅行、宠物、情感、教育等 16 个赛道都有现成选题池与报价参考；行业定制版可按行业配置模块与话术（3,980 起）。</p></div>
+      <div class="qa"><h4><i>Q14</i>内容违规谁负责？</h4><p>发布前质检会标出违规词与敏感表达，AI 也做合规复查；最终确认与发布由使用者自己完成。我们不承诺平台流量与收益，但把风险提示做在前面。</p></div>
+      <div class="qa wide"><h4><i>Q15</i>有问题找谁？</h4><p>平台售后直接承接（微信 R26184352Y）；企业版与品牌授权有专属对接，季度同步版本与玩法。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="final">
+    <h3>先看产品，再谈合作</h3>
+    <p>体验版打开就能点，全部功能可试，不用注册、不用输码。</p>
+    <div class="cta">
+      <a class="btn primary" href="intro.html" id="prodLink4">看产品说明 →</a>
+      <a class="btn ghost" href="partner.html" id="partnerLink">看星火合伙人计划 →</a>
+    </div>
+    <div class="limit">加微信聊：R26184352Y ｜ 本页为合作说明，不构成收益承诺</div>
+  </div>
+  <p class="foot">Crazy Friday. · 企业版与品牌合作方案 · 小红书AI运营工作台<br>价格与权益以签约协议为准</p>
+</div>
+
+<script>
+(function(){
+  var sc='';
+  try{ var m=/[?&]sharecode=([^&#]+)/.exec(location.search||''); if(m) sc=decodeURIComponent(m[1]); }catch(e){}
+  function u(base){ return base + (sc ? '?sharecode=' + encodeURIComponent(sc) : ''); }
+  var ids=['prodLink','prodLink2','prodLink3','prodLink4'];
+  for(var i=0;i<ids.length;i++){ var a=document.getElementById(ids[i]); if(a) a.href=u('intro.html'); }
+  var p=document.getElementById('partnerLink'); if(p) p.href=u('partner.html');
+  var p3=document.getElementById('partnerLink3'); if(p3) p3.href=u('partner.html');
+  var np=document.getElementById('navPartner'); if(np) np.href=u('partner.html');
+})();
+</script>
+</body>
+</html>

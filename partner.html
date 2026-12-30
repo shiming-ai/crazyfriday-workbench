@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111114">
+<title>星火合伙人计划 · Crazy Friday.</title>
+<meta name="description" content="Crazy Friday 星火合伙人计划：小红书AI运营工作台城市 / 区域合伙，三档合作 12,800 起，首年分成最高 60%，专属后台看数据，产品持续更新，旗下其他项目合伙人另有折扣。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#ff2442; --red2:#e01b36; --gold:#f2b84b;
+  --ink:#111114; --ink2:#3c3c46; --mut:#8b8b96; --line:#ececf0;
+  --bg:#ffffff; --soft:#f7f7f9;
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.65;font-size:15px}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
+.brand i{color:var(--red);font-style:normal}
+.top-nav{display:flex;gap:16px;align-items:center;font-size:12.5px;font-weight:700}
+.top-nav a{text-decoration:none;color:var(--ink2)}
+.top-nav a:hover{color:var(--red)}
+.top-nav .mini{background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px}
+.top-nav .mini:hover{background:var(--red);color:#fff}
+@media(max-width:640px){.top-nav a:not(.mini){display:none}}
+
+/* Hero */
+.hero{background:
+  radial-gradient(circle at 88% 8%,rgba(255,36,66,.45),transparent 50%),
+  radial-gradient(circle at 12% 92%,rgba(242,184,75,.18),transparent 46%),
+  #111114;color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding:60px 22px 52px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.4px;
+  color:#ffd9a0;background:rgba(242,184,75,.12);border:1px solid rgba(242,184,75,.35);border-radius:999px;padding:5px 14px}
+.badge b{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+.hero h1{font-size:40px;line-height:1.24;font-weight:900;letter-spacing:-1.2px;margin:20px 0 0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{font-size:15.5px;color:#c9c9d2;margin-top:16px;max-width:640px}
+.hero .sub b{color:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:12px;
+  font-size:14px;font-weight:800;text-decoration:none;transition:.16s}
+.btn.primary{background:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red2)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:620px}
+.stat{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04)}
+.stat b{display:block;font-size:25px;font-weight:900;letter-spacing:-.5px;line-height:1.15}
+.stat span{font-size:11.5px;color:#a3a3b0}
+
+section{padding:52px 0}
+.sec-k{font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--red);text-transform:uppercase}
+h2{font-size:26px;line-height:1.35;font-weight:900;letter-spacing:-.4px;margin-top:8px}
+.sec-p{font-size:14px;color:var(--mut);margin-top:10px;max-width:660px}
+
+/* 产品卡 */
+.prod{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:22px}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff}
+.pcard h3{font-size:16px;font-weight:900}
+.pcard p{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.8}
+.pcard .mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pcard .mods span{font-size:11.5px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:var(--ink2)}
+.pcard .link{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;color:var(--red);text-decoration:none}
+
+/* 三档 */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.tier{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;display:flex;flex-direction:column}
+.tier.hot{border-color:var(--red);box-shadow:0 10px 30px rgba(255,36,66,.1)}
+.tier .tk{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.6px}
+.tier h3{font-size:17px;font-weight:900;margin-top:4px}
+.tier .price{font-size:30px;font-weight:900;letter-spacing:-1px;margin-top:10px;line-height:1.1}
+.tier .price small{font-size:12px;font-weight:600;color:var(--mut)}
+.tier .rate{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:800;color:#fff;background:var(--red);border-radius:8px;padding:4px 10px;align-self:flex-start}
+.tier .rate i{font-style:normal;font-weight:600;opacity:.85}
+.tier ul{list-style:none;margin-top:14px;display:grid;gap:7px}
+.tier li{font-size:12.5px;color:var(--ink2);display:flex;gap:8px}
+.tier li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--red);margin-top:7px}
+.tier .pay{margin-top:12px;font-size:11.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+.tier .pay b{color:var(--red);font-weight:800}
+.tier .back{margin-top:8px;font-size:12px;font-weight:800;color:var(--ink)}
+
+/* 表格 */
+.tbl{margin-top:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+table{width:100%;min-width:600px;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#fafafc;font-size:11.5px;color:var(--mut);font-weight:800;letter-spacing:.4px}
+tr:last-child td{border-bottom:0}
+td b{font-weight:900}
+td i{font-style:normal;font-size:11px;font-weight:600;color:var(--mut);margin-left:3px}
+td:first-child{font-weight:700}
+.tnote{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.8}
+
+/* 四步 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.step b{display:block;font-size:24px;font-weight:900;color:var(--red);line-height:1}
+.step h4{font-size:14px;font-weight:900;margin-top:8px}
+.step p{font-size:12px;color:var(--mut);line-height:1.7;margin-top:4px}
+
+/* 后台 */
+.backstage{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:22px}
+.bs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.bs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.bs .n{font-size:11px;font-weight:900;color:var(--red);letter-spacing:1px}
+.bs h4{font-size:14px;font-weight:900;margin-top:4px}
+.bs p{font-size:12px;color:var(--mut);line-height:1.7;margin-top:5px}
+
+/* 路线图 */
+.road{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.rcol{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.rcol h4{font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
+.rcol .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.rcol.now .dot{background:var(--gold)}
+.rcol ul{list-style:none;margin-top:12px;display:grid;gap:9px}
+.rcol li{font-size:12.5px;color:var(--ink2);line-height:1.7;display:flex;gap:8px}
+.rcol li::before{content:"→";color:var(--red);font-weight:800}
+
+/* 其他项目折扣 */
+.discount{margin-top:22px;border:1px solid #ffd9a0;background:linear-gradient(135deg,#fffaf0,#fff5f6);border-radius:18px;padding:24px}
+.discount h3{font-size:17px;font-weight:900}
+.discount p{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.8}
+.discount .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.discount .row span{font-size:12px;font-weight:700;background:#fff;border:1px solid #ffe1b0;border-radius:10px;padding:7px 12px}
+.discount .off{display:inline-block;margin-top:14px;font-size:13px;font-weight:900;color:#8a5a00;background:#ffe9c2;border-radius:10px;padding:8px 14px}
+
+/* 分工 */
+.duty{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.dcol{border-radius:16px;padding:22px;border:1px solid var(--line);background:#fff}
+.dcol.me{background:#111114;color:#fff;border-color:#111114}
+.dcol h4{font-size:14px;font-weight:900}
+.dcol ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.dcol li{font-size:12.5px;line-height:1.7}
+.dcol.me li{color:#c9c9d2}
+.dcol li b{color:inherit}
+
+/* 收尾 */
+.final{background:#111114;color:#fff;border-radius:20px;padding:34px 28px;margin:8px 0 18px;
+  background:radial-gradient(circle at 92% 0%,rgba(255,36,66,.4),transparent 55%),#111114}
+.final h3{font-size:22px;font-weight:900;letter-spacing:-.4px}
+.final p{font-size:13px;color:#b9b9c4;margin-top:8px;max-width:520px;line-height:1.8}
+.final .cta{margin-top:20px}
+.final .cta .btn.ghost{border-color:rgba(255,255,255,.28)}
+.limit{margin-top:16px;font-size:12px;color:#8f8f9c;line-height:1.8}
+.foot{font-size:11.5px;color:#b0b0b8;text-align:center;padding:0 0 36px;line-height:1.9}
+
+@media(max-width:760px){
+  /* 收益表：手机上转成卡片，三个档位一横排，不再左右滑动截断 */
+  .tbl{border:0;overflow:visible;border-radius:0;background:transparent}
+  table{min-width:0;display:block;font-size:12.5px}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 8px;
+    border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;background:#fff}
+  tbody td{border:0;padding:0;display:block}
+  tbody td:nth-child(1){grid-column:1/-1;font-size:13.5px;font-weight:900;color:var(--ink)}
+  tbody td:nth-child(2){grid-column:1/-1;font-size:11px;color:var(--mut);margin-top:-4px}
+  tbody td:nth-child(2)::before{content:"客户付 ";font-weight:700}
+  tbody td:nth-child(n+3){background:var(--soft);border-radius:9px;padding:7px 9px;font-size:14px;font-weight:900;color:var(--ink)}
+  tbody td:nth-child(n+3)::before{display:block;content:"";font-size:10px;font-weight:700;color:var(--mut);margin-bottom:2px}
+  tbody td:nth-child(3)::before{content:"星火伙伴 40%"}
+  tbody td:nth-child(4)::before{content:"城市合伙人 50%"}
+  tbody td:nth-child(5)::before{content:"区域合伙人 60%"}
+  tbody td:nth-child(n+3) b{color:var(--red)}
+  tbody td i{display:block;margin-left:0;margin-top:1px;font-size:9.5px;font-weight:700;line-height:1.3}
+  .hero h1{font-size:30px}
+  .hero .wrap{padding:42px 22px 36px}
+  .prod,.road,.duty{grid-template-columns:1fr}
+  .tiers{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .bs-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat b{font-size:20px}
+  h2{font-size:22px}
+}
+section[id]{scroll-margin-top:68px}
+@media print{.top{display:none}section{padding:24px 0}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="icon-192.png" alt="Crazy Friday"><span>Crazy Friday<i>.</i></span></div>
+    <nav class="top-nav">
+      <a href="#tiers">三档合作</a>
+      <a href="#backstage">专属后台</a>
+      <a href="#future">未来方向</a>
+      <a class="mini" href="intro.html" id="prodLink">看产品 →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><b></b>Crazy Friday · 星火合伙人计划 · 2027 首批</span>
+    <h1>把客户带来，<br>剩下的<em>交给我们</em>。</h1>
+    <p class="sub">小红书AI运营工作台的<b>城市 / 区域合伙计划</b>。收款、开号、交付、售后全部由平台承接，你只负责推荐和成交；签完约给你一个<b>专属后台</b>，客户和返点实时可查。</p>
+    <div class="cta">
+      <a class="btn primary" href="#tiers">看三档合作 →</a>
+      <a class="btn ghost" href="intro.html" id="prodLink2">先看产品是什么</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12,800</b><span>起 / 年 · 三档可选</span></div>
+      <div class="stat"><b>60%</b><span>首年分成封顶 · 续费 20–30%</span></div>
+      <div class="stat"><b>137</b><span>次更新 · 产品还在长</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-k">01 / 你在卖什么</div>
+    <h2>一个客户打开就能用的 AI 运营工作台</h2>
+    <p class="sec-p">不是课程、不是工具合集，是把小红书运营整条链路做成一个网页：8 大模块、52 个功能点、30 个功能页面。</p>
+    <div class="prod">
+      <div class="pcard">
+        <h3>客户买的是「替他干活」</h3>
+        <p>给个主题，出标题 + 正文 + 标签 + 封面；发之前打分查违规；发完看数据、做诊断；接商单、做带货都有测算。打开链接就能用，不用注册、不用下载。</p>
+        <div class="mods">
+          <span>AI 创作</span><span>找爆款</span><span>学风格</span><span>发布前质检</span>
+          <span>数据与诊断</span><span>变现</span><span>运营管理</span><span>一人公司</span>
+        </div>
+        <a class="link" href="intro.html" id="prodLink3">看完整产品说明书 →</a>
+      </div>
+      <div class="pcard">
+        <h3>价格带全，大小客户都能接</h3>
+        <p style="margin-top:10px"><b>年卡 499</b> / 年 —— 主力款，好成交<br><b>行业定制版 3,980</b> 起 —— 按行业定制，返点最高<br><b>机构版 39,800</b> 起 —— 团队与机构，介绍给平台交付</p>
+        <p style="margin-top:12px;color:var(--mut);font-size:12px">499 年卡门槛低，客户先试后买；定制版客单价高，一单顶 8 张年卡。<br>续费客户第二年自动续，你接着拿 20–30%。<br>平台直销不降价、不与渠道抢客户，客户归属锁死在你名下。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tiers" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-k">02 / 三档合作</div>
+    <h2>12,800 起，按你的阶段选一档</h2>
+    <p class="sec-p">年费为授权费，签约 12 个月。分成按「客户实付 × 比例」由服务端自动计算，每笔可查、按约结算。首年分成封顶 60%，全档一致。</p>
+
+    <div class="tiers">
+      <div class="tier">
+        <div class="tk">TIER 01</div>
+        <h3>星火伙伴</h3>
+        <div class="price">12,800<small> 元 / 年</small></div>
+        <div class="rate">首年 40% <i>· 续费 20%</i></div>
+        <ul>
+          <li>适合个人博主 / 小团队 / 工作室</li>
+          <li>12 个月授权</li>
+          <li>全套物料：长图 / PDF / 话术 / 截图 / 二维码</li>
+          <li>1v1 培训 · 专属渠道码 · 可申请代建号</li>
+          <li>全档位产品都能卖</li>
+        </ul>
+        <div class="pay"><b>达标退费</b>：首年做到回本线（9 单定制版 / 2 单机构版），退 4,800</div>
+        <div class="back">回本：9 单行业定制版，或 2 单机构版</div>
+      </div>
+
+      <div class="tier hot">
+        <div class="tk">TIER 02 · 最受欢迎</div>
+        <h3>城市合伙人</h3>
+        <div class="price">29,800<small> 元 / 年</small></div>
+        <div class="rate">首年 50% <i>· 续费 25%</i></div>
+        <ul>
+          <li>适合代运营 / 广告 / 企业服务</li>
+          <li>12 个月授权</li>
+          <li><b>同城仅 1 家</b>（12 个月独家）</li>
+          <li>官网留资优先导流 · 联合品牌「指定服务商」</li>
+          <li>机构版介绍费 20%</li>
+          <li>可发展下级（每个抽其年费 30%，3,840 / 个）</li>
+        </ul>
+        <div class="pay"><b>达标退费</b>：首年做到回本线（15 单定制版 / 4 单机构版），退 12,000</div>
+        <div class="back">回本：15 单行业定制版，或 4 单机构版</div>
+      </div>
+
+      <div class="tier">
+        <div class="tk">TIER 03</div>
+        <h3>区域合伙人</h3>
+        <div class="price">59,800<small> 元 / 年</small></div>
+        <div class="rate">首年 60% <i>· 续费 30%</i></div>
+        <ul>
+          <li>适合有团队、能开发下级的机构</li>
+          <li>12 个月授权</li>
+          <li><b>省级 / 多城独家</b></li>
+          <li>可发展城市合伙人（每个抽其年费 40%，11,920 / 个）</li>
+          <li>机构版介绍费 25%（9,950）· 定制需求优先派单</li>
+          <li>参与产品定制评审</li>
+        </ul>
+        <div class="pay"><b>达标退费</b>：首年做到回本线（26 单定制版 / 7 单机构版 / 6 个城市合伙人），退 24,000</div>
+        <div class="back">回本：26 单定制，或 7 单机构版，或 6 个城市合伙人</div>
+      </div>
+    </div>
+
+    <h2 style="font-size:20px;margin-top:40px">一单能拿多少</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>你卖出的产品</th><th>客户付</th><th>星火伙伴 40%</th><th>城市合伙人 50%</th><th>区域合伙人 60%</th></tr></thead>
+        <tbody>
+          <tr><td>年卡 · 新客</td><td>499</td><td>199.6</td><td>249.5</td><td>299.4</td></tr>
+          <tr><td>年卡 · 续费</td><td>299</td><td>59.8</td><td>74.8</td><td>89.7</td></tr>
+          <tr><td>行业定制版</td><td>3,980</td><td><b>1,592</b></td><td><b>1,990</b></td><td><b>2,388</b></td></tr>
+          <tr><td>机构版（介绍给平台交付）</td><td>39,800 起</td><td>—</td><td><b>7,960</b><i>介绍费 20%</i></td><td><b>9,950</b><i>介绍费 25%</i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">说句实话：年卡靠分成回本很慢（要 65 / 120 / 200 单），真正回本靠行业定制版和机构版。回本单数按全额年费算：12,800 档 9 单、29,800 档 15 单、59,800 档 26 单。首年做到回本线，平台再退你 4,800 / 12,000 / 24,000。我们不承诺涨粉、不承诺收益，签约前请自己算清账。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-k">03 / 怎么开始</div>
+    <h2>四步，签完就能开干</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h4>签约付款</h4><p>选档位、付年费；首批 3 家 9,800（原 12,800）。</p></div>
+      <div class="step"><b>2</b><h4>开渠道</h4><p>平台建渠道、设分成、发专属链接与看板。</p></div>
+      <div class="step"><b>3</b><h4>带客户</h4><p>发体验链接，客户下单走平台收款，自动归属你名下。</p></div>
+      <div class="step"><b>4</b><h4>拿返点</h4><p>返点记录实时可查，按月结算。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="backstage" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">04 / 你的专属后台</div>
+    <h2>数据自己看得到，不用问人</h2>
+    <div class="backstage">
+      <p style="font-size:13.5px;color:var(--ink2)">签约后开一个专属渠道后台（只读看板），手机电脑都能登，随时看自己名下的变化：</p>
+      <div class="bs-grid">
+        <div class="bs"><div class="n">01</div><h4>我的客户</h4><p>客户列表、开通日、到期日、剩余天数；临近到期会标 🔔，方便你提醒续费。</p></div>
+        <div class="bs"><div class="n">02</div><h4>返点记录</h4><p>每笔返点的产品、客户付费金额、首年 / 续费、已结算 / 待结算，按月结算。</p></div>
+        <div class="bs"><div class="n">03</div><h4>数据变化</h4><p>待结算返点、累计已结、待结笔数、客户累计付费、客户数与生效中数量，客户一付费自动更新。</p></div>
+      </div>
+      <p style="font-size:12px;color:var(--mut);margin-top:14px;line-height:1.8">平台持续更新玩法与素材：新功能、新话术、新长图 / PDF / 截图 / 二维码，都会同步到渠道物料包；1v1 培训、长期答疑、代申请建号、定制需求优先派单。</p>
+    </div>
+  </div>
+</section>
+
+<section id="future" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">05 / 未来方向</div>
+    <h2>产品还在长，不是一锤子买卖</h2>
+    <p class="sec-p">线上版本 V7.12.7，累计发布 137 次更新；12 月 22–24 日三天内连发 8 个版本。客户和渠道客户用同一版本，新功能自动用上，不额外收费。</p>
+    <div class="road">
+      <div class="rcol now">
+        <h4><span class="dot"></span>已经在跑</h4>
+        <ul>
+          <li>137 次更新，一直在发；后台「设置 → 更新日志」可查，每次写清楚</li>
+          <li>7 个版本 / 三天：新 Logo、默认深色、深色白底白字修复、渠道看板一键复制链接</li>
+          <li>AI 创作、发布前质检、数据诊断、商单带货全链路已上线</li>
+        </ul>
+      </div>
+      <div class="rcol">
+        <h4><span class="dot"></span>接下来</h4>
+        <ul>
+          <li>双首页线上接入（全能版 / 省心版）</li>
+          <li>到期前 60 天自动推「年度账本」</li>
+          <li>更多一键自动化：选题 → 成稿 → 排期一条命令跑完</li>
+          <li>渠道物料包按月更新，新玩法先给合伙人</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="discount">
+      <h3>合伙人还享：旗下其他项目折扣</h3>
+      <p>Crazy Friday 不只这一个产品。AI 漫剧制作、一人公司 AI 营 等新项目上线时，<b>星火合伙人一律享受专属折扣与优先内测</b>，不用重新谈。</p>
+      <div class="row">
+        <span>AI 漫剧制作</span><span>一人公司 AI 营</span><span>新项目优先内测</span><span>新项目优先代理</span>
+      </div>
+      <div class="off">合伙人专享：其他项目一律 8 折 · 首批优先</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">06 / 分工</div>
+    <h2>你负责什么，我们负责什么</h2>
+    <div class="duty">
+      <div class="dcol me">
+        <h4>你负责</h4>
+        <ul>
+          <li>找到有需要的客户</li>
+          <li>把体验链接发给对方</li>
+          <li>把客户需求讲清楚</li>
+        </ul>
+      </div>
+      <div class="dcol">
+        <h4>我们负责</h4>
+        <ul>
+          <li><b>收款</b>：客户款走平台</li>
+          <li><b>开号</b>：后台开通并归属到你名下</li>
+          <li><b>交付</b>：产品使用与上手</li>
+          <li><b>售后</b>：客户问题由平台承接</li>
+          <li><b>后台</b>：专属渠道看板，客户与返点实时可查</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="final">
+    <h3>首批限时：前 3 家 9,800（原 12,800）</h3>
+    <p>满额恢复原价。老渠道政策不追溯，新签自 2027-01-01 起执行本政策。</p>
+    <div class="cta">
+      <a class="btn primary" href="intro.html" id="prodLink4">先看产品 →</a>
+      <a class="btn ghost" href="#tiers">回到三档合作</a>
+    </div>
+    <div class="limit">加微信聊合作：R26184352Y ｜ 折扣与权益以签约协议为准，随项目上线同步。</div>
+  </div>
+  <p class="foot">Crazy Friday. · 星火合伙人计划 · 小红书AI运营工作台<br>本页为合作说明，不构成收益承诺<br><a href="enterprise.html" id="entLink2" style="color:var(--red);font-weight:800;text-decoration:none">企业版与品牌授权方案 →</a></p>
+</div>
+
+<script>
+(function(){
+  var sc='';
+  try{ var m=/[?&]sharecode=([^&#]+)/.exec(location.search||''); if(m) sc=decodeURIComponent(m[1]); }catch(e){}
+  function u(base){ return base + (sc ? '?sharecode=' + encodeURIComponent(sc) : ''); }
+  var e2=document.getElementById('entLink2'); if(e2) e2.href=u('enterprise.html');
+  var ids=['prodLink','prodLink2','prodLink3','prodLink4'];
+  for(var i=0;i<ids.length;i++){
+    var a=document.getElementById(ids[i]);
+    if(a) a.href=u('intro.html');
+  }
+})();
+</script>
+</body>
+</html>

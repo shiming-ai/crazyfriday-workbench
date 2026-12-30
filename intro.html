@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111114">
+<title>小红书AI运营工作台 · 产品说明书 | Crazy Friday.</title>
+<meta name="description" content="小红书AI运营工作台是什么、有哪些功能：8 大模块 52 个功能点，从选题、写文案、做配图、发布前检查到数据复盘、商单带货，一条链路全在一个网页里。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#ff2442; --red2:#e01b36;
+  --ink:#111114; --ink2:#3c3c46; --mut:#8b8b96; --line:#ececf0;
+  --bg:#ffffff; --soft:#f7f7f9;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+  line-height:1.65; font-size:15px;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:.2px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block}
+.brand i{color:var(--red);font-style:normal}
+.top-link{font-size:12.5px;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:7px 14px;text-decoration:none}
+.top-link:hover{background:var(--red)}
+
+/* ---------- 头图 ---------- */
+.hero{background:radial-gradient(circle at 94% 4%,rgba(255,36,66,.5),transparent 52%),
+  radial-gradient(circle at 4% 104%,rgba(255,255,255,.07),transparent 48%),#111114;color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding:56px 22px 46px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.4px;
+  color:#ffb3bf;background:rgba(255,36,66,.16);border:1px solid rgba(255,36,66,.38);border-radius:999px;padding:5px 13px}
+.badge b{width:6px;height:6px;border-radius:50%;background:var(--red);display:block}
+.hero h1{font-size:38px;line-height:1.25;font-weight:900;letter-spacing:-1px;margin:20px 0 0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{font-size:15px;color:#c9c9d2;margin-top:16px;max-width:640px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 24px;border-radius:12px;
+  font-size:14px;font-weight:800;text-decoration:none;transition:.16s}
+.btn.primary{background:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red2)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:560px}
+.stat{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04)}
+.stat b{display:block;font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
+.stat span{font-size:11.5px;color:#a3a3b0}
+
+/* ---------- 通用区块 ---------- */
+section{padding:52px 0}
+.sec-k{font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--red);text-transform:uppercase}
+h2{font-size:26px;line-height:1.35;font-weight:900;letter-spacing:-.4px;margin-top:8px}
+.sec-p{font-size:14px;color:var(--mut);margin-top:10px;max-width:620px}
+
+/* ---------- 01 是什么 ---------- */
+.answer{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:22px}
+.answer p{font-size:16px;color:var(--ink2);line-height:1.85}
+.answer p b{color:var(--ink);font-weight:800}
+.answer .hl{background:linear-gradient(transparent 62%,rgba(255,36,66,.18) 62%);font-weight:800;color:var(--ink)}
+.points{list-style:none;margin-top:18px;display:grid;gap:10px}
+.points li{display:flex;gap:11px;font-size:14px;color:var(--ink2)}
+.points li::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--red);margin-top:8px}
+.points li b{color:var(--ink);font-weight:800;white-space:nowrap}
+
+/* ---------- 对比表 ---------- */
+.vs{width:100%;border-collapse:separate;border-spacing:0;margin-top:24px;font-size:13.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vs th{text-align:left;padding:11px 16px;font-size:11.5px;letter-spacing:.6px;font-weight:800}
+.vs thead th{background:#fafafc;color:var(--mut)}
+.vs thead th:last-child{background:#fff5f6;color:var(--red)}
+.vs td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.vs td:first-child{color:var(--mut)}
+.vs td:last-child{color:var(--ink);font-weight:600;background:#fffafb}
+
+/* ---------- 02 模块卡 ---------- */
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.mod{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;transition:.16s}
+.mod:hover{border-color:#ffc4cd;box-shadow:0 8px 26px rgba(255,36,66,.08)}
+.mod-h{display:flex;align-items:baseline;gap:10px}
+.mod-n{font-size:11px;font-weight:900;color:var(--red);letter-spacing:1px}
+.mod h3{font-size:16px;font-weight:900;letter-spacing:-.2px}
+.mod p{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.chips span{font-size:11.5px;color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 9px;line-height:1.5}
+.more-note{font-size:12px;color:var(--mut);margin-top:16px;text-align:center}
+
+/* ---------- 03 流水线 ---------- */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:24px}
+.fstep{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:14px 10px;text-align:center}
+.fstep b{display:block;font-size:12.5px;font-weight:900}
+.fstep span{display:block;font-size:10.5px;color:var(--mut);line-height:1.5;margin-top:4px}
+.fstep i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;
+  font-size:11px;font-weight:900;font-style:normal;margin:0 auto 8px}
+
+/* ---------- 04 三步 ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.step{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.step b{display:block;font-size:30px;font-weight:900;color:var(--red);letter-spacing:-1px;line-height:1}
+.step h4{font-size:15px;font-weight:900;margin-top:10px}
+.step p{font-size:12.5px;color:var(--mut);line-height:1.7;margin-top:6px}
+
+/* ---------- 05 适合谁 ---------- */
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.who div{border-left:3px solid var(--red);background:var(--soft);border-radius:0 12px 12px 0;padding:14px 16px}
+.who b{display:block;font-size:14px;font-weight:900}
+.who span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+
+/* ---------- 06 开通 ---------- */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.pr{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;position:relative;transition:.16s}
+.pr:hover{border-color:#ffc4cd;box-shadow:0 8px 26px rgba(255,36,66,.08)}
+.pr.hot{border-color:var(--red);box-shadow:0 8px 26px rgba(255,36,66,.1)}
+.pr h4{font-size:13px;font-weight:800;color:var(--ink2);padding-right:60px;line-height:1.5}
+.pr .amt{font-size:28px;font-weight:900;letter-spacing:-1px;margin-top:6px}
+.pr .amt small{font-size:12px;font-weight:600;color:var(--mut)}
+.pr p{font-size:12px;color:var(--mut);line-height:1.65;margin-top:6px}
+.pr .tag{position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px;line-height:1.4}
+.note{margin-top:16px;font-size:12.5px;color:var(--mut);line-height:1.8}
+
+/* ---------- 结尾 ---------- */
+.end{background:#111114;color:#fff;border-radius:20px;padding:34px 28px;margin:10px 0 44px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.end h3{font-size:21px;font-weight:900;letter-spacing:-.3px}
+.end p{font-size:13px;color:#a3a3b0;margin-top:6px;max-width:420px}
+.end .qr{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px}
+.end .qr img{width:84px;height:84px;border-radius:8px;background:#fff;padding:5px;display:block}
+.end .qr b{display:block;font-size:12.5px}
+.end .qr span{font-size:11px;color:#a3a3b0}
+.foot{font-size:11.5px;color:#b0b0b8;text-align:center;padding:0 0 34px;line-height:1.9}
+
+@media(max-width:720px){
+  .hero h1{font-size:29px}
+  .hero .wrap{padding:40px 22px 34px}
+  .mods,.who{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .fstep:last-child{grid-column:span 2}
+  .steps,.price{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat b{font-size:21px}
+  h2{font-size:22px}
+  .end{padding:26px 20px}
+  .end .qr{width:100%}
+  .vs{font-size:12.5px}
+  .vs td,.vs th{padding:10px 11px}
+}
+@media print{
+  .top{display:none}
+  body{font-size:12px}
+  section{padding:24px 0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="icon-192.png" alt="Crazy Friday"><span>Crazy Friday<i>.</i></span></div>
+    <a class="top-link" id="topDemo" href="https://67dc4cac7be384.app.lhr.life/?demo=1&from=intro">先体验一下 →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><b></b>产品说明书 · 3 分钟看完</span>
+    <h1>一个人 <em>+</em> AI<br>就是一家公司的开始</h1>
+    <p class="lead">小红书AI运营工作台，把「找选题 → 写文案 → 做配图 → 发布前检查 → 排期 → 看数据 → 变现」这一整条链路，装进一个网页里。打开就能用，不用注册、不用下载。</p>
+    <div class="cta">
+      <a class="btn primary" id="ctaDemo" href="https://67dc4cac7be384.app.lhr.life/?demo=1&from=intro">免费体验全部功能</a>
+      <a class="btn ghost" href="#modules">先看有哪些功能</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>大功能模块</span></div>
+      <div class="stat"><b>52</b><span>个功能点</span></div>
+      <div class="stat"><b>30</b><span>个功能页面</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-k">01 / 它到底是什么</div>
+    <h2>不是课程，也不是聊天框。<br>是替你把小红书这摊活干完的工作台。</h2>
+    <div class="answer">
+      <p>市面上大多数 AI 工具，只帮你写一段文案。<span class="hl">这个工作台管的是整条链路</span> —— 它知道小红书怎么发、发之前该查什么、发之后该怎么看。</p>
+      <ul class="points">
+        <li><b>你给一个主题</b> → 它出标题、正文、标签、封面、发布时间，一整套。</li>
+        <li><b>你写好的稿子</b> → 它逐项打分，告诉你标题差在哪、哪句话有违规风险，并直接帮你改。</li>
+        <li><b>你发出去的内容</b> → 它帮你看数据、做诊断、对标同行，告诉你下一步发什么。</li>
+      </ul>
+    </div>
+
+    <table class="vs">
+      <thead><tr><th>以前你得自己扛</th><th>用工作台之后</th></tr></thead>
+      <tbody>
+        <tr><td>翻两个小时找选题</td><td>选题雷达 + 每日热点，3 分钟定下 10 个</td></tr>
+        <tr><td>对着空白文档憋文案</td><td>输入主题，一键出标题 + 正文 + 标签 + 封面</td></tr>
+        <tr><td>发完才知道行不行</td><td>发布前 0–100 打分，逐项告诉你为什么扣分</td></tr>
+        <tr><td>数据看不懂，全凭感觉</td><td>经营驾驶舱 5 维体检，每个数字都点得回出处</td></tr>
+        <tr><td>不知道怎么接单、怎么报价</td><td>商单报价测算 + 带货选品 + 佣金计算</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="modules" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-k">02 / 有哪些功能</div>
+    <h2>8 大模块，52 个功能点，一页看完</h2>
+    <p class="sec-p">下面每一块都是真能点开用的功能，不是介绍文案。想看完整清单，工作台里有一张「功能地图」，52 项一屏列全。</p>
+
+    <div class="mods">
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">01</span><h3>AI 创作</h3></div>
+        <p>给个主题，出一整套能直接发的内容。</p>
+        <div class="chips"><span>一键全流程</span><span>标题打分器</span><span>图文卡片（9 套模板）</span><span>AI 生图 / 图生文</span><span>AI 运营助理</span></div>
+      </div>
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">02</span><h3>找爆款</h3></div>
+        <p>先知道大家在搜什么、在爆什么，再动笔。</p>
+        <div class="chips"><span>选题雷达</span><span>今日热门（每 2 小时更新）</span><span>爆款拆解</span><span>对标账号</span><span>达人库</span></div>
+      </div>
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">03</span><h3>学风格（抄风格，不抄内容）</h3></div>
+        <p>粘一条主页链接，拆出 7 维风格，再按比例改写自己的稿子。</p>
+        <div class="chips"><span>博主风格分析</span><span>同风格原创选题 ×5</span><span>风格融合改写</span><span>已分析博主复访</span></div>
+      </div>
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">04</span><h3>发布前质检</h3></div>
+        <p>发之前先过一遍：标题、正文、违规词，逐条告诉你哪里不行。</p>
+        <div class="chips"><span>发布前检查台</span><span>标题诊断</span><span>正文诊断</span><span>违规风险扫描</span><span>AI 一键优化到 85+</span></div>
+      </div>
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">05</span><h3>数据与诊断</h3></div>
+        <p>发完之后，数据说话：趋势、体检、下一步。</p>
+        <div class="chips"><span>数据复盘（7/30/90 天）</span><span>账号诊断雷达图</span><span>经营驾驶舱</span><span>变现管理</span></div>
+      </div>
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">06</span><h3>变现</h3></div>
+        <p>商单、带货、变现日报，从「能不能接」到「接得值不值」。</p>
+        <div class="chips"><span>蒲公英商单中心</span><span>入驻门槛自检</span><span>报价测算</span><span>Brief 拆解</span><span>电商带货中心</span><span>佣金计算器</span><span>变现日报（14 个行业）</span><span>变现热点推送</span></div>
+      </div>
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">07</span><h3>运营管理</h3></div>
+        <p>选题、排期、素材、内容库，一个人也能管得清清楚楚。</p>
+        <div class="chips"><span>发布计划</span><span>素材管理</span><span>内容库</span><span>灵感笔记</span><span>运营工具箱</span><span>多账号矩阵</span></div>
+      </div>
+      <div class="mod">
+        <div class="mod-h"><span class="mod-n">08</span><h3>一人公司</h3></div>
+        <p>不只是发笔记，是把「一个人怎么变成一家公司」算清楚。</p>
+        <div class="chips"><span>商业画布</span><span>数字员工分工</span><span>产品设计</span><span>多平台改写</span><span>ROI 测算</span><span>前沿 AI 能力</span></div>
+      </div>
+    </div>
+    <p class="more-note">以上为主功能，完整 52 项在「功能地图」一页可查，点卡片直达对应功能。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-k">03 / 它是怎么跑起来的</div>
+    <h2>一条流水线，从头到尾不断档</h2>
+    <p class="sec-p">不用在十几个网站和文档之间来回切，每一步的输出，就是下一步的输入。</p>
+    <div class="flow">
+      <div class="fstep"><i>1</i><b>找选题</b><span>选题雷达<br>今日热门</span></div>
+      <div class="fstep"><i>2</i><b>写文案</b><span>一键全流程<br>标题 + 正文 + 标签</span></div>
+      <div class="fstep"><i>3</i><b>做配图</b><span>图文卡片<br>AI 生图 / 封面</span></div>
+      <div class="fstep"><i>4</i><b>发布前检查</b><span>打分 + 违规扫描<br>一键优化</span></div>
+      <div class="fstep"><i>5</i><b>排期发布</b><span>发布计划<br>到期提醒</span></div>
+      <div class="fstep"><i>6</i><b>数据复盘</b><span>复盘 + 诊断<br>驾驶舱</span></div>
+      <div class="fstep"><i>7</i><b>变现</b><span>商单 / 带货<br>变现日报</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">04 / 怎么开始用</div>
+    <h2>三步，打开就能干活</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h4>打开链接</h4><p>电脑、手机浏览器都能开。不用注册，不用下载，不用装插件。</p></div>
+      <div class="step"><b>2</b><h4>输入激活码</h4><p>一码一机，激活后全部功能开放。链接里带码，点开就是你的工作台。</p></div>
+      <div class="step"><b>3</b><h4>开始干活</h4><p>首页会按你的账号阶段，直接告诉你今天该做哪 3 件事。</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">05 / 适合谁</div>
+    <h2>这四种人，用起来最值</h2>
+    <div class="who">
+      <div><b>刚起号的新手</b><span>不知道发什么、怎么写，先照着链路走一遍。</span></div>
+      <div><b>发了没起色的账号</b><span>找不到问题在哪，用诊断和体检把病因揪出来。</span></div>
+      <div><b>想靠小红书变现的人</b><span>接商单、做带货、做知识付费，报价和选品都有数。</span></div>
+      <div><b>一个人 / 小团队</b><span>多账号矩阵，一个人干几个人的活。</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-k">06 / 怎么开通</div>
+    <h2>三档价格，按你的阶段选</h2>
+    <div class="price">
+      <div class="pr hot">
+        <span class="tag">最常用</span>
+        <h4>年卡</h4>
+        <div class="amt">499<small> 元 / 年</small></div>
+        <p>全部 52 个功能点、全部模块。<br>老客户续费 299 元 / 年。</p>
+      </div>
+      <div class="pr">
+        <h4>行业定制版</h4>
+        <div class="amt">3,980<small> 元起</small></div>
+        <p>按你的行业、账号和打法做定制配置。</p>
+      </div>
+      <div class="pr">
+        <h4>机构版</h4>
+        <div class="amt">39,800<small> 元起</small></div>
+        <p>团队 / 多账号 / 渠道合作，含专属支持。</p>
+      </div>
+    </div>
+    <p class="note">数据说明：你的运营数据只存在你自己的浏览器里，不上传、卖家看不到，支持一键导出备份。换电脑、换手机导进去就行。</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="end">
+    <div>
+      <h3>先免费试一遍，再决定。</h3>
+      <p>体验版是演示数据，但 52 个功能点全部能点、能跑，看完就知道它替你干了哪些活。</p>
+    </div>
+    <div class="qr">
+      <img src="qr-demo.png" alt="体验二维码">
+      <div><b>扫码免费体验</b><span>微信扫一扫 · 或点上面的按钮</span></div>
+    </div>
+  </div>
+  <p class="foot">Crazy Friday. · 小红书AI运营工作台<br>加微信开通：R26184352Y</p>
+<p class="foot" style="padding-bottom:14px"><a href="partner.html" id="partnerLink" style="color:var(--red);font-weight:800;text-decoration:none">想做城市合伙人？看「星火合伙人计划」→</a></p>
+<p class="foot" style="padding-bottom:44px"><a href="enterprise.html" id="entLink" style="color:var(--red);font-weight:800;text-decoration:none">团队要用？看「企业版与品牌授权」→</a></p>
+</div>
+
+<script>
+(function(){
+  var sc='';
+  try{
+    var m=/[?&]sharecode=([^&#]+)/.exec(location.search||'');
+    if(m) sc=decodeURIComponent(m[1]);
+  }catch(e){}
+  /* sc 为空（自托管域名）时不拼 sharecode，避免出现空参数 */
+  function u(base, sep){ return base + (sc ? sep + 'sharecode=' + encodeURIComponent(sc) : ''); }
+  function fix(id){
+    var a=document.getElementById(id);
+    if(a) a.href=u('https://67dc4cac7be384.app.lhr.life/?demo=1&from=intro','&');
+  }
+  fix('ctaDemo'); fix('topDemo');
+  var pl=document.getElementById('partnerLink'); if(pl) pl.href=u('partner.html','?');
+  var el=document.getElementById('entLink'); if(el) el.href=u('enterprise.html','?');
+})();
+</script>
+</body>
+</html>
