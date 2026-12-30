@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务执行 — Crazy Friday</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main>
+      <div class="wrap">
+        <div style="display:flex;align-items:center;gap:10px;padding:22px 0 4px;font-size:12px;color:var(--ink-3)">
+          <a href="index.html" style="color:var(--ink-2)">工作空间</a><span>/</span><span>任务</span>
+          <span class="tag warn" style="height:20px;margin-left:6px">演示环境</span>
+        </div>
+
+        <div class="task-shell">
+          <div>
+            <div class="task-main">
+              <div class="task-top">
+                <span class="tag green" style="height:22px" id="taskStatus">执行中</span>
+                <span class="q" id="taskQ">—</span>
+                <span style="margin-left:auto;font-size:11.5px;color:var(--ink-3)" id="taskId"></span>
+              </div>
+              <div class="task-canvas" id="canvas"></div>
+            </div>
+
+            <div id="resultBox" style="margin-top:18px"></div>
+          </div>
+
+          <aside class="task-side">
+            <div class="side-card">
+              <h4>任务信息</h4>
+              <div class="kv"><span>任务编号</span><b id="kvId">—</b></div>
+              <div class="kv"><span>识别类型</span><b id="kvType">—</b></div>
+              <div class="kv"><span>预计消耗</span><b id="kvCost">3 积分</b></div>
+              <div class="kv"><span>已用时间</span><b id="kvTime">0s</b></div>
+              <div class="kv"><span>执行环境</span><b>演示 · 未接模型</b></div>
+            </div>
+
+            <div class="side-card" style="background:#FFFBF3;border-color:#EFE0C8">
+              <h4 style="color:var(--warn)">这一页不是真实执行</h4>
+              <div class="hint" style="color:#7C6537">
+                当前没有配置模型与沙箱凭证，所以这里的进度是<b>界面状态演示</b>，不会调用任何供应商，也不会扣积分。
+                接上任务引擎后，这里会显示真实步骤、真实日志与真实失败原因。
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <a class="btn btn-ghost btn-sm" href="index.html">返回工作空间</a>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h4>完成后可以</h4>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+                <button class="btn btn-ghost btn-sm btn-block" id="toProject">存入项目</button>
+                <a class="btn btn-ghost btn-sm btn-block" href="submit.html">发布为作品</a>
+                <a class="btn btn-ghost btn-sm btn-block" href="module.html?m=sell">申请开卖</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q') || params.get('demo') || '做一份 8 页的行业研究报告';
+  const isDemoTemplate = !!params.get('demo');
+
+  const id = 'T-' + Date.now().toString(36).toUpperCase().slice(-6);
+  $('#taskQ').textContent = q;
+  $('#taskId').textContent = '本地演示 · 未入队';
+  $('#kvId').textContent = id;
+
+  // 类型识别
+  function detect(s){
+    if(/PPT|演示|幻灯片/i.test(s)) return {k:'ppt', label:'做 PPT', steps:['解析目标与受众','生成大纲（8 节）','填充每页内容与备注','渲染版式']};
+    if(/研究|调研|报告|行业/i.test(s)) return {k:'research', label:'深度研究', steps:['拆解研究问题与范围','检索并打开来源','归纳结论与争议','成稿并标注引用']};
+    if(/图|海报|视觉|设计/i.test(s)) return {k:'image', label:'图片创作', steps:['解析画面要素','生成构图与色彩方案','出图（2 个版本）','检查文字位与留白']};
+    if(/H5|网站|应用|页面|系统/i.test(s)) return {k:'app', label:'开发应用', steps:['确定范围与页面结构','生成前端与表单','隔离环境构建','验证提交链路']};
+    if(/数据|分析|表/i.test(s)) return {k:'data', label:'数据分析', steps:['读取字段与缺失项','清洗并记录规则','计算指标','生成图表与结论']};
+    if(/每天|定时|自动|汇总/i.test(s)) return {k:'auto', label:'自动化', steps:['选择输入与连接器','配置步骤与触发时间','试运行一次','启用计划']};
+    return {k:'general', label:'通用任务', steps:['理解目标','拆解为可执行步骤','执行并产出','自检结果']};
+  }
+  const t = detect(q);
+  $('#kvType').textContent = t.label;
+  const cost = {ppt:8, research:12, image:6, app:15, data:5, auto:4, general:3}[t.k];
+
+  $('#canvas').innerHTML = `
+    <div class="run-list" id="runList">
+      ${t.steps.map((s,i) => `<div class="run-step" data-i="${i}">
+        <span class="run-dot">${i+1}</span>
+        <div><b>${s}</b><span data-sub>等待中</span></div>
+      </div>`).join('')}
+    </div>`;
+
+  $('#kvCost').textContent = cost + ' 积分（预估，未扣）';
+
+  // 计时
+  let sec = 0;
+  const timer = setInterval(() => { sec++; $('#kvTime').textContent = sec + 's'; }, 1000);
+
+  const steps = $$('#runList .run-step');
+  let cur = 0;
+  function tick(){
+    if(cur >= steps.length){ finish(); return; }
+    const el = steps[cur];
+    el.classList.add('on');
+    el.querySelector('[data-sub]').textContent = '进行中…';
+    setTimeout(() => {
+      el.classList.remove('on'); el.classList.add('done');
+      el.querySelector('.run-dot').innerHTML = '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>';
+      el.querySelector('[data-sub]').textContent = '完成';
+      cur++;
+      setTimeout(tick, 260);
+    }, 780 + Math.random()*420);
+  }
+  setTimeout(tick, 420);
+
+  function finish(){
+    clearInterval(timer);
+    $('#taskStatus').textContent = '已完成';
+    $('#taskStatus').className = 'tag green';
+    $('#taskStatus').style.height = '22px';
+    $('#kvCost').textContent = cost + ' 积分';
+
+    const title = isDemoTemplate ? q : q.slice(0, 30) + (q.length > 30 ? '…' : '');
+    $('#resultBox').innerHTML = `
+      <div class="card" style="overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line-2);background:#FCFDFC">
+          <span class="tag green">成果</span>
+          <b style="font-size:13.5px">${title}</b>
+          <span style="margin-left:auto;font-size:11.5px;color:var(--ink-3)">用时 ${sec}s · 消耗 ${cost} 积分（演示不扣费）</span>
+        </div>
+        <div style="padding:20px 18px">
+          ${resultHTML(t.k, q)}
+          <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="again">继续修改</button>
+            <button class="btn btn-ghost btn-sm" id="download">下载文件</button>
+            <button class="btn btn-ghost btn-sm" id="toProject2">存入项目</button>
+            <a class="btn btn-ghost btn-sm" href="submit.html">发布为作品</a>
+          </div>
+          <div style="margin-top:14px;font-size:11px;color:var(--ink-4);line-height:1.6">
+            示例结果用于展示结构。真实生成会带上模型版本、来源、消耗与错误摘要，可逐条对应到任务记录。
+          </div>
+        </div>
+      </div>`;
+    ['again','download','toProject2'].forEach(x => {
+      $('#'+x) && $('#'+x).addEventListener('click', () => {
+        if(x==='again') location.href = 'index.html#composer';
+        else toast(x==='download' ? '演示环境没有真实文件，接入导出服务后可下载 DOCX / PPTX' : '需要登录并接入项目库');
+      });
+    });
+  }
+
+  function resultHTML(k, q){
+    if(k === 'ppt'){
+      return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        ${[1,2,3,4,5,6,7,8].map(i=>`<div style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:5px">
+          <div style="font-size:7px;color:var(--ink-4)">0${i}</div>
+          <div style="height:5px;width:80%;background:#22302C;border-radius:2px"></div>
+          <div style="height:3px;width:60%;background:#DCE4E0;border-radius:2px"></div>
+          <div style="margin-top:auto;height:14px;background:#F2F6F4;border-radius:3px"></div>
+        </div>`).join('')}
+      </div><div style="margin-top:10px;font-size:12px;color:var(--ink-2)">8 页 · 可编辑 PPTX · 含演讲备注</div>`;
+    }
+    if(k === 'image'){
+      return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="aspect-ratio:4/3;border-radius:8px;background:linear-gradient(150deg,#E9DCC8,#B99F7C)"></div>
+        <div style="aspect-ratio:4/3;border-radius:8px;background:linear-gradient(150deg,#D7E3DC,#87A597)"></div>
+      </div><div style="margin-top:10px;font-size:12px;color:var(--ink-2)">2 个版本 · 与参考图的关系已记录，可回退原图</div>`;
+    }
+    if(k === 'app'){
+      return `<div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff">
+          <div style="font-size:12.5px;font-weight:600">活动报名</div>
+          <div style="height:26px;border:1px solid var(--line);border-radius:6px;margin-top:10px"></div>
+          <div style="height:26px;border:1px solid var(--line);border-radius:6px;margin-top:8px"></div>
+          <div style="height:26px;border-radius:6px;background:var(--brand);margin-top:10px"></div>
+        </div>
+        <div style="width:120px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff">
+          <div style="height:34px;background:#F2F6F4;border-radius:5px"></div>
+          <div style="height:5px;width:70%;background:#DCE4E0;border-radius:2px;margin-top:8px"></div>
+          <div style="height:5px;width:50%;background:#EEF2F0;border-radius:2px;margin-top:5px"></div>
+          <div style="height:18px;background:var(--brand);border-radius:4px;margin-top:12px"></div>
+        </div>
+      </div><div style="margin-top:10px;font-size:12px;color:var(--ink-2)">页面 + 表单 + 名单已生成 · 构建通过 · 预览为私有</div>`;
+    }
+    if(k === 'data'){
+      return `<div style="display:flex;gap:16px;align-items:flex-end;height:130px;padding:0 6px">
+        ${[42,58,36,74,52,66,88].map(v=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;align-items:center">
+          <div style="width:100%;height:${v}%;background:var(--brand);opacity:.75;border-radius:3px"></div>
+          <span style="font-size:9px;color:var(--ink-4)">${v}</span></div>`).join('')}
+      </div><div style="margin-top:10px;font-size:12px;color:var(--ink-2)">清洗规则 3 条 · 图表数据来自计算结果 · 可下载 XLSX</div>`;
+    }
+    if(k === 'auto'){
+      return `<div style="border:1px solid var(--line);border-radius:8px;overflow:hidden">
+        ${['每天 09:00 拉取来源','去重并生成摘要','发送到邮箱','记录运行结果'].map((s,i)=>
+          `<div style="display:flex;align-items:center;gap:10px;padding:10px 13px;border-bottom:${i<3?'1px solid var(--line-2)':'0'}">
+            <span style="width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:10px;font-weight:700">${i+1}</span>
+            <span style="font-size:12.5px">${s}</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--ink-3)">已配置</span>
+          </div>`).join('')}
+      </div><div style="margin-top:10px;font-size:12px;color:var(--ink-2)">计划已保存但未启用 · 启用前会先试运行一次，不会向真实收件人发送</div>`;
+    }
+    // research / general
+    return `<div style="display:grid;grid-template-columns:1fr;gap:14px">
+      <div>
+        <div style="font-size:15px;font-weight:700;letter-spacing:-.02em">${q.slice(0,26)}${q.length>26?'…':''}</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:4px">研究简报 · 4 个部分 · 6 条来源</div>
+      </div>
+      ${['结论先行：三个判断与适用边界','证据：哪些数据支持，哪些还不支持','争议：两种相反的解释','下一步：还需要验证什么'].map((s,i)=>
+        `<div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums;margin-top:2px">0${i+1}</span>
+          <div><div style="font-size:12.5px;font-weight:600">${s}</div>
+            <div style="height:4px;width:${88-i*9}%;background:#EDF1EF;border-radius:2px;margin-top:6px"></div>
+            <div style="height:4px;width:${72-i*8}%;background:#F3F6F4;border-radius:2px;margin-top:4px"></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  $('#toProject').addEventListener('click', () => toast('需要登录并接入项目库后可用'));
+})();
+</script>
+</body>
+</html>

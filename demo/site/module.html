@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Crazy Friday</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main>
+      <div class="wrap" id="modRoot"></div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+/* 模块注册表：每个模块有自己的标题、说明、内容与状态，不共用一张空白页 */
+const MODULES = {
+  projects:{
+    nav:'projects', title:'项目与文件', icon:'folder', status:'live',
+    sub:'所有任务、成果、文件与交付的共同容器。一个项目里可以同时有文稿、PPT、图片、应用版本和客户需求。',
+    cta:{t:'新建项目', h:'index.html#composer'},
+    cards:[
+      {t:'还没有项目', d:'从工作空间提交第一个任务后，成果会自动归入项目。也可以先建空项目再放资料。', st:'空'},
+      {t:'版本不覆盖', d:'每个成果保留历史版本，可以比较、恢复、另存为。原文件与衍生文件分开存放。', st:'已实现'},
+      {t:'分享有边界', d:'分享某个成果时只开放那个版本，不会把整个项目公开；授权撤销后立即停止新下载。', st:'已实现'}
+    ],
+    note:'演示环境没有真实文件存储。接入对象存储后，这里会显示真实容量、上传进度与回收站。'
+  },
+  automations:{
+    nav:'auto', title:'自动化', icon:'bolt', status:'beta',
+    sub:'AI 员工是可配置的任务角色与工作流模板，必须有实际工具、权限和成果，不用虚构姓名头像冒充真人团队。',
+    cta:{t:'新建自动化', h:'index.html#composer'},
+    cards:[
+      {t:'每日 AI 资料摘要', d:'每天 09:00 拉取指定来源，去重后生成 300 字摘要发到邮箱。', st:'模板'},
+      {t:'每周内容计划', d:'按账号定位生成 5 条选题与发布时间，输出到内容日历。', st:'模板'},
+      {t:'表格分析报告', d:'每周读取同一张表，按固定口径计算并生成图表。', st:'模板'},
+      {t:'到期服务提醒', d:'客户服务到期前 7 天提醒，附上次交付记录。', st:'模板'}
+    ],
+    note:'计划任务需要持久化调度。当前没有运行记录，因此不显示“上次运行成功”。'
+  },
+  brain:{
+    nav:'brain', title:'超脑工坊', icon:'brain', status:'beta',
+    sub:'写文档、做 PPT、方案策划与模板复用。左侧任务与资料、中间编辑成果、右侧步骤与引用。',
+    cta:{t:'新建文档任务', h:'index.html#composer'},
+    cards:[
+      {t:'写文档', d:'生成大纲 → 你调整 → 成稿。支持标题、段落、表格、图片与来源脚注。', st:'内测'},
+      {t:'做 PPT', d:'结构化内容 + 渲染排版，输出可编辑 PPTX，不是每页截图。', st:'内测'},
+      {t:'方案策划', d:'给定目标与约束，输出可执行方案与风险项。', st:'内测'},
+      {t:'模板复用', d:'把改好的版式存成模板，下次直接套用。', st:'筹备'}
+    ],
+    note:'导出依赖文档渲染服务。未配置时只能在线编辑，不会显示“下载成功”。'
+  },
+  build:{
+    nav:'build', title:'造物工坊', icon:'cube', status:'beta',
+    sub:'描述一个应用，得到能真的打开、真的提交表单的网站或 H5。每项目独立沙箱，构建日志是真实日志。',
+    cta:{t:'新建应用', h:'index.html#composer'},
+    cards:[
+      {t:'网站 / 落地页', d:'响应式页面、表单、事件埋点，可绑定域名发布。', st:'内测'},
+      {t:'H5 小应用', d:'移动端优先，表单真实写库，支持导出名单。', st:'内测'},
+      {t:'内部工具', d:'把多张表格合成一个台，带权限与操作记录。', st:'内测'},
+      {t:'发布与回滚', d:'发布前确认版本、可见性、域名与费用；保留历史版本可回滚。', st:'需配置'}
+    ],
+    note:'代码运行在隔离环境，不接触主站密钥。当前未配置沙箱与部署适配器。'
+  },
+  'ai-camp':{
+    nav:'camp', title:'AI营 · 每日发现', icon:'sparkles', status:'live',
+    sub:'整个 AI 圈的新产品、模型更新、开源项目、工具教程与变现实践。不是培训营，也不是平台公告栏。',
+    cta:{t:'订阅主题', h:'module.html?m=ai-camp'},
+    cards:[
+      {t:'AI 动态', d:'模型发布、能力更新、价格变化。保存原发布日期，不用抓取时间冒充新闻时间。', st:'待接入'},
+      {t:'开源项目', d:'可跑起来的仓库，标注 License、依赖与最少运行条件。', st:'待接入'},
+      {t:'工具与教程', d:'解决具体问题的用法，不是功能罗列。', st:'待接入'},
+      {t:'变现实践', d:'区分作者自述、可查佐证与平台实测，不写“稳赚”。', st:'待接入'}
+    ],
+    note:'上次同步 2026-10-29 09:00。来源抓取未接入前显示空状态，不编造今日热点。'
+  },
+  cases:{
+    nav:'cases', title:'案例与作品', icon:'images', status:'live',
+    sub:'客户交付、自用实践、产品演示、概念设计分开标注。每个案例写清角色、范围、时间与公开授权范围。',
+    cta:{t:'我有类似需求', h:'module.html?m=enterprise'},
+    cards:CASES.map(c => ({t:c.name, d:c.line + ' · ' + c.role + ' · ' + c.span, st:c.status}))
+  },
+  opportunities:{
+    nav:'opps', title:'机会广场', icon:'megaphone', status:'beta',
+    sub:'把需求与能做事的人放到一起。发布需求免费，接单方需要完成身份与服务能力核验。',
+    cta:{t:'发布需求', h:'module.html?m=enterprise'},
+    cards:[
+      {t:'需要一个预约系统', d:'婚纱门店 · 档期与试穿预约 · 预算 8k–15k · 期望 4 周', st:'示例'},
+      {t:'品牌视觉升级', d:'咖啡品牌 · 主视觉 + 包装 · 预算 5k–10k', st:'示例'},
+      {t:'把 Excel 流程搬上线', d:'贸易公司 · 报价与订单 · 预算 15k+', st:'示例'}
+    ],
+    note:'以上为结构示例，不是真实客户需求。真实需求需要登录后发布并经过审核。'
+  },
+  creators:{
+    nav:'makers', title:'达人汇', icon:'users', status:'planned',
+    sub:'找到能帮你交付的人：设计、开发、内容、投放。首期只做资料展示与合作意向，不做担保交易。',
+    cta:{t:'申请入驻', h:'submit.html'},
+    cards:[
+      {t:'资料核验中', d:'身份、作品与可接单范围需要人工核验，通过后才展示。', st:'筹备'},
+      {t:'不承诺效果', d:'不展示“保证涨粉”“保证转化”这类无法验证的承诺。', st:'规则'},
+      {t:'合作留痕', d:'意向、报价、交付节点记录在同一条链路上，不另建一套订单。', st:'设计'}
+    ],
+    note:'当前没有已核验的达人资料，因此列表为空。空状态不补假头像。'
+  },
+  services:{
+    nav:'services', title:'接单工坊', icon:'briefcase', status:'beta',
+    sub:'把服务做成可评估的项目：范围、周期、交付物、验收标准。不做“先做出来看看”。',
+    cta:{t:'提交需求评估', h:'module.html?m=enterprise'},
+    cards:[
+      {t:'网站 / H5 开发', d:'5–15 个工作日 · 含设计与前端 · 交付源码与部署', st:'可接'},
+      {t:'内部系统定制', d:'3–8 周 · 需求梳理、里程碑交付、30 天缺陷修复', st:'可接'},
+      {t:'AI 能力接入', d:'把模型接进现有流程 · 按接口实际情况评估', st:'可接'},
+      {t:'内容代运营', d:'暂不提供 · 不做无法承诺的涨粉服务', st:'不接'}
+    ]
+  },
+  'co-create':{
+    nav:'cocreate', title:'共创局', icon:'handshake', status:'planned',
+    sub:'带着想法找伙伴：你出方向与资源，对方出能力，成果与收益按事先约定分配。',
+    cta:{t:'发起共创', h:'module.html?m=enterprise'},
+    cards:[
+      {t:'共创需要三件事', d:'清楚的分工、可验收的里程碑、写下来的分配规则。缺一件就不发起。', st:'规则'},
+      {t:'当前无进行中的项目', d:'没有真实项目时不展示虚构的合作方与进度。', st:'空'}
+    ],
+    note:'共创涉及收益分配，需在开始前形成书面约定。平台不代持资金。'
+  },
+  growth:{
+    nav:'growth', title:'增长联盟', icon:'trending', status:'planned',
+    sub:'把你的产品交给合适的人推广，按可核验的结果结算。首期只做意向登记与人工对接。',
+    cta:{t:'登记推广意向', h:'submit.html?type=promo'},
+    cards:[
+      {t:'推广位与联盟不同', d:'广告位是买曝光，联盟是按结果分成。两者分开记账，不混在一个钱包里。', st:'规则'},
+      {t:'结算需可核验', d:'没有可靠的归因与对账，不做自动分账。', st:'筹备'}
+    ]
+  },
+  sell:{
+    nav:'sell', title:'开卖', icon:'tag', status:'planned',
+    sub:'把服务变成可购买的产品：权益、价格、交付、退款规则都写清楚。当前为筹备状态。',
+    cta:{t:'了解开通条件', h:'module.html?m=billing'},
+    cards:[
+      {t:'自营商品先行', d:'先跑通自营的购买与交付，再考虑第三方。', st:'筹备'},
+      {t:'权益按产品绑定', d:'不做全站不限量会员；一次购买对应明确的产品与期限。', st:'设计'},
+      {t:'支付未接入', d:'没有支付凭证时不伪造付款成功，也不显示“立即购买”。', st:'待配置'}
+    ],
+    note:'开卖入口在支付与权益链路验证通过前保持筹备，不用“即将上线”吊着用户。'
+  },
+  extensions:{
+    nav:'ext', title:'扩展中心', icon:'grid', status:'beta',
+    sub:'可安装执行的技能与连接器。与 Store 展示产品不同：这里的东西装进你的工作空间后会被任务调用。',
+    cta:{t:'浏览技能', h:'store.html'},
+    cards:[
+      {t:'文档导出', d:'DOCX / PPTX / PDF 渲染，需要配置导出服务。', st:'需配置'},
+      {t:'数据连接器', d:'CSV、PostgreSQL、飞书表格。只读权限优先。', st:'内测'},
+      {t:'浏览器检索', d:'允许任务检索并打开来源，保存抓取时间。', st:'内测'},
+      {t:'邮件发送', d:'用于自动化结果投递，需要发信域名验证。', st:'需配置'}
+    ]
+  },
+  opc:{
+    nav:'opc', title:'OPC 创业站', icon:'rocket', status:'live',
+    sub:'一人公司的实践路径：先有一个能交付的能力，再有一条能收钱的通道，最后才是规模化。',
+    cta:{t:'看 OPC 专区', h:'store.html?c=opc'},
+    cards:[
+      {t:'第 1 步：一个能交付的能力', d:'选一个你已经在做的事，把它做成可重复的流程。', st:'路径'},
+      {t:'第 2 步：一个能被找到的位置', d:'把能力放进 Store 或案例，让别人知道你能做什么。', st:'路径'},
+      {t:'第 3 步：一条能收钱的通道', d:'先跑通自营，再考虑平台化。', st:'路径'},
+      {t:'第 4 步：把重复的部分交给 AI', d:'自动化只做已经跑通的事，不用它掩盖流程问题。', st:'路径'}
+    ]
+  },
+  billing:{
+    nav:'', title:'积分与账单', icon:'card', status:'live',
+    sub:'积分按次消耗，提交前显示预估值。没有订阅陷阱：不用就不扣。',
+    cta:{t:'查看套餐', h:'module.html?m=billing'},
+    cards:[
+      {t:'当前余额 2,480 积分', d:'新用户赠 50，任务完成才扣费，取消不扣已完成步骤之外的费用。', st:'可用'},
+      {t:'消耗记录', d:'每条记录对应任务编号、模型版本与实际用量。', st:'空'},
+      {t:'套餐', d:'100 / 500 / 2000 三档，价格在开通页确认后展示。', st:'待定价'}
+    ],
+    note:'支付未接入，因此不显示“立即购买”。'
+  },
+  notifications:{
+    nav:'', title:'消息通知', icon:'bell', status:'live',
+    sub:'任务完成、审核结果、交付提醒与系统公告。个人消息不进公共搜索。',
+    cta:{t:'全部标为已读', h:'module.html?m=notifications'},
+    cards:[
+      {t:'任务完成', d:'你的「行业研究」已生成，可查看成果。', st:'未读'},
+      {t:'审核结果', d:'产品「示例」进入人工初审，预计 1–3 个工作日。', st:'未读'},
+      {t:'系统公告', d:'AI Store 上线，基础入驻免费。', st:'已读'}
+    ],
+    note:'示例消息，不代表真实事件。'
+  },
+  enterprise:{
+    nav:'', title:'企业服务与定制', icon:'briefcase', status:'live',
+    sub:'从需求梳理到上线验收。先做范围与验收标准，再报价；不做“先做出来看看”。',
+    cta:{t:'提交需求', h:'module.html?m=enterprise'},
+    cards:[
+      {t:'需求梳理（1–3 天）', d:'访谈、现有流程、边界与不做清单，输出一页需求说明。', st:'可约'},
+      {t:'方案与报价', d:'按范围、里程碑与验收标准报价，不按人天模糊估算。', st:'可约'},
+      {t:'交付与验收', d:'按里程碑交付，每段可验收；交付后 30 天缺陷修复。', st:'可约'},
+      {t:'不接的情况', d:'需求无法验收、预算与范围严重不匹配、要求承诺经营结果。', st:'边界'}
+    ]
+  },
+  partners:{
+    nav:'', title:'渠道与品牌合作', icon:'trending', status:'beta',
+    sub:'内容合作、渠道分销、品牌联名与行业解决方案。合作前先确认双方能交付什么。',
+    cta:{t:'提交合作意向', h:'module.html?m=cooperation'},
+    cards:[
+      {t:'内容合作', d:'联合选题、案例共创、课程与直播。', st:'可谈'},
+      {t:'渠道分销', d:'按产品授权与结算规则单独约定。', st:'可谈'},
+      {t:'行业方案', d:'面向门店、教育、内容团队的场景化方案。', st:'可谈'}
+    ]
+  },
+  cooperation:{
+    nav:'', title:'商务与投资合作', icon:'handshake', status:'beta',
+    sub:'资料空间与合作流程。所有材料需经双方确认后才对外披露。',
+    cta:{t:'索取资料', h:'module.html?m=cooperation'},
+    cards:[
+      {t:'公司与产品资料', d:'产品矩阵、技术架构、交付能力。需签署保密约定后提供。', st:'需申请'},
+      {t:'经营数据', d:'不公开未经审计的收入与增长数字。', st:'不披露'},
+      {t:'合作流程', d:'意向 → 双方尽调 → 条款 → 签署。不跳步。', st:'流程'}
+    ]
+  },
+  'studio-listings':{
+    nav:'', title:'我的入驻', icon:'store', status:'live',
+    sub:'管理你提交的产品：草稿、待审核、补资料、已公开、已下架。',
+    cta:{t:'发布新产品', h:'submit.html'},
+    cards:[
+      {t:'还没有提交过产品', d:'从「发布我的产品」开始，基础入驻免费，人工审核。', st:'空'}
+    ]
+  },
+  'content-desk':{
+    nav:'', title:'小红书 AI 运营工作台', icon:'pen', status:'live',
+    sub:'平台自营，已上线运行。选题、拆解、创作、排期、复盘，一条内容流水线跑完。',
+    cta:{t:'打开工作台', h:'/?demo=1'},
+    cards:[
+      {t:'选题雷达', d:'按赛道与近期数据给选题，标注依据；可以直接进创作。', st:'已上线'},
+      {t:'爆款拆解', d:'把笔记拆成结构：钩子、信息密度、行动指令，产出可复用模板。', st:'已上线'},
+      {t:'AI 创作 + 排期', d:'一个赛道一套语气，写完直接排进内容日历。', st:'已上线'},
+      {t:'数据复盘', d:'发布热力图看节奏、内容漏斗看漏在哪一步，导出 Markdown 进周报。', st:'已上线'},
+      {t:'素材库', d:'图片存本地图库（IndexedDB），主数据只留缩略图，不再撞 5MB 上限。', st:'已上线'},
+      {t:'变现与达人库', d:'商单、带货、咨询三种口径分开记，达人库按赛道归档。', st:'已上线'}
+    ],
+    note:'数据默认存在客户自己的设备上，不上传服务器；授权状态与到期日由服务端校验，可随时撤销。'
+  },
+  weimo:{
+    nav:'', title:'WEIMO 未茉 · 门店系统', icon:'briefcase', status:'live',
+    sub:'婚纱与礼服门店的预约、量体、档期与客户跟进。来自真实客户交付的脱敏演示。',
+    cta:{t:'预约演示', h:'module.html?m=enterprise'},
+    cards:[
+      {t:'档期与试穿预约', d:'按礼服与时段排期，冲突自动拦截。', st:'已交付'},
+      {t:'客户档案', d:'量体数据、沟通记录与偏好，权限分级。', st:'已交付'},
+      {t:'交付节点', d:'改衣、取件、回访提醒。', st:'已交付'},
+      {t:'演示环境', d:'独立示例数据，不连接任何真实门店后台。', st:'说明'}
+    ],
+    note:'原客户定制版不默认拥有转售权，这里展示的是可复用范围内的定制能力。'
+  }
+};
+
+(function(){
+  const m = new URLSearchParams(location.search).get('m') || 'projects';
+  const d = MODULES[m] || MODULES.projects;
+
+  document.title = d.title + ' — Crazy Friday';
+  if(d.nav) document.body.dataset.page = d.nav;
+
+  const stMap = {live:['可用','green'], beta:['内测',''], planned:['筹备','warn']};
+  const navSt = d.status ? stMap[d.status] : null;
+
+  $('#modRoot').innerHTML = `
+    <div class="mod-hero">
+      <h1><span class="icbox">${ic(d.icon)}</span>${d.title}
+        ${navSt ? `<span class="tag ${navSt[1]}" style="height:24px">${navSt[0]}</span>` : ''}
+      </h1>
+      <p>${d.sub}</p>
+      ${d.cta ? `<div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="${d.cta.h}">${d.cta.t}</a>
+        <a class="btn btn-ghost" href="index.html">回到工作空间</a>
+      </div>` : ''}
+    </div>
+
+    <div class="mod-grid">
+      ${d.cards.map((c, i) => `
+        <div class="mod-card">
+          <div class="idx">${String(i+1).padStart(2,'0')}</div>
+          <h3>${c.t}</h3>
+          <p>${c.d}</p>
+          <div class="st"><span class="tag ${/筹备|待配置|不接|不披露|需申请|空|待定价/.test(c.st)?'warn':'green'}" style="height:20px">${c.st}</span></div>
+        </div>`).join('')}
+    </div>
+
+    ${d.note ? `<div class="rank-note" style="margin-top:22px;max-width:760px">
+      <span class="ico">${ic('info')}</span><div>${d.note}</div>
+    </div>` : ''}
+
+    <div style="margin-top:26px;padding-bottom:60px;font-size:11.5px;color:var(--ink-4);line-height:1.7;max-width:760px">
+      模块状态与线上版本一致：已上线的能力现在打开就能用，未接入的能力不会标“已上线”，没有真实数据的位置不填数字。
+    </div>`;
+
+  // 侧栏需要按模块重新高亮
+  renderSidebar();
+})();
+</script>
+</body>
+</html>

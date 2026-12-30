@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crazy Friday · 让 AI，把想法变成成果</title>
+<meta name="description" content="研究、创作、开发与自动化，在一个工作空间完成。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="home">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap">
+          <h1>让 AI，把想法变成<span class="accent">成果</span>。</h1>
+          <p class="hero-sub">研究、创作、开发与自动化，在一个工作空间完成。</p>
+
+          <!-- composer -->
+          <div class="composer" id="composer">
+            <label for="composerInput" style="position:absolute;left:-9999px">描述你的目标</label>
+            <textarea class="composer-in" id="composerInput" rows="1"
+              placeholder="描述你的目标，或添加文件、图片与链接"></textarea>
+            <div class="composer-hint" id="composerHint">例如：做一份行业研究、设计产品海报，或开发一个小应用</div>
+            <div class="attached" id="attached"></div>
+            <div class="composer-bar">
+              <div class="composer-spacer"></div>
+              <button class="cbar-btn" id="btnMic" aria-label="语音输入"></button>
+              <button class="send" id="btnSend" aria-label="开始任务" disabled></button>
+            </div>
+          </div>
+
+          <div class="composer-foot">
+            <span class="hide-s">首个任务免费</span><span class="sep hide-s"></span>
+            <span class="hide-s">不需要绑定信用卡</span><span class="sep hide-s"></span>
+            <span>本次预计 3 积分 · 新用户赠 50</span>
+          </div>
+
+          <!-- quick caps -->
+          <div class="caps" id="caps"></div>
+        </div>
+      </section>
+
+      <div class="wrap">
+
+        <!-- 自营产品 · 已上线 -->
+        <section class="sec" data-reveal style="padding-top:6px">
+          <div class="sec-head">
+            <div>
+              <h2>自营产品 · 已经跑起来了</h2>
+              <div class="sub">不是预告，也不是演示环境：真实客户在用，今天就能打开</div>
+            </div>
+            <a class="more" href="product.html?slug=xiaohongshu-desk">产品详情
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.4 5.8 19.6 12l-6.2 6.2"/></svg>
+            </a>
+          </div>
+
+          <a class="cf-launch" href="/?demo=1">
+            <span class="mark" aria-hidden="true">红</span>
+            <div class="meta">
+              <h3>小红书 AI 运营工作台</h3>
+              <p>选题 → 爆款拆解 → AI 创作 → 排期 → 复盘，一条流水线跑完。26 个功能模块，配 ⌘K 全局搜索；素材存本地图库，不占主数据。</p>
+              <div class="tags">
+                <span class="tag green">已上线</span>
+                <span class="tag">26 个模块</span>
+                <span class="tag">真实客户在用</span>
+                <span class="tag">数据存本地</span>
+              </div>
+            </div>
+            <span class="go">打开工作台 →</span>
+          </a>
+        </section>
+
+        <!-- 从一个成果开始 -->
+        <section class="sec" id="sec-results" data-reveal>
+          <div class="sec-head">
+            <div>
+              <h2>从一个成果开始</h2>
+              <div class="sub">示例模板，可直接改；生成的是可编辑文件，不是截图</div>
+            </div>
+            <div class="filters" id="resultFilters">
+              <button class="on" data-f="pick">精选</button>
+              <button data-f="office">办公提效</button>
+              <button data-f="visual">视觉创作</button>
+              <button data-f="app">应用开发</button>
+            </div>
+          </div>
+          <div class="results" id="results"></div>
+        </section>
+
+        <!-- AI Store 精选 -->
+        <section class="sec" data-reveal>
+          <div class="sec-head">
+            <div>
+              <h2>AI Store · 精选产品</h2>
+              <div class="sub">找到工具，发布产品，连接用户与伙伴</div>
+            </div>
+            <a class="more" href="store.html">进入应用广场
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.4 5.8 19.6 12l-6.2 6.2"/></svg>
+            </a>
+          </div>
+          <div class="strip">
+            <div class="strip-head">
+              <span class="tag green">本期精选</span>
+              <span style="font-size:11.5px;color:var(--ink-3)">编辑基于可用性、真实接入方式与信息完整度选择，非算法排名</span>
+              <a href="rankings.html" style="margin-left:auto;font-size:12px;color:var(--ink-2)">看榜单 →</a>
+            </div>
+            <div class="strip-grid" id="storeStrip"></div>
+          </div>
+        </section>
+
+        <!-- 让成果连接更多可能 -->
+        <section class="sec" data-reveal>
+          <div class="sec-head">
+            <div>
+              <h2>让成果，连接更多可能</h2>
+              <div class="sub">做出来只是第一步，接下来是找到人、找到买家</div>
+            </div>
+          </div>
+          <div class="connect" id="connect"></div>
+        </section>
+
+        <!-- AI营 -->
+        <section class="sec" data-reveal>
+          <div class="camp">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.6 4.6 1.9-4.6 1.9L12 16.2l-1.9-4.6L5.5 9.7l4.6-1.9z"/><path d="M18.4 15.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>
+            </span>
+            <div class="tx">
+              <b>AI营 · 每日发现 <span class="tag" style="height:19px;font-size:10.5px">内容示例</span></b>
+              <p>模型更新、开源项目、工具与变现实践 · 上次同步 2026-10-29 09:00</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="module.html?m=ai-camp">进入 AI 营</a>
+          </div>
+        </section>
+
+        <footer class="foot">
+          <div class="foot-in">
+            <span>© 2026 Crazy Friday</span>
+            <div class="foot-links">
+              <a href="store.html">AI Store</a>
+              <a href="rankings.html">榜单</a>
+              <a href="submit.html">产品入驻</a>
+              <a href="module.html?m=enterprise">企业服务</a>
+              <a href="module.html?m=partners">商务合作</a>
+            </div>
+            <span class="cp">示例模板与演示数据均已标注 · 不含虚构用户与成交</span>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+/* ---------- 快捷能力 ---------- */
+const CAPS = [
+  {k:'research', t:'深度研究', i:'search'},
+  {k:'ppt',      t:'做 PPT',   i:'layers'},
+  {k:'image',    t:'图片创作', i:'image'},
+  {k:'code',     t:'开发应用', i:'code'},
+  {k:'data',     t:'分析数据', i:'chart'},
+  {k:'auto',     t:'自动化',   i:'bolt'}
+];
+const CAP_PREFILL = {
+  research:'做一份行业研究：对象是 AI 编程工具，范围近 12 个月，输出带来源的报告',
+  ppt:'做一份 8 页的产品介绍 PPT，面向中小企业老板，风格克制，带数据和图表',
+  image:'设计一张产品海报，主体是咖啡礼盒，暖色调，留出标题位置',
+  code:'开发一个活动报名 H5：表单收集姓名与联系方式，提交后写入名单，可导出',
+  data:'分析这份销售数据：找出下滑的品类和原因，输出图表与结论',
+  auto:'每天早上 9 点汇总行业资讯，生成摘要发到我的邮箱'
+};
+
+(function(){
+  const host = $('#caps');
+  host.innerHTML = CAPS.map(c => `<button class="cap" data-k="${c.k}">${ic(c.i)}${c.t}</button>`).join('');
+  host.addEventListener('click', e => {
+    const b = e.target.closest('.cap'); if(!b) return;
+    $$('.cap', host).forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const ta = $('#composerInput');
+    ta.value = CAP_PREFILL[b.dataset.k];
+    ta.dispatchEvent(new Event('input'));
+    $('#composer').scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(()=>ta.focus(), 260);
+  });
+})();
+
+/* ---------- composer ---------- */
+(function(){
+  const ta = $('#composerInput'), send = $('#btnSend'), hint = $('#composerHint');
+
+  const bar = $('.composer-bar');
+  bar.insertAdjacentHTML('afterbegin', `
+    <button class="cbar-btn" id="btnAttach">${ic('paperclip')}<span class="txt hide-s">添加资料</span></button>
+    <button class="cbar-btn" id="btnTool">${ic('link')}<span class="txt hide-s">连接工具</span></button>
+    <button class="cbar-btn" id="btnTeam">${ic('users')}<span class="txt hide-s">智能协作</span>
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6"><path d="m6.5 9.5 5.5 5 5.5-5"/></svg>
+    </button>`);
+  $('#btnMic').innerHTML = ic('mic');
+  $('#btnSend').innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.8 11.2 12 5l6.2 6.2"/></svg>';
+
+  function sync(){
+    const v = ta.value.trim();
+    send.disabled = !v;
+    if(!v){ hint.textContent = '例如：做一份行业研究、设计产品海报，或开发一个小应用'; hint.style.display='block'; }
+    else { hint.style.display='none'; }
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 220) + 'px';
+  }
+  ta.addEventListener('input', sync);
+  sync();
+
+  // 附件
+  let files = [];
+  $('#btnAttach').addEventListener('click', () => {
+    const names = ['品牌资料.pdf','竞品截图.png','销售数据.xlsx'];
+    const n = names[files.length % names.length];
+    if(files.length >= 3){ toast('一次最多添加 3 个资料'); return; }
+    files.push(n); drawFiles();
+    toast('已添加 '+n+'（演示状态，未真实上传）');
+  });
+  function drawFiles(){
+    $('#attached').innerHTML = files.map((f,i) =>
+      `<span class="file-chip">${ic('file')}<b>${f}</b><button class="x" data-i="${i}" aria-label="移除">${ic('close')}</button></span>`
+    ).join('');
+    $$('#attached .x').forEach(b => b.addEventListener('click', () => { files.splice(+b.dataset.i,1); drawFiles(); }));
+  }
+  // 工具
+  $('#btnTool').addEventListener('click', () => openMenu($('#btnTool'), [
+    {t:'连接知识库', d:'把团队文档作为任务资料', i:'database'},
+    {t:'连接数据源', d:'CSV / 数据库 / 表格链接', i:'chart'},
+    {t:'连接浏览器', d:'允许检索并打开来源', i:'globe'}
+  ]));
+  // 协作
+  $('#btnTeam').addEventListener('click', () => openMenu($('#btnTeam'), [
+    {t:'单人执行', d:'你自己完成，不拆分任务', i:'target'},
+    {t:'智能协作', d:'拆成研究 / 创作 / 校验三步，由不同角色执行', i:'users'},
+    {t:'邀请伙伴', d:'生成协作链接，需要登录后加入', i:'userPlus'}
+  ]));
+  // 语音
+  $('#btnMic').addEventListener('click', () => toast('语音输入：需在支持的环境下授权麦克风'));
+
+  function openMenu(anchor, items){
+    let m = $('#quickMenu');
+    if(m) m.remove();
+    m = document.createElement('div');
+    m.className = 'menu'; m.id = 'quickMenu';
+    m.innerHTML = items.map(it => `<button class="menu-item">${ic(it.i)}<span><b>${it.t}</b><span>${it.d}</span></span></button>`).join('');
+    document.body.appendChild(m);
+    const r = anchor.getBoundingClientRect();
+    m.style.left = Math.min(r.left, window.innerWidth - 240) + 'px';
+    m.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    m.classList.add('open');
+    m.addEventListener('click', e => { const b = e.target.closest('.menu-item'); if(b){ m.remove(); toast(b.querySelector('b').textContent+'：已选择'); } });
+    setTimeout(() => document.addEventListener('click', function off(ev){
+      if(!m.contains(ev.target)){ m.remove(); document.removeEventListener('click', off); }
+    }), 0);
+  }
+
+  // 提交
+  function submit(){
+    const v = ta.value.trim();
+    if(!v) return;
+    send.disabled = true;
+    location.href = 'task.html?q=' + encodeURIComponent(v);
+  }
+  send.addEventListener('click', submit);
+  ta.addEventListener('keydown', e => {
+    if((e.metaKey||e.ctrlKey) && e.key === 'Enter') submit();
+  });
+
+  // 从 URL 回填
+  const q = new URLSearchParams(location.search).get('q');
+  if(q){ ta.value = q; sync(); }
+})();
+
+/* ---------- 成果卡缩略图 ---------- */
+function thumbReport(){
+  return `<svg viewBox="0 0 400 260" style="width:100%;height:100%">
+    <rect width="400" height="260" fill="#F1EFE9"/>
+    <g transform="translate(58 26) rotate(-1.2)">
+      <rect width="284" height="240" rx="4" fill="#fff" stroke="#E7E3D9"/>
+      <rect x="24" y="26" width="128" height="7" rx="3.5" fill="#1B2428"/>
+      <rect x="24" y="42" width="74" height="5" rx="2.5" fill="#B9B3A6"/>
+      <rect x="24" y="66" width="236" height="4" rx="2" fill="#E2DED3"/>
+      <rect x="24" y="78" width="228" height="4" rx="2" fill="#E2DED3"/>
+      <rect x="24" y="90" width="196" height="4" rx="2" fill="#E2DED3"/>
+      <g>
+        <rect x="24" y="112" width="40" height="60" rx="3" fill="#0D6959" opacity=".85"/>
+        <rect x="72" y="132" width="40" height="40" rx="3" fill="#0D6959" opacity=".55"/>
+        <rect x="120" y="120" width="40" height="52" rx="3" fill="#0D6959" opacity=".7"/>
+        <rect x="168" y="142" width="40" height="30" rx="3" fill="#0D6959" opacity=".4"/>
+      </g>
+      <path d="M24 186h236" stroke="#EFECE3"/>
+      <rect x="24" y="198" width="150" height="4" rx="2" fill="#EFECE3"/>
+      <rect x="24" y="210" width="172" height="4" rx="2" fill="#EFECE3"/>
+    </g>
+    <g transform="translate(292 34)">
+      <rect width="76" height="30" rx="6" fill="#fff" stroke="#E7E3D9"/>
+      <circle cx="14" cy="15" r="4" fill="#0D6959" opacity=".8"/>
+      <rect x="24" y="12" width="40" height="6" rx="3" fill="#DDD8CC"/>
+    </g>
+  </svg>`;
+}
+function thumbVisual(){
+  return `<svg viewBox="0 0 400 260" style="width:100%;height:100%">
+    <defs>
+      <linearGradient id="vg1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#E9DCC8"/><stop offset="1" stop-color="#CBB79A"/>
+      </linearGradient>
+      <linearGradient id="vg2" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#123B33"/><stop offset="1" stop-color="#2C6D5C"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="260" fill="#F2EFE8"/>
+    <rect x="24" y="22" width="352" height="216" rx="6" fill="url(#vg1)"/>
+    <path d="M132 238V142a68 68 0 0 1 136 0v96z" fill="url(#vg2)"/>
+    <circle cx="200" cy="150" r="30" fill="#F2EFE8" opacity=".22"/>
+    <rect x="46" y="44" width="86" height="5" rx="2.5" fill="#5C5142" opacity=".5"/>
+    <rect x="46" y="58" width="58" height="5" rx="2.5" fill="#5C5142" opacity=".3"/>
+    <text x="352" y="226" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#5C5142" opacity=".55">brand visual</text>
+    <circle cx="338" cy="48" r="13" fill="#fff" opacity=".55"/>
+  </svg>`;
+}
+function thumbApp(){
+  return `<svg viewBox="0 0 400 260" style="width:100%;height:100%">
+    <rect width="400" height="260" fill="#EEF2F0"/>
+    <g transform="translate(24 26)">
+      <rect width="250" height="208" rx="8" fill="#fff" stroke="#DDE5E1"/>
+      <rect width="250" height="26" rx="8" fill="#F7F9F8"/>
+      <rect y="18" width="250" height="8" fill="#F7F9F8"/>
+      <circle cx="14" cy="13" r="3" fill="#D7DEDA"/><circle cx="26" cy="13" r="3" fill="#D7DEDA"/><circle cx="38" cy="13" r="3" fill="#D7DEDA"/>
+      <rect x="14" y="42" width="74" height="6" rx="3" fill="#22302C"/>
+      <rect x="14" y="58" width="110" height="4" rx="2" fill="#E1E8E4"/>
+      <rect x="14" y="78" width="102" height="22" rx="5" fill="#F4F7F5" stroke="#E4EBE7"/>
+      <rect x="124" y="78" width="102" height="22" rx="5" fill="#F4F7F5" stroke="#E4EBE7"/>
+      <rect x="14" y="108" width="212" height="22" rx="5" fill="#F4F7F5" stroke="#E4EBE7"/>
+      <rect x="14" y="142" width="78" height="24" rx="6" fill="#0D6959"/>
+      <rect x="26" y="151" width="54" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+      <rect x="14" y="180" width="140" height="4" rx="2" fill="#E9EFEC"/>
+      <rect x="14" y="190" width="112" height="4" rx="2" fill="#E9EFEC"/>
+    </g>
+    <g transform="translate(288 52)">
+      <rect width="88" height="170" rx="12" fill="#fff" stroke="#DDE5E1"/>
+      <rect x="8" y="8" width="72" height="46" rx="6" fill="#F0F5F2"/>
+      <circle cx="20" cy="22" r="5" fill="#0D6959" opacity=".2"/>
+      <rect x="30" y="18" width="42" height="5" rx="2.5" fill="#D8E3DE"/>
+      <rect x="16" y="26" width="30" height="4" rx="2" fill="#E4ECE8"/>
+      <rect x="8" y="62" width="72" height="22" rx="5" fill="#F7FAF8"/>
+      <rect x="8" y="90" width="72" height="22" rx="5" fill="#F7FAF8"/>
+      <rect x="8" y="126" width="72" height="20" rx="5" fill="#0D6959"/>
+      <rect x="24" y="134" width="40" height="4" rx="2" fill="#fff" opacity=".8"/>
+    </g>
+  </svg>`;
+}
+
+/* ---------- 成果卡数据 ---------- */
+const RESULT_SETS = {
+  pick: [
+    {t:'行业研究：从趋势到可执行结论', d:'研究简报 · 证据表 · 可编辑报告', badge:'示例模板', tag:'深度研究', thumb:thumbReport},
+    {t:'品牌视觉：把气质做成看得见的东西', d:'主视觉 · 配色 · 应用场景', badge:'示例模板', tag:'图片创作', thumb:thumbVisual},
+    {t:'活动报名 H5：能真的收到报名', d:'页面 · 表单 · 名单导出', badge:'可运行演示', tag:'开发应用', thumb:thumbApp}
+  ],
+  office: [
+    {t:'8 页产品介绍 PPT，一次改到位', d:'大纲可调 · 每页可编辑 · 带备注', badge:'示例模板', tag:'做 PPT', thumb:thumbReport},
+    {t:'季度复盘文档：数据自己会说话', d:'表格 · 图表 · 结论段落', badge:'示例模板', tag:'分析数据', thumb:thumbApp},
+    {t:'会议纪要 → 待办 → 跟进提醒', d:'不是摘要，是能派活的清单', badge:'示例模板', tag:'自动化', thumb:thumbReport}
+  ],
+  visual: [
+    {t:'产品海报：三个版本，同一套气质', d:'构图 · 光影 · 文案位', badge:'示例模板', tag:'图片创作', thumb:thumbVisual},
+    {t:'门店空间概念图：给客户看的方向', d:'材质 · 光线 · 视角一致', badge:'示例模板', tag:'图片创作', thumb:thumbVisual},
+    {t:'短视频分镜：从脚本到画面', d:'镜头表 · 首帧 · 节奏', badge:'示例模板', tag:'视频', thumb:thumbApp}
+  ],
+  app: [
+    {t:'预约系统：档期、表单、提醒', d:'前台页面 · 后台名单 · 导出', badge:'可运行演示', tag:'开发应用', thumb:thumbApp},
+    {t:'内部工具：把三张 Excel 合成一个台', d:'权限 · 校验 · 操作记录', badge:'可运行演示', tag:'开发应用', thumb:thumbApp},
+    {t:'落地页：能上线、能统计的页面', d:'响应式 · 表单 · 事件埋点', badge:'可运行演示', tag:'开发应用', thumb:thumbReport}
+  ]
+};
+
+(function(){
+  const host = $('#results');
+  function draw(k){
+    host.innerHTML = RESULT_SETS[k].map(r => `
+      <a class="rcard" href="task.html?demo=${encodeURIComponent(r.t)}">
+        <div class="thumb"><span class="thumb-badge">${r.badge}</span><div class="stage">${r.thumb()}</div></div>
+        <div class="meta">
+          <h3>${r.t}</h3>
+          <div class="desc">${r.d}</div>
+          <div class="foot"><span class="tag" style="height:20px">${r.tag}</span>
+            <span style="margin-left:auto" class="go">使用模板
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.4 5.8 19.6 12l-6.2 6.2"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>`).join('');
+  }
+  draw('pick');
+  $('#resultFilters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    $$('#resultFilters button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); draw(b.dataset.f);
+  });
+})();
+
+/* ---------- Store 精选 ---------- */
+(function(){
+  const picks = ['chaonao','zaowu','xiaohongshu-desk','claude'];
+  $('#storeStrip').innerHTML = picks.map(slug => {
+    const p = PRODUCTS.find(x => x.slug === slug);
+    const own = p.ownership === 'official' ? '<span class="tag green" style="height:19px">自营</span>' : '<span class="tag line" style="height:19px">站外</span>';
+    return `<a class="strip-item" href="product.html?slug=${p.slug}">
+      <span class="pico" style="background:${p.color}">${p.mark}</span>
+      <div style="min-width:0">
+        <b>${p.name}</b>
+        <p>${p.one}</p>
+        <div class="mini">${own}<span style="font-size:11px;color:var(--ink-3)">${p.price}</span></div>
+      </div>
+    </a>`;
+  }).join('');
+})();
+
+/* ---------- 连接更多可能 ---------- */
+(function(){
+  const items = [
+    {t:'AI Store / 产品入驻', d:'把官网、工具或应用放进市场', i:'store', r:'store.html'},
+    {t:'达人与服务商', d:'找到能帮你交付的人', i:'users', r:'module.html?m=creators'},
+    {t:'发起共创', d:'带着想法找伙伴一起做', i:'handshake', r:'module.html?m=co-create'},
+    {t:'开卖', d:'把服务变成可购买的产品', i:'tag', r:'module.html?m=sell', s:'筹备'},
+    {t:'企业与定制', d:'把需求交给专业团队', i:'briefcase', r:'module.html?m=enterprise'},
+    {t:'渠道与品牌合作', d:'探索更多合作方式', i:'trending', r:'module.html?m=partners'}
+  ];
+  $('#connect').innerHTML = items.map(x => `
+    <a class="cx" href="${x.r}">
+      <span class="ic">${ic(x.i)}</span>
+      <span class="tx"><b>${x.t}${x.s?`<span class="tag warn" style="height:18px;font-size:10px;flex:0 0 auto">${x.s}</span>`:''}</b><span class="d">${x.d}</span></span>
+      <span class="arr">${ic('chevronRight')}</span>
+    </a>`).join('');
+})();
+</script>
+</body>
+</html>

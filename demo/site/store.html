@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Store · 应用广场 — Crazy Friday</title>
+<meta name="description" content="找到工具，发布产品，连接用户与伙伴。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="store">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main>
+      <section class="store-hero">
+        <div class="wrap">
+          <div class="row">
+            <div>
+              <h1>发现值得用的 AI 产品</h1>
+              <p>找到工具，发布产品，连接用户与伙伴。</p>
+            </div>
+            <div class="acts">
+              <a class="btn btn-ghost" href="submit.html?type=promo">推广我的产品</a>
+              <a class="btn btn-primary" href="submit.html">发布我的产品</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="store-tools">
+          <label class="search">
+            <span class="ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6 20.4 20.4"/></svg></span>
+            <input id="storeSearch" placeholder="搜产品、能力或解决的问题" autocomplete="off">
+          </label>
+          <div class="chips" id="catChips"></div>
+          <div style="margin-left:auto;display:flex;gap:6px" id="modeChips">
+            <button class="chip on" data-mode="all">全部接入</button>
+            <button class="chip" data-mode="native">原生</button>
+            <button class="chip" data-mode="external">站外</button>
+            <button class="chip" data-mode="service">服务</button>
+          </div>
+        </div>
+
+        <div class="store-body">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+              <h2 style="font-size:15px;font-weight:700" id="listTitle">全部产品</h2>
+              <span class="dim" style="font-size:12px" id="listCount"></span>
+              <a href="rankings.html" style="margin-left:auto;font-size:12px;color:var(--ink-2)">按榜单看 →</a>
+            </div>
+            <div class="plist" id="plist"></div>
+            <div id="storeEmpty" style="display:none;margin-top:16px"></div>
+          </div>
+
+          <aside class="store-side">
+            <div class="side-card">
+              <h4>新品榜 <span class="tag" style="height:18px;font-size:10px">近 7 天</span></h4>
+              <div class="hint">按首次审核公开时间排序，更新不刷新首发时间。</div>
+              <ul class="rank-mini" id="miniRank"></ul>
+              <a href="rankings.html" style="display:inline-block;margin-top:8px;font-size:11.5px;color:var(--brand)">查看全部榜单 →</a>
+            </div>
+
+            <div class="side-card" style="background:#FBFCFB">
+              <h4>把你的产品放进来</h4>
+              <div class="hint">官网、SaaS、工具、模板都能提交。基础入驻免费，人工审核，通过后进入自然榜单。</div>
+              <a class="btn btn-ghost btn-sm btn-block" href="submit.html" style="margin-top:11px">开始提交</a>
+              <div style="font-size:10.5px;color:var(--ink-4);margin-top:8px;line-height:1.5">付费推广单独标识，不影响自然排名。</div>
+            </div>
+
+            <div class="side-card">
+              <h4>统计口径</h4>
+              <div class="hint" style="margin-top:6px">
+                榜单只统计已审核公开的产品，排除机器人、自刷与内部测试。低于 10 位有效独立访客进入「数据积累中」，不分配名次。
+              </div>
+              <div style="margin-top:9px;font-size:10.5px;color:var(--ink-4)">方法版本 v0.1 · 未接入真实统计前显示“待接入”。</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const CATS = ['全部','办公与研究','图片与设计','视频与音乐','开发与自动化','内容与运营','企业与门店'];
+  let state = {
+    cat: params.get('c') === 'official' ? '全部' : '全部',
+    mode:'all',
+    q:'',
+    officialOnly: params.get('c') === 'official',
+    opc: params.get('c') === 'opc'
+  };
+  if(params.get('c') === 'opc'){ state.cat = '企业与门店'; }
+
+  $('#catChips').innerHTML = CATS.map((c,i) =>
+    `<button class="chip ${i===0?'on':''}" data-cat="${c}">${c}</button>`).join('');
+
+  $('#catChips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    $$('#catChips .chip').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); state.cat = b.dataset.cat; draw();
+  });
+  $('#modeChips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    $$('#modeChips .chip').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); state.mode = b.dataset.mode; draw();
+  });
+  $('#storeSearch').addEventListener('input', e => { state.q = e.target.value.trim(); draw(); });
+
+  function list(){
+    return PRODUCTS.filter(p => {
+      if(state.officialOnly && p.ownership !== 'official') return false;
+      if(state.cat !== '全部' && !p.cats.includes(state.cat)) return false;
+      if(state.mode !== 'all' && p.integration !== state.mode) return false;
+      if(state.q){
+        const hay = (p.name + p.one + p.tags.join('') + p.cats.join('')).toLowerCase();
+        if(!hay.includes(state.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+  }
+
+  function draw(){
+    const arr = list();
+    $('#plist').innerHTML = arr.map(productCard).join('');
+    $('#listCount').textContent = arr.length + ' 个产品';
+    $('#listTitle').textContent = state.officialOnly ? 'Crazy Friday 官方产品'
+      : state.opc ? 'OPC 专区 · 一人公司与小团队'
+      : (state.cat === '全部' ? '全部产品' : state.cat);
+    const empty = $('#storeEmpty');
+    if(!arr.length){
+      empty.style.display = 'block';
+      empty.innerHTML = `<div class="empty">
+        <h4>还没有符合条件的产品</h4>
+        <p>换个分类或清空搜索。也可以把你的产品提交进来，审核通过后出现在这里。</p>
+        <a class="btn btn-ghost btn-sm" href="submit.html">提交产品</a>
+      </div>`;
+    } else { empty.style.display = 'none'; }
+  }
+
+  // 榜单 mini
+  $('#miniRank').innerHTML = RANK_DATA.new.map((r,i) => {
+    const p = PRODUCTS.find(x => x.slug === r.slug);
+    return `<li onclick="location.href='product.html?slug=${p.slug}'">
+      <span class="no">${i+1}</span>
+      <span class="pico" style="width:20px;height:20px;border-radius:5px;font-size:9px;background:${p.color}">${p.mark}</span>
+      <span class="nm">${p.name}</span>
+      <span class="vv">${r.v}</span>
+    </li>`;
+  }).join('');
+
+  draw();
+})();
+</script>
+</body>
+</html>
