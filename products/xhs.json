@@ -1,0 +1,27 @@
+{
+  "id": "xhs",
+  "name": "小红书AI运营工作台",
+  "brand": "Crazy Friday.",
+  "slogan": "一个人 + AI，就是一家公司的开始",
+  "theme": "#ff2442",
+  "domain": "",
+  "app": "index.html?uid={UID}",
+  "contact": {
+    "wechat": "R26184352Y",
+    "email": "shim16506@gmail.com"
+  },
+  "modules": [
+    "选题雷达",
+    "今日热门",
+    "爆款拆解",
+    "AI创作中心",
+    "发布计划",
+    "数据复盘",
+    "素材管理",
+    "变现商业",
+    "变现日报",
+    "多账号矩阵"
+  ],
+  "status": "live",
+  "note": "默认产品 = 无 ?p 参数，数据存 data/licenses.json（与现有完全一致）"
+}

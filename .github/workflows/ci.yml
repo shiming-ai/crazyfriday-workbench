@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 语法检查
+        run: |
+          node --check server.js
+          for f in js/*.js; do node --check "$f"; done
+
+      - name: 版本一致性
+        run: |
+          node -e '
+            const pkg = require("./package.json").version;
+            const sw  = require("fs").readFileSync("sw.js","utf8");
+            const m   = sw.match(/xhs-wb-v(\d+)/);
+            console.log("package:", pkg, "sw:", m && m[0]);
+            if (!m) process.exit(1);
+          '
+
+      - name: 数据目录不得入库
+        run: |
+          if git ls-files data/ | grep -q '\.json$'; then
+            echo "::error::data/*.json 不应入库"
+            exit 1
+          fi

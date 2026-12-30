@@ -1,0 +1,23 @@
+{
+  "id": "dy",
+  "name": "抖音AI运营工作台",
+  "brand": "Crazy Friday.",
+  "slogan": "让 AI 成为你的抖音全栈运营团队",
+  "theme": "#17171c",
+  "domain": "",
+  "app": "p-home.html?p=dy",
+  "contact": {
+    "wechat": "R26184352Y",
+    "email": "shim16506@gmail.com"
+  },
+  "modules": [
+    "热点选题",
+    "视频脚本",
+    "AI创作",
+    "发布计划",
+    "数据复盘",
+    "变现中心"
+  ],
+  "status": "draft",
+  "note": "示例产品：验证多租户架构。未来只需在此追加 dy2/dy3... 配置 + 对应产品页面"
+}

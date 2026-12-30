@@ -1,0 +1,29 @@
+{
+  "id": "xc",
+  "name": "小彩老师的家庭关系工作台",
+  "brand": "小彩老师",
+  "slogan": "把内容做出去，把个案接得住",
+  "theme": "#7a5c8e",
+  "domain": "",
+  "app": "index.html?p=xc&uid={UID}",
+  "contact": {
+    "wechat": "R26184352Y",
+    "email": "shim16506@gmail.com"
+  },
+  "modules": [
+    "选题雷达",
+    "今日热门",
+    "爆款拆解",
+    "AI创作中心",
+    "对话共创",
+    "个人知识库",
+    "个案档案",
+    "会谈记录",
+    "伦理自查",
+    "文案合规",
+    "发布计划",
+    "数据复盘"
+  ],
+  "status": "draft",
+  "note": "小彩老师定制版。?p=xc 进入，数据存 data/xc/licenses.json。通用版完全看不到「个案工作」这一组菜单。"
+}

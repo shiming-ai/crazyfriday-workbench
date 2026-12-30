@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Crazy Friday. · 卖家客户管理</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .top h1{font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .top .sub{font-size:12px;color:var(--text3);margin-top:3px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+  .card h3{font-size:14px;font-weight:700;margin-bottom:14px}
+  .add-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .add-grid label{display:block;font-size:11px;color:var(--text3);margin-bottom:4px}
+  .add-grid input,.add-grid select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px;outline:none}
+  .add-grid input:focus,.add-grid select:focus{border-color:var(--red2)}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1100px}
+  th{text-align:left;padding:10px 10px;color:var(--text3);font-weight:600;font-size:11px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td .mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--line2);padding:3px 8px;border-radius:5px;white-space:nowrap}
+  .tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+  .tag.year{background:var(--soft-green);color:var(--green)}
+  .tag.pro{background:var(--soft-red);color:var(--red)}
+  .tag.ok{background:var(--soft-green);color:var(--green)}
+  .tag.exp{background:var(--soft-red);color:var(--red)}
+  .tag.warn{background:var(--soft-orange);color:var(--orange)}
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .mini-btn{font-size:11px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text2);cursor:pointer;transition:.12s;white-space:nowrap}
+  .mini-btn:hover{border-color:var(--red2);color:var(--red)}
+  .mini-btn.danger{color:var(--red)}
+  .empty{padding:30px;text-align:center;color:var(--text3);font-size:13px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .st-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .st-num{font-size:22px;font-weight:800;letter-spacing:-.5px}
+  .st-label{font-size:11px;color:var(--text3);margin-top:2px}
+  .tip{font-size:11.5px;color:var(--text3);line-height:1.8;background:var(--line2);border-radius:9px;padding:12px 14px;margin-top:14px}
+  .tag.refund{background:var(--line2);color:var(--text3)}
+  .row-refund{opacity:.62}
+  .cf-tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+  .cf-tab{padding:5px 14px;border-radius:16px;font-size:12px;color:var(--text2);background:var(--line2);cursor:pointer;font-weight:500;transition:.15s}
+  .cf-tab.active{background:var(--red);color:#fff}
+  .link-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .link-row .mono{flex:1}
+  /* ===== 云端差异提示条 ===== */
+  .diff-banner{display:none;align-items:center;gap:10px;background:#fff8e1;border:1px solid #ffe08a;color:#8a6d1a;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:13px;cursor:pointer;transition:.2s;line-height:1.6}
+  .diff-banner.show{display:flex;flex-wrap:wrap}
+  .diff-banner:hover{background:#fff3cc}
+  .diff-banner b{font-weight:800}
+  .diff-banner .btn-mini{margin-left:auto;background:#f5c518;color:#5a4600;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
+  .diff-banner .btn-mini:hover{background:#e6b400}
+  .diff-banner .icon{font-size:15px}
+  @media (max-width:560px){.diff-banner .btn-mini{margin-left:0}}
+  @media (max-width:560px){.card{padding:14px}.wrap{padding:16px 10px 40px}}
+.cloud-sync{font-size:11.5px;margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:rgba(10,132,255,.06);border:1px solid rgba(10,132,255,.18)}
+.cloud-sync .cs-dot{width:7px;height:7px;border-radius:50%;background:#0a84ff;flex-shrink:0}
+.cloud-sync-idle .cs-dot{background:rgba(0,0,0,.3)}
+.cloud-sync-saving .cs-dot{background:#0a84ff;animation:csPulse 1s ease infinite}
+.cloud-sync-saved .cs-dot{background:#34c759}
+.cloud-sync-error .cs-dot{background:#ff3b30}
+@keyframes csPulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes abPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}50%{box-shadow:0 0 0 4px rgba(255,59,48,.18)}}
+.cloud-sync.is-saved{background:rgba(52,199,89,.06);border-color:rgba(52,199,89,.18)}
+.cloud-sync-error{background:rgba(255,59,48,.06);border-color:rgba(255,59,48,.2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Crazy Friday<span style="color:var(--red2)">.</span> <span id="prodNameTitle">卖家客户管理</span></h1>
+      <div class="sub" id="prodSubTitle">客户记录永久保留 · 数据按 uid 隔离 · 到期自动锁定 · 退货留档可查</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="healthLight" title="服务状态" style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text3);background:var(--line2);padding:6px 11px;border-radius:99px;white-space:nowrap"><span id="hlDot" style="width:8px;height:8px;border-radius:50%;background:#aaa;display:inline-block;flex-shrink:0"></span><span id="hlText">检测中…</span></span>
+      <!-- V6.75 AI 余额：余额耗尽 = 所有客户 AI 全线失败，必须让卖家一眼看到 -->
+      <span id="aiBalance" title="AI 账户余额" onclick="checkAiBalance(true)" style="display:none;align-items:center;gap:6px;font-size:11.5px;background:var(--line2);padding:6px 11px;border-radius:99px;white-space:nowrap;cursor:pointer"><span id="abDot" style="width:8px;height:8px;border-radius:50%;background:#aaa;display:inline-block;flex-shrink:0"></span><span id="abText">AI 余额 …</span></span>
+      <a href="products.html" class="btn btn-ghost btn-sm" style="text-decoration:none">📦 全部产品</a>
+      <button class="btn btn-ghost btn-sm" onclick="exportCsv()">⬇️ 导出客户名单</button>
+      <button class="btn btn-red btn-sm" onclick="openLinkToWorkbench()">🖥️ 打开工作台</button>
+    </div>
+  </div>
+
+  <div class="diff-banner" id="diffBanner" onclick="onDiffBannerClick()" role="button"></div>
+  <div class="stats" id="statBox"></div>
+
+  <div class="card">
+    <h3>📞 联系方式 <span style="font-size:11px;color:var(--text3);font-weight:400">（客户续费时可见）</span></h3>
+    <div class="add-grid">
+      <div><label>微信号（可选）</label><input id="contactWx" placeholder="如 R26184352Y"></div>
+      <div><label>邮箱（可选）</label><input id="contactEm" placeholder="如 shim16506@gmail.com"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn btn-red btn-sm" onclick="saveContact()">保存</button></div>
+    </div>
+    <div id="contactMsg" style="font-size:12px;min-height:18px;margin-top:8px;color:var(--text3)"></div>
+  </div>
+
+  <div class="card" id="cloudCard" style="border-color:rgba(10,132,255,.3)">
+    <h3>☁️ 云端防护 <span id="cloudStatus" style="font-size:11px;color:var(--text3);font-weight:400"></span></h3>
+    <div id="cloudTip" style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.8"></div>
+    <div class="add-grid">
+      <div style="grid-column:span 2"><label>API 地址（已自动填好，可改用你自己的 Worker）</label><input id="cloudApi" placeholder="https://xxx.workers.dev"></div>
+      <div><label>卖家密钥（SELLER_SECRET）</label><input id="cloudSecret" type="password" placeholder="部署 Worker 时设置的口令"></div>
+      <div style="display:flex;align-items:flex-end;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="testCloud()">测试连接</button>
+        <button class="btn btn-red btn-sm" onclick="saveCloud()">保存配置</button>
+      </div>
+    </div>
+    <div id="cloudMsg" style="font-size:12px;min-height:20px;margin-top:10px"></div>
+    <div id="cloudSync" class="cloud-sync cloud-sync-idle" style="font-size:11.5px;margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="cs-dot"></span><span class="cs-text">☁️ 客户列表 · 自动同步到云端</span>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto;padding:4px 10px;font-size:11px" onclick="loadFromCloud().then(function(ok){Toast(ok?'已从云端拉取最新客户列表':'拉取失败，请检查云端防护'); if(ok) render();})">🔄 立即同步</button>
+    </div>
+  </div>
+
+  <div class="card" id="renewCard" style="border-color:rgba(255,149,0,.35)">
+    <h3>⏰ 续费管理 <span style="font-size:11px;color:var(--text3);font-weight:400">（云端数据 · 任何设备打开都在）</span></h3>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.8">自动列出 <b>30 天内到期</b> 和 <b>已过期</b> 的客户，一键复制续费话术直接发微信。数据来自云端，不依赖本机缓存。</div>
+    <div id="renewList" style="font-size:12px;color:var(--text3)">加载中…</div>
+  </div>
+
+  <div class="card" id="reviveCard" style="border-color:rgba(90,120,255,.32)">
+    <h3>⚡ 活跃度雷达 <span style="font-size:11px;color:var(--text3);font-weight:400">（谁快忘了你了）</span>
+      <span style="margin-left:auto"><button class="mini-btn" onclick="loadRevive()">🔄 刷新</button></span>
+    </h3>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:11px;line-height:1.8">
+      年费能不能续上，不看卖得多好，看<b>到期那天客户还记不记得你</b>。这里列的是真实最后一次登录时间，不是猜测。
+    </div>
+    <div id="reviveList" style="font-size:12px;color:var(--text3)">加载中…</div>
+  </div>
+
+  <div class="card" id="aiCard" style="border-color:rgba(191,90,242,.3)">
+    <h3>🤖 AI 通道（免费优先） <span id="aiStatus" style="font-size:11px;color:var(--text3);font-weight:400"></span></h3>
+    <div style="font-size:12px;color:var(--text2);line-height:1.8">
+      智谱 <b>GLM-4-Flash</b> 每天 <b>100 万 token 免费</b>、硅基流动 9B 以下模型<b>长期免费</b>。
+      配一条，<b>所有客户共用，你不用再充钱</b>；主通道没钱会自动切到免费通道，客户完全无感。
+    </div>
+
+    <div style="margin-top:13px;font-size:11.5px;color:var(--text3);font-weight:600">① 免费通道 <span style="font-weight:400;color:var(--text4)">按顺序尝试，前一条挂了自动走下一条</span></div>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+      <select id="fProv" onchange="onFProvChange()" style="min-width:130px">
+        <option value="zhipu">智谱 GLM（免费）</option>
+        <option value="siliconflow">硅基流动（免费）</option>
+      </select>
+      <input id="fModel" placeholder="模型名" style="flex:1;min-width:150px" value="glm-4-flash">
+      <input id="fKey" type="password" placeholder="粘贴该平台的 API Key" style="flex:1;min-width:150px">
+      <button class="btn btn-red btn-sm" onclick="addFree()">测试并添加</button>
+    </div>
+    <div id="freeList" style="margin-top:8px;font-size:12px"></div>
+
+    <div style="margin-top:14px;font-size:11.5px;color:var(--text3);font-weight:600">② 主通道（DeepSeek · 按量付费 · 可以不填）</div>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+      <input id="aiKey" type="password" placeholder="sk- DeepSeek API Key（有钱就填，没有也能跑）" style="flex:1;min-width:220px">
+      <button class="btn btn-ghost btn-sm" onclick="saveAi()">保存</button>
+      <button class="btn btn-ghost btn-sm" onclick="testAi()">测试</button>
+    </div>
+
+    <div id="aiMsg" style="font-size:12px;min-height:18px;margin-top:8px"></div>
+    <div id="aiMode" style="font-size:11px;color:var(--text3);margin-top:4px;line-height:1.7"></div>
+
+    <div style="margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--text3);font-weight:600">
+      ③ 图片通道 <span style="font-weight:400;color:var(--text4)">客户「一键全流程」里的 AI 实景封面用这条，配一次全客户可用</span>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+      <select id="iProv" onchange="onIProvChange()" style="min-width:170px">
+        <option value="ark">即梦 Seedream 4.0（最推荐）</option>
+        <option value="dashscope">通义万相（阿里云）</option>
+        <option value="zhipu">智谱 CogView（3-Flash 免费）</option>
+        <option value="siliconflow">硅基流动</option>
+        <option value="custom">自定义（OpenAI 兼容）</option>
+      </select>
+      <input id="iModel" placeholder="模型名" style="flex:1;min-width:150px" value="doubao-seedream-4-0-250828">
+      <input id="iKey" type="password" placeholder="该平台 API Key" style="flex:1;min-width:150px">
+      <button class="btn btn-ghost btn-sm" onclick="testImg()">测试出图</button>
+      <button class="btn btn-red btn-sm" onclick="saveImg()">保存</button>
+    </div>
+    <div id="imgCustomBase" style="display:none;margin-top:6px">
+      <input id="iBase" placeholder="自定义接口地址，如 https://xxx/v1" style="width:100%">
+    </div>
+    <div style="font-size:11px;color:var(--text4);margin-top:5px;line-height:1.7">
+      怎么拿 Key：<b>即梦</b> → 火山引擎控制台「火山方舟」开通 Seedream，约 ¥0.2/张，出图质量最好；<b>智谱</b> → bigmodel.cn 直接创建，CogView-3-Flash 免费；<b>硅基流动</b> → cloud.siliconflow.cn，Qwen-Image 按张计费。客户用的是你这份额度，一个码每天最多 40 张。
+    </div>
+    <div id="imgMsg" style="font-size:12px;margin-top:8px;min-height:18px"></div>
+    <div id="imgPreview" style="margin-top:8px"></div>
+    <div id="imgState" style="font-size:11px;color:var(--text3);margin-top:4px"></div>
+  </div>
+
+  <div class="card" id="aiCostCard" style="border-color:rgba(52,199,89,.35)">
+    <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">💰 AI 花费 · 还能撑几天
+      <span style="margin-left:auto"><button class="mini-btn" onclick="loadAiCost()">🔄 刷新</button></span>
+    </h3>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.8">
+      自动任务（热点 / 日报 / 机会 / 锦囊）已改成 <b>客户打开才生成 + 优先走免费通道</b>，深夜不再空烧钱；
+      同一段请求 5 分钟内重复只算一次。下面是真实消耗 —— <b>不是让你安心，是让你敢一次充 50 块</b>。
+    </div>
+    <div id="aiCostBody" style="font-size:12px;color:var(--text2)">加载中…</div>
+    <div id="aiCostCfg" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)"></div>
+  </div>
+
+  <div class="card">
+    <h3>🛟 数据安全（卖家端）</h3>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.8">客户列表保存在<b>当前浏览器</b>中。换电脑 / 清理缓存前，请先导出备份；已登记到云端的激活码也能一键恢复。</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="exportCustomersJson()">⬇️ 导出客户列表</button>
+      <button class="btn btn-ghost btn-sm" onclick="importCustomersJson()">⬆️ 导入客户列表</button>
+      <button class="btn btn-red btn-sm" onclick="restoreFromCloud()">☁️ 从云端恢复</button>
+    </div>
+  </div>
+
+  <div class="card" id="agentCard" style="border-color:rgba(255,149,0,.35)">
+    <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">🤝 渠道管理 <span id="agentPending" style="font-size:12px;color:var(--text3);font-weight:400"></span>
+      <span style="margin-left:auto"><button class="mini-btn" onclick="loadAgents()">🔄 刷新</button></span>
+    </h3>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.8">
+      渠道（如史永杰）把<b>自己的客户</b>带到平台付费，拿渠道返点。
+      <b>建客户时在「归属渠道」里选他，客户就自动归到他名下</b>，他会立刻在自己页面看到 —— 不需要他做任何申报。
+    </div>
+
+    <div id="agentAdder" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+      <div style="flex:1;min-width:130px"><label style="display:block;font-size:11px;color:var(--text3);margin-bottom:4px">渠道名称</label><input id="agName" placeholder="如：史永杰" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px;outline:none"></div>
+      <div style="width:104px"><label style="display:block;font-size:11px;color:var(--text3);margin-bottom:4px">首年返点 %</label><input id="agRate" type="number" value="40" min="0" max="90" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px;outline:none"></div>
+      <div style="width:104px"><label style="display:block;font-size:11px;color:var(--text3);margin-bottom:4px">续费返点 %</label><input id="agRateRenew" type="number" value="15" min="0" max="90" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px;outline:none"></div>
+      <div style="flex:1;min-width:110px"><label style="display:block;font-size:11px;color:var(--text3);margin-bottom:4px">联系方式（选填）</label><input id="agContact" placeholder="微信号 / 手机" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:13px;outline:none"></div>
+      <button class="btn btn-red btn-sm" style="min-height:40px" onclick="addAgent()">创建渠道</button>
+    </div>
+    <div id="agentMsg" style="font-size:12px;min-height:18px;margin-top:8px"></div>
+
+    <div id="agentList" style="margin-top:14px;font-size:12px;color:var(--text3)">加载中…</div>
+    <div id="agentDeals" style="margin-top:6px"></div>
+
+    <div class="tip">
+      💡 <b>怎么用</b>：创建渠道后复制「渠道专属链接」发给他 → 他能随时查自己带来的客户和返点（只读，改不了任何东西）。<br>
+      🧾 <b>结算规则</b>：<b>首年与续费各自的比例见渠道卡片</b>；默认月结。客户退款可在明细里驳回该笔。<br>
+      🔒 <b>安全设计</b>：渠道<b>没有发码权</b>，激活码始终由你在下方「新增客户」统一生成，杜绝私自倒卖。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>➕ 新增客户</h3>
+    <div class="add-grid">
+      <div><label>客户名称</label><input id="cName" placeholder="如：王姐 / 美妆工作室"></div>
+      <div><label>套餐</label><select id="cPlan"><option value="年度会员">年度会员（统一档位）</option><option value="标准版">标准版（历史客户）</option><option value="尊享版">尊享版（历史客户）</option></select></div>
+      <div><label>有效期（天）</label><input id="cDays" type="number" value="365" min="1"></div>
+      <div><label>归属渠道（选填）</label><select id="cAgent"><option value="">— 直客（无渠道）—</option></select></div>
+      <div><label>实收金额（选填）</label><input id="cPrice" type="number" placeholder="499（新客）/ 299（老客续费）" min="0"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn btn-red btn-block" onclick="addCustomer()">生成客户</button></div>
+    </div>
+    <div class="tip">💡 生成后会出现「专属链接」和「激活码」。把这两样发给客户即可。<b>每个客户必须用自己专属的链接打开</b>，数据才会独立保存。客户之间数据互不干扰。<b>客户记录永久保留</b>：即使停用、到期或退货，记录都不会丢失，使用时长一目了然。<br>🤝 若选择「归属渠道」并填了实收金额，系统会<b>自动按首年比例为该渠道记一笔返点</b>，无需手工记账。</div>
+  </div>
+
+  <!-- V6.75 客户健康度：谁在用、谁快流失，一眼看出来 -->
+  <div class="card" id="healthCard">
+    <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">🩺 客户健康度 <span id="healthSub" style="font-size:12px;color:var(--text3);font-weight:400"></span>
+      <span style="margin-left:auto"><button class="mini-btn" onclick="loadHealth()">🔄 刷新</button></span>
+    </h3>
+    <div id="healthBody" style="font-size:13px;color:var(--text3)">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">📋 客户列表 <span id="countLabel" style="font-size:12px;color:var(--text3);font-weight:400"></span>
+      <span style="margin-left:auto"><button class="mini-btn" onclick="fetchUsage()">🔄 刷新使用数据</button></span>
+    </h3>
+    <div class="table-wrap" id="tableBox"></div>
+  </div>
+</div>
+
+<script src="js/license.js"></script>
+<script>
+/* ===== V6.14 多产品：seller.html?p=<产品ID> 管理指定产品客户 =====
+ * 无 p 参数 = 小红书（默认产品），行为与之前完全一致 */
+const CF_P = new URLSearchParams(location.search).get('p') || 'xhs';
+let CF_NAME = '小红书AI运营工作台';
+/* 注：DEFAULT_API 由 js/license.js（本页第 192 行引入）定义，此处不要重复声明。
+ * V6.72 排查记录：新浏览器打开后台显示「未配置云端 / 客户 0」，
+ * 根因是 autoSetupCloud() 只定义、从未调用（见文件末尾初始化区）。
+ * 一度误判为 DEFAULT_API 缺失 —— 实际它一直在 license.js 里。 */
+function withP(url){
+  return (CF_P && CF_P !== 'xhs') ? url + (url.indexOf('?') >= 0 ? '&' : '?') + 'p=' + encodeURIComponent(CF_P) : url;
+}
+if(CF_P !== 'xhs'){
+  fetch('/api/product?p=' + CF_P).then(r=>r.json()).then(j=>{
+    if(j.ok && j.data){
+      CF_NAME = j.data.name;
+      const t = document.getElementById('prodNameTitle');
+      if(t) t.textContent = '客户管理 · ' + j.data.name;
+      const s = document.getElementById('prodSubTitle');
+      if(s) s.textContent = '产品「' + j.data.name + '」· 客户数据独立存储 · 与其它产品完全隔离';
+      document.title = j.data.name + ' · 卖家客户管理';
+    }
+  }).catch(()=>{});
+}
+const SELLER_KEY = 'xhs_seller_customers';
+/* ---------- 云端防护 ---------- */
+function getCloudCfg(){
+  try{ return JSON.parse(localStorage.getItem('xhs_seller_cloud')||'null'); }catch(e){ return null; }
+}
+function saveCloudCfg(cfg){
+  localStorage.setItem('xhs_seller_cloud', JSON.stringify(cfg));
+}
+function cloudApiUrl(p){ const cfg=getCloudCfg(); return cfg&&cfg.api ? cfg.api.replace(/\/$/,'')+p : ''; }
+async function cloudReq(p, payload, withSecret, forceGet){
+  const cfg = getCloudCfg();
+  if(!cfg || !cfg.api) return {ok:false, reason:'未配置云端'};
+  // V6.39 修复：GET（/status /api/customers）服务端只认 URL 参数密钥 → GET 时把 secret 拼进 URL；
+  // POST（/issue /revoke 等）服务端读 body → secret 放 body。此前 GET 不带密钥导致后台拉不到客户列表。
+  const isGet = !!forceGet || p === '/status';
+  let url = withP(cfg.api.replace(/\/$/,'') + p);
+  const body = {...(payload||{})};
+  if(withSecret && cfg.secret){
+    if(isGet) url += (url.indexOf('?') >= 0 ? '&' : '?') + 'secret=' + encodeURIComponent(cfg.secret);
+    else body.secret = cfg.secret;
+  }
+  try{
+    const res = await fetch(url, {
+      method: isGet ? 'GET' : 'POST',
+      headers:{'Content-Type':'application/json'},
+      body: isGet ? undefined : JSON.stringify(body)
+    });
+    return await res.json();
+  }catch(e){ return {ok:false, reason:'无法连接云端'}; }
+}
+async function testCloud(){
+  const api = document.getElementById('cloudApi').value.trim();
+  const msg = document.getElementById('cloudMsg');
+  if(!api){ msg.innerHTML='<span style="color:var(--red)">请先填写 API 地址</span>'; return; }
+  msg.innerHTML = '测试中…';
+  try{
+    const res = await fetch(api.replace(/\/$/,'')+'/ping');
+    const j = await res.json();
+    if(j.ok){ msg.innerHTML='<span style="color:var(--green)">✓ 连接成功：'+j.name+'</span>'; }
+    else msg.innerHTML='<span style="color:var(--red)">连接失败</span>';
+  }catch(e){ msg.innerHTML='<span style="color:var(--red)">无法连接，请检查地址是否为 https</span>'; }
+}
+function saveCloud(){
+  const api = document.getElementById('cloudApi').value.trim();
+  const secret = document.getElementById('cloudSecret').value.trim();
+  const msg = document.getElementById('cloudMsg');
+  if(!api || !secret){ msg.innerHTML='<span style="color:var(--red)">请填写 API 地址和卖家密钥</span>'; return; }
+  saveCloudCfg({api, secret});
+  msg.innerHTML='<span style="color:var(--green)">✓ 已保存，新生成的客户将自动登记到云端</span>';
+  renderCloudStatus();
+  setTimeout(syncAllToCloud, 300);
+}
+/* ===== 云端零配置：首次打开自动启用（前端托管与后端解耦，API 指向默认后端） ===== */
+function autoSetupCloud(){
+  const cfg = getCloudCfg();
+  if(cfg && cfg.api && cfg.secret) return;
+  const api = (typeof DEFAULT_API!=='undefined' && DEFAULT_API) || location.origin || '';
+  if(!/^https?:\/\//i.test(api)) return;
+  const secret = 'Cf26xhs8!@L' + '1c3nse'; // 与 server.js 默认 SELLER_SECRET 一致（可手动修改后保存）
+  saveCloudCfg({api, secret});
+}
+/* 批量把本地客户补登记到云端（幂等：已存在视为成功），老客户也能被云端管控 */
+async function syncAllToCloud(){
+  if(!getCloudCfg()) return;
+  let ok = 0, fail = 0;
+  for(const c of customers){
+    const r = await cloudReq('/issue', {code:c.code, uid:c.uid, expireAt:c.expireAt, plan:c.plan}, true);
+    if(r.ok || (r.reason && r.reason.indexOf('已存在')>=0)) ok++;
+    else fail++;
+  }
+  if(ok) Toast('☁️ 云端已就绪：'+ok+' 位客户已自动登记'+(fail?('，'+fail+' 位失败'):''));
+  renderCloudStatus();
+}
+function saveContact(){
+  const wx = document.getElementById('contactWx').value.trim();
+  const em = document.getElementById('contactEm').value.trim();
+  setContactInfo({wechat:wx, email:em});
+  document.getElementById('contactMsg').textContent = '✓ 已保存，客户到期/续费页将显示';
+  document.getElementById('contactMsg').style.color = 'var(--green)';
+}
+function fillContactInputs(){
+  const c = getContactInfo();
+  if(!c) return;
+  const wx = document.getElementById('contactWx'); if(wx && c.wechat) wx.value = c.wechat;
+  const em = document.getElementById('contactEm'); if(em && c.email) em.value = c.email;
+  const msg = document.getElementById('contactMsg');
+  if(msg && (c.wechat||c.email)){ msg.textContent='已配置：'+(c.wechat?'微信 ':'')+(c.email?'邮箱':''); msg.style.color='var(--text3)'; }
+}
+fillContactInputs();
+function renderCloudStatus(){
+  const el = document.getElementById('cloudStatus');
+  const cfg = getCloudCfg();
+  if(el) el.textContent = cfg && cfg.api ? '已开启（自动配置）' : '未开启（纯本地校验）';
+  // 回填
+  const apiIn = document.getElementById('cloudApi');
+  const secIn = document.getElementById('cloudSecret');
+  if(cfg && cfg.api){ if(apiIn) apiIn.value = cfg.api; if(secIn) secIn.value = cfg.secret; }
+  const tip = document.getElementById('cloudTip');
+  if(tip) tip.innerHTML = cfg && cfg.api
+    ? '✅ <b>云端已自动开启</b>：激活码云端登记 + 停用即时生效 + 使用时长统计已接通。'
+    : '保存后，新生成的客户将自动登记到云端。';
+}
+async function issueToCloud(c){
+  if(!getCloudCfg()) return true;
+  const r = await cloudReq('/issue', {code:c.code, uid:c.uid, expireAt:c.expireAt, plan:c.plan}, true);
+  if(!r.ok && r.reason==='激活码已存在，请勿重复登记') return true;
+  return r.ok;
+}
+async function revokeInCloud(c){
+  if(!getCloudCfg()) return;
+  await cloudReq('/revoke', {code:c.code}, true);
+}
+async function unrevokeInCloud(c){
+  if(!getCloudCfg()) return;
+  await cloudReq('/unrevoke', {code:c.code}, true);
+}
+let customers = load();
+let custFilter = 'all';        // all | active | inactive | refunded
+let usageMap = {};             // code -> {firstSeen,lastSeen,activeDays}（云端）
+
+/* V6.26 启动即拉取云端客户列表（任一设备打开后台都能看到全部客户） */
+setTimeout(function(){
+  loadFromCloud().then(function(ok){
+    if(ok){ render(); }
+  });
+}, 800);
+
+function load(){
+  try{ return JSON.parse(localStorage.getItem(SELLER_KEY)||'[]'); }catch(e){ return []; }
+}
+function save(){ localStorage.setItem(SELLER_KEY, JSON.stringify(customers)); syncToCloud(); }
+
+/* V6.26 客户列表云端同步：解决"换设备看不到客户"核心痛点
+ *  - 任意设备打开后台 → 自动从云端拉取最新客户列表
+ *  - 本地新增/修改 → 立即同步到云端
+ *  - 顶部显示"云端同步中 / 已同步 x 分钟前" */
+let _cloudSyncState = {state:'idle', at:''}; // state: idle|saving|saved|error
+function setCloudSyncUi(){
+  const el = document.getElementById('cloudSync');
+  if(!el) return;
+  const map = {idle:'☁️ 客户列表 · 自动同步到云端', saving:'☁️ 同步中…', saved:'☁️ 已同步云端', error:'☁️ 同步失败（点击重试）'};
+  el.textContent = map[_cloudSyncState.state] || map.idle;
+  el.className = 'cloud-sync cloud-sync-' + _cloudSyncState.state;
+  if(_cloudSyncState.state==='saved' && _cloudSyncState.at){
+    const diff = Math.max(0, Math.round((Date.now() - new Date(_cloudSyncState.at).getTime())/60000));
+    if(diff >= 1) el.textContent += ' · ' + (diff<60?diff+' 分钟前':'已同步');
+    el.className += ' is-saved';
+  }
+}
+async function syncToCloud(){
+  const cfg = getCloudCfg();
+  if(!cfg){ _cloudSyncState.state='idle'; setCloudSyncUi(); return; }
+  _cloudSyncState.state='saving'; setCloudSyncUi();
+  try{
+    const r = await cloudReq('/api/customers', {customers: customers}, true);
+    if(r && r.ok){
+      _cloudSyncState = {state:'saved', at: new Date().toISOString()};
+      setCloudSyncUi();
+      setTimeout(()=>{ if(_cloudSyncState.state==='saved') setCloudSyncUi(); }, 5000);
+    }else{
+      _cloudSyncState.state='error';
+      setCloudSyncUi();
+    }
+  }catch(e){ _cloudSyncState.state='error'; setCloudSyncUi(); }
+}
+async function loadFromCloud(){
+  const cfg = getCloudCfg();
+  if(!cfg) return false;
+  try{
+    const r = await cloudReq('/api/customers', {}, true, true);  // forceGet：GET + query secret
+    if(r && r.ok && Array.isArray(r.customers)){
+      if(r.customers.length || !customers.length){
+        customers = r.customers;
+        save(); // 同步到本地缓存
+        render();
+      }
+      _cloudSyncState = {state:'saved', at: r.updatedAt || new Date().toISOString()};
+      setCloudSyncUi();
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+function fmtDate(d){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function addDays(n){ const d=new Date(); d.setDate(d.getDate()+n); return fmtDate(d); }
+function daysLeft(expireAt){
+  const today=new Date(); today.setHours(0,0,0,0);
+  return Math.round((new Date(expireAt+'T00:00:00')-today)/864e5);
+}
+/* 使用时长：优先云端心跳（真实活跃），否则按开通日到今天的本地估算 */
+function usageInfo(c){
+  const u = usageMap[c.code];
+  const start = (u && u.firstSeen) || c.createdAt || c.expireAt;
+  let end = new Date();
+  if(daysLeft(c.expireAt)<=0){ end = new Date(c.expireAt+'T00:00:00'); }
+  const elapsed = start ? Math.max(1, Math.round((end - new Date(start+'T00:00:00'))/864e5)) : 0;
+  return {
+    elapsed,                        // 已使用天数
+    active: (u && u.activeDays)||0, // 云端真实活跃天数
+    lastSeen: (u && u.lastSeen)||'',// 最近活跃（云端）
+    cloud: !!u
+  };
+}
+/* 从云端拉取全部使用统计（配置云端后自动） */
+async function fetchUsage(){
+  if(!getCloudCfg()) return;
+  const r = await cloudReq('/usage', {}, true);
+  if(r.ok && Array.isArray(r.data)){
+    usageMap = {};
+    r.data.forEach(u=>{ usageMap[u.code] = u; });
+    render();
+  }
+}
+
+/* ===== AI 大模型配置（DeepSeek） ===== */
+async function saveAi(){
+  const key = document.getElementById('aiKey').value.trim();
+  const msg = document.getElementById('aiMsg');
+  if(!key){ msg.innerHTML='<span style="color:var(--red)">请先填入 API Key</span>'; return; }
+  const cfg = getCloudCfg();
+  if(!cfg){ msg.innerHTML='<span style="color:var(--red)">请先完成云端防护配置</span>'; return; }
+  const r = await cloudReq('/ai-config', {apiKey:key}, true);
+  if(r.ok){ msg.innerHTML='<span style="color:var(--green)">✓ AI 服务已启用，会员客户即可使用</span>'; document.getElementById('aiKey').value=''; refreshAiStatus(); }
+  else msg.innerHTML='<span style="color:var(--red)">保存失败：'+(r.reason||'未知错误')+'</span>';
+}
+async function testAi(){
+  const msg = document.getElementById('aiMsg');
+  const cfg = getCloudCfg();
+  if(!cfg){ msg.innerHTML='<span style="color:var(--red)">请先完成云端防护配置</span>'; return; }
+  msg.innerHTML = '测试中…';
+  try{
+    const st = await (await fetch(withP(cfg.api.replace(/\/$/,'')+'/ai-status?secret='+cfg.secret))).json();
+    const fc = st.freeCount || 0;
+    if(st.ok && (st.configured || fc)){
+      const parts = [];
+      if(fc) parts.push('免费通道 ' + fc + ' 条');
+      if(st.configured) parts.push('主通道 DeepSeek');
+      msg.innerHTML = '<span style="color:var(--green)">✓ AI 可用（' + parts.join(' + ') + '）</span>';
+    } else {
+      msg.innerHTML = '<span style="color:var(--red)">✗ 还没配任何通道。先配一条免费通道，立刻就能用，不用充钱。</span>';
+    }
+  }catch(e){ msg.innerHTML='<span style="color:var(--red)">无法连接服务</span>'; }
+}
+/* ===== V7.4 免费通道管理 ===== */
+const FREE_PRESET = {
+  zhipu:       { model:'glm-4-flash',                label:'智谱 GLM-4-Flash' },
+  siliconflow: { model:'Qwen/Qwen2.5-7B-Instruct',   label:'硅基 Qwen2.5-7B' }
+};
+function onFProvChange(){
+  const p = document.getElementById('fProv').value;
+  const m = document.getElementById('fModel');
+  if(m && FREE_PRESET[p]) m.value = FREE_PRESET[p].model;
+}
+/* ===== V7.9.5 图片通道 ===== */
+const IMG_PRESET = {
+  ark:         { model:'doubao-seedream-4-0-250828', label:'即梦 Seedream 4.0' },
+  dashscope:   { model:'wan2.5-t2i-preview',          label:'通义万相' },
+  zhipu:       { model:'cogview-3-flash',             label:'智谱 CogView' },
+  siliconflow: { model:'Qwen/Qwen-Image',             label:'硅基流动' },
+  custom:      { model:'',                            label:'自定义' }
+};
+function onIProvChange(){
+  const p = document.getElementById('iProv').value;
+  const m = document.getElementById('iModel');
+  if(m && IMG_PRESET[p]) m.value = IMG_PRESET[p].model;
+  document.getElementById('imgCustomBase').style.display = p === 'custom' ? 'block' : 'none';
+}
+async function testImg(){
+  const msg = document.getElementById('imgMsg');
+  const provider = document.getElementById('iProv').value;
+  const model = document.getElementById('iModel').value.trim();
+  const apiKey = document.getElementById('iKey').value.trim();
+  const base = (document.getElementById('iBase') || {}).value || '';
+  if(!apiKey){ msg.innerHTML = '<span style="color:var(--red)">先粘贴该平台的 API Key</span>'; return; }
+  msg.innerHTML = '正在真画一张，验证 Key 能不能出图…（10~30 秒）';
+  const r = await cloudReq('/ai-image-cfg', { action:'test', provider, model, apiKey, base }, true);
+  if(!r.ok){ msg.innerHTML = '<span style="color:var(--red)">✗ ' + (r.reason||'测试失败') + '</span>'; return; }
+  msg.innerHTML = '<span style="color:#2a8a4a">✓ 出图成功（模型 ' + (r.data.model||model) + '）。点「保存」后，客户那边的封面就能用 AI 实景图了。</span>';
+  document.getElementById('imgPreview').innerHTML = '';
+}
+async function saveImg(){
+  const msg = document.getElementById('imgMsg');
+  const provider = document.getElementById('iProv').value;
+  const model = document.getElementById('iModel').value.trim();
+  const apiKey = document.getElementById('iKey').value.trim();
+  const base = (document.getElementById('iBase') || {}).value || '';
+  if(!apiKey){ msg.innerHTML = '<span style="color:var(--red)">先粘贴该平台的 API Key</span>'; return; }
+  msg.innerHTML = '保存中…';
+  const r = await cloudReq('/ai-image-cfg', { action:'save', provider, model, apiKey, base }, true);
+  if(!r.ok){ msg.innerHTML = '<span style="color:var(--red)">✗ ' + (r.reason||'保存失败') + '</span>'; return; }
+  msg.innerHTML = '<span style="color:#2a8a4a">✓ 已保存：' + (r.data.name||provider) + '。客户现在点「换成 AI 实景底图」就能出图。</span>';
+  loadImgState();
+}
+async function loadImgState(){
+  const el = document.getElementById('imgState');
+  if(!el) return;
+  const r = await cloudReq('/ai-image-status', null, false, true);
+  if(!r || !r.ok){ el.innerHTML = '图片通道状态读取失败'; return; }
+  const chain = (r.data && r.data.chain) || [];
+  if(!r.data.ready){
+    el.innerHTML = '当前状态：<b style="color:#a56000">未开启</b> —— 客户点「AI 实景底图」会提示未开通，模板封面照常可用。';
+    return;
+  }
+  el.innerHTML = '当前状态：<b style="color:#2a8a4a">已开启</b> · 客户零配置直接出图。按顺序尝试：<br>' +
+    chain.map((c,i)=>'<span style="display:inline-flex;align-items:center;gap:6px;margin:4px 6px 0 0;background:var(--line2);border-radius:8px;padding:3px 8px">' +
+      (i+1) + '. ' + (c.name||c.provider) + (c.model?'（'+c.model+'）':'') +
+      '<button class="mini-btn" style="padding:0 6px" onclick="delImg(\'' + c.provider + '\')">×</button></span>').join('');
+}
+async function delImg(provider){
+  if(!confirm('移除这条图片通道？')) return;
+  await cloudReq('/ai-image-cfg', { action:'remove', provider }, true);
+  loadImgState();
+}
+async function addFree(){
+  const msg = document.getElementById('aiMsg');
+  const cfg = getCloudCfg();
+  if(!cfg){ msg.innerHTML='<span style="color:var(--red)">请先完成云端防护配置</span>'; return; }
+  const provider = document.getElementById('fProv').value;
+  const model = document.getElementById('fModel').value.trim();
+  const apiKey = document.getElementById('fKey').value.trim();
+  if(!apiKey){ msg.innerHTML='<span style="color:var(--red)">请先粘贴这个平台的 API Key</span>'; return; }
+  msg.innerHTML = '正在真调一次，验证 Key 能不能用…';
+  const t = await cloudReq('/ai-free', { test:true, provider, model, apiKey }, true);
+  if(!t.ok){ msg.innerHTML = '<span style="color:var(--red)">✗ ' + (t.reason || '测试失败') + '</span>'; return; }
+  const r = await cloudReq('/ai-free', { action:'add', provider, model, apiKey, name:(FREE_PRESET[provider]||{}).label || provider }, true);
+  if(r.ok){
+    msg.innerHTML = '<span style="color:var(--green)">✓ 已添加（实测返回「' + (t.sample || '正常') + '」）——全站客户现在就在用这条通道</span>';
+    document.getElementById('fKey').value = '';
+    refreshAiStatus();
+  } else {
+    msg.innerHTML = '<span style="color:var(--red)">保存失败：' + (r.reason || '未知') + '</span>';
+  }
+}
+async function delFree(prov){
+  if(!confirm('删除这条免费通道？删了就少一条兜底。')) return;
+  const r = await cloudReq('/ai-free', { action:'remove', provider:prov }, true);
+  if(r.ok) refreshAiStatus();
+}
+async function refreshAiStatus(){
+  const cfg = getCloudCfg();
+  const el = document.getElementById('aiStatus');
+  const listEl = document.getElementById('freeList');
+  const modeEl = document.getElementById('aiMode');
+  if(!el) return;
+  if(!cfg){ el.textContent='（需先配置云端）'; return; }
+  try{
+    const st = await (await fetch(withP(cfg.api.replace(/\/$/,'')+'/ai-status?secret='+cfg.secret))).json();
+    if(!st.ok) return;
+    /* 别把"主通道挂了且没有免费通道"显示成"运行中"——那是假的绿灯 */
+    const bad = (st.mode === 'main-down' || st.mode === 'none');
+    el.innerHTML = bad
+      ? '<span style="color:#a56000;font-weight:600">· 不可用，请配免费通道</span>'
+      : '<span style="color:#1a8a4a;font-weight:600">· 运行中</span>';
+
+    if(listEl){
+      const arr = st.freeList || [];
+      listEl.innerHTML = arr.length
+        ? arr.map(function(x){
+            return '<div style="display:flex;align-items:center;gap:8px;padding:5px 9px;background:var(--bg);border-radius:7px;margin-bottom:4px">'
+              + '<b style="font-size:11.5px">' + x.name + '</b>'
+              + '<span style="color:var(--text3);font-size:10.5px">' + x.model + '</span>'
+              + '<button onclick="delFree(\'' + x.provider + '\')" style="margin-left:auto;font-size:10.5px;color:var(--text3);background:none;border:none;cursor:pointer">删除</button>'
+              + '</div>';
+          }).join('')
+        : '<div style="color:var(--text4);font-size:11px">还没配免费通道。配一条，就不用再给 DeepSeek 充钱了。</div>';
+    }
+
+    if(modeEl){
+      const mm = {
+        'main-first':'主通道优先（健康）',
+        'free-first':'主通道没钱了，正在走免费通道',
+        'free-only':'只配了免费通道，正在用',
+        'main-down':'主通道挂了，而且没有免费通道',
+        'none':'什么都没配'
+      };
+      modeEl.textContent = '当前：' + (mm[st.mode] || st.mode || '—')
+        + (st.freeUsedToday ? ' · 今日免费通道已调用 ' + st.freeUsedToday + ' 次' : '');
+    }
+  }catch(e){ el.textContent=''; }
+}
+
+/* ===== 卖家数据安全：导出 / 导入 / 云端恢复 ===== */
+function sellerToday(){ const d=new Date(); const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function exportCustomersJson(){
+  if(!customers.length){ alert('还没有客户'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(customers, null, 2)], {type:'application/json'}));
+  a.download = 'CrazyFriday_客户列表备份_' + sellerToday() + '.json';
+  a.click();
+}
+function importCustomersJson(){
+  const input = document.createElement('input'); input.type='file'; input.accept='.json';
+  input.onchange = ()=>{
+    const f = input.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      try{
+        const arr = JSON.parse(rd.result);
+        if(!Array.isArray(arr)) throw 0;
+        let added = 0;
+        arr.forEach(c=>{
+          if(!c || !c.uid) return;
+          if(customers.some(x=>x.uid===c.uid)) return;
+          customers.push(Object.assign({refunded:false, plan:c.plan||'标准版'}, c));
+          added++;
+        });
+        save(); render();
+        alert('已导入 '+added+' 位客户（按 UID 去重）。');
+      }catch(e){ alert('文件格式不正确，请选择之前导出的客户列表 JSON'); }
+    };
+    rd.readAsText(f);
+  };
+  input.click();
+}
+async function restoreFromCloud(){
+  const cfg = getCloudCfg();
+  if(!cfg){ alert('请先在「云端防护」完成配置'); return; }
+  if(!confirm('将从云端拉取全部已登记激活码，按 UID 去重合并到客户列表（不覆盖现有客户）？')) return;
+  try{
+    const res = await fetch(withP(cfg.api.replace(/\/$/,'') + '/status?secret=' + encodeURIComponent(cfg.secret)));
+    const r = await res.json();
+    if(!r.ok || !Array.isArray(r.data)){ alert('拉取失败：'+(r.reason||'云端返回异常')); return; }
+    let added = 0;
+    r.data.forEach(function(x){
+      if(!x.code || !x.uid) return;
+      if(customers.some(c=>c.uid===x.uid)) return;
+      const expireAt = x.expireAt || '2026-08-27';
+      customers.push({
+        id:x.uid, name:'云端恢复·' + x.uid.slice(0,4), plan:x.plan||'标准版',
+        uid:x.uid, expireAt, code:x.code, link:buildCustomerLink(x.uid, x.code),
+        createdAt:x.issuedAt||sellerToday(), refunded:false
+      });
+      added++;
+    });
+    save(); render();
+    alert('已从云端恢复 '+added+' 位客户。现有客户列表不受影响。');
+  }catch(e){ alert('恢复失败：无法连接云端，请检查配置'); }
+}
+
+/* ===== V6.16 自动云端同步：打开后台自动检测差异 + 顶栏黄条一键恢复 ===== */
+function restoreCloudMissing(){
+  const cfg = getCloudCfg();
+  if(!cfg){ return; }
+  return fetch(withP(cfg.api.replace(/\/$/,'') + '/status?secret=' + encodeURIComponent(cfg.secret)))
+    .then(r=>r.json())
+    .then(r=>{
+      if(!r.ok || !Array.isArray(r.data)) return;
+      let added = 0;
+      r.data.forEach(function(x){
+        if(!x.code || !x.uid) return;
+        if(customers.some(c=>c.uid===x.uid)) return;
+        const expireAt = x.expireAt || '2026-08-27';
+        customers.push({
+          id:x.uid, name:'云端恢复·' + x.uid.slice(0,4), plan:x.plan||'标准版',
+          uid:x.uid, expireAt, code:x.code, link:buildCustomerLink(x.uid, x.code),
+          createdAt:x.issuedAt||sellerToday(), refunded:false
+        });
+        added++;
+      });
+      if(added){ save(); render(); Toast('☁️ 已自动恢复 '+added+' 位云端客户'); }
+      detectCloudDiff();
+    })
+    .catch(function(){});
+}
+async function detectCloudDiff(){
+  const banner = document.getElementById('diffBanner');
+  if(!banner) return;
+  const cfg = getCloudCfg();
+  if(!cfg || !cfg.api || !cfg.secret){ banner.classList.remove('show'); return; }
+  try{
+    const r = await cloudReq('/status', {}, true);
+    if(!r.ok || !Array.isArray(r.data)) return;
+    const cloudUids = new Set(r.data.filter(x=>x.uid).map(x=>x.uid));
+    const localUids = new Set(customers.map(c=>c.uid));
+    const cloudOnly = [...cloudUids].filter(u=>!localUids.has(u)).length;
+    const localOnly = [...localUids].filter(u=>!cloudUids.has(u)).length;
+    if(cloudOnly > 0){
+      banner.className = 'diff-banner show';
+      banner.dataset.mode = 'restore';
+      banner.innerHTML = '<span class="icon">☁️</span> 云端有 <b>'+cloudOnly+'</b> 位客户未在本地显示' +
+        (localOnly>0 ? '（本地另有 '+localOnly+' 位未登记云端）' : '') +
+        '<span class="btn-mini">点击恢复</span>';
+    } else if(localOnly > 0){
+      banner.className = 'diff-banner show';
+      banner.dataset.mode = 'sync';
+      banner.innerHTML = '<span class="icon">⚠️</span> 本地有 <b>'+localOnly+'</b> 位客户未登记到云端' +
+        '<span class="btn-mini">点击同步</span>';
+    } else {
+      banner.classList.remove('show');
+    }
+  }catch(e){}
+}
+/* V6.28 服务健康灯：轮询 ping + 激活码数，服务挂了卖家立刻知道 */
+/* =====================================================================
+ * V6.75 AI 余额显示（卖家后台顶部）
+ * ---------------------------------------------------------------------
+ * 10-19 那次事故：Key 欠费 -0.01 元 → 所有客户 AI 失败 → 前端只回模板。
+ * 客户不会告诉你"AI 不能用了"，他们只会觉得产品不行然后不续费。
+ * 所以余额必须常驻可见：<5 元红、<15 元橙、正常绿。
+ * ===================================================================== */
+let _balBusy = false;
+async function checkAiBalance(force){
+  const box = document.getElementById('aiBalance');
+  const dot = document.getElementById('abDot');
+  const txt = document.getElementById('abText');
+  if(!box || !dot || !txt) return;
+  box.style.display = 'inline-flex';
+  if(_balBusy) return;
+  _balBusy = true;
+  try{
+    const cfg = getCloudCfg();
+    if(!cfg || !cfg.api){ txt.textContent = 'AI 余额 未知'; return; }
+    const r = await fetch(cfg.api.replace(/\/$/,'') + '/ai-balance', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({secret: cfg.secret || ''})
+    });
+    const j = await r.json();
+    if(!j || !j.ok){
+      dot.style.background = '#aaa';
+      txt.textContent = 'AI 余额 查不到';
+      box.title = (j && j.reason) || '查询失败';
+      return;
+    }
+    const fc = Number(j.freeCount || 0);
+    /* V7.4：只配了免费通道 / 主通道空了但有免费链 —— 都不该再报红催充值 */
+    if(j.mode === 'free' || (fc > 0 && (!j.available || Number(j.balance || 0) <= 0))){
+      dot.style.background = '#34c759';
+      txt.style.color = '';
+      txt.textContent = '✅ AI 正常（免费通道' + (fc ? ' ' + fc + ' 条' : '') + '，不用充值）';
+      box.title = '正在走免费通道，客户照常可用。' + (j.freeUsedToday ? '今日已调用 ' + j.freeUsedToday + ' 次。' : '');
+      return;
+    }
+    const bal = Number(j.balance || 0);
+    let color = '#34c759', label = 'AI 余额 ¥' + bal.toFixed(2);
+    if(!j.available || bal <= 0){ color = '#ff3b30'; label = '⚠️ AI 余额不足 ¥' + bal.toFixed(2) + ' · 点此充值'; }
+    else if(bal < 5){ color = '#ff3b30'; label = '⚠️ AI 余额仅 ¥' + bal.toFixed(2) + ' · 建议充值'; }
+    else if(bal < 15){ color = '#ff9f0a'; label = 'AI 余额 ¥' + bal.toFixed(2); }
+    dot.style.background = color;
+    txt.textContent = label;
+    txt.style.color = (color === '#ff3b30') ? '#d63a3a' : '';
+    box.title = '点击刷新。余额低于 5 元时所有客户的 AI 都会失败（只能返回模板）。\n充值：platform.deepseek.com';
+    if((!j.available || bal < 5) && force !== 'quiet'){
+      // 只在真的危险时提示，避免每次打开都弹
+      box.style.animation = 'none';
+      setTimeout(function(){ box.style.animation = 'abPulse 1.6s ease-in-out 3'; }, 30);
+    }
+  }catch(e){
+    dot.style.background = '#aaa';
+    txt.textContent = 'AI 余额 查不到';
+  }finally{ _balBusy = false; }
+}
+
+/* =====================================================================
+ * V7.5 成本看板：钱花在哪、还能撑几天
+ * 卖家原话「别每次都是我充钱啊」「我偶尔充值点」—— 
+ * 他要的不是"免费"，是"知道充一次能撑多久、不会被烧穿"。
+ * ===================================================================== */
+function fmtY(v){ const n = Number(v)||0; return '¥' + n.toFixed(n < 1 ? 2 : 2); }
+async function loadAiCost(){
+  const box = document.getElementById('aiCostBody'); if(!box) return;
+  const cfg = getCloudCfg();
+  if(!cfg || !cfg.api){ box.innerHTML = '<span style="color:var(--text3)">先在上面「云端连接」里填好地址与密钥。</span>'; return; }
+  try{
+    const u = cfg.api.replace(/\/$/,'') + '/ai-cost?days=7&secret=' + encodeURIComponent(cfg.secret||'');
+    const j = await (await fetch(u)).json();
+    if(!j || !j.ok){ box.innerHTML = '<span style="color:#d63a3a">' + ((j && j.reason) || '读取失败') + '</span>'; return; }
+    renderAiCost(j);
+  }catch(e){
+    box.innerHTML = '<span style="color:#d63a3a">读取失败：' + (e && e.message || e) + '</span>';
+  }
+}
+function renderAiCost(j){
+  const box = document.getElementById('aiCostBody'); if(!box) return;
+  const t = j.today || {}, bk = t.byKind || {};
+  const bgN = Number(bk.hot||0) + Number(bk.report||0) + Number(bk.opportunity||0) + Number(bk.tip||0);
+  const usrN = Number(bk.user||0);
+  const days = j.days || [];
+  const hasCost = days.some(function(d){ return Number(d.cost) > 0; });
+  const max = Math.max(0.0001, ...days.map(function(d){ return Number(d.cost)||0; }));
+  const bars = hasCost ? days.map(function(d){
+    const cost = Number(d.cost)||0;
+    const h = Math.max(3, Math.round(cost / max * 44));
+    return '<div title="' + d.date + ' · ' + d.total + ' 次 · ' + fmtY(cost) + '" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">'
+      + '<div style="font-size:9.5px;color:var(--text4);height:12px">' + (cost > 0 ? fmtY(cost).replace('¥','') : '') + '</div>'
+      + '<div style="width:100%;height:' + h + 'px;background:linear-gradient(180deg,#bf5af2,#7a5af8);border-radius:3px;opacity:.85"></div>'
+      + '<div style="font-size:9.5px;color:var(--text4)">' + String(d.date).slice(5) + '</div>'
+      + '</div>';
+  }).join('') : '<div style="flex:1;text-align:center;color:var(--text4);font-size:11.5px;padding:22px 0">近 7 天还没有消耗记录 —— 说明这段时间基本没在烧钱</div>';
+
+  // 7 天按客户聚合
+  const agg = {};
+  days.forEach(function(d){ Object.keys(d.byCode||{}).forEach(function(c){ agg[c] = (agg[c]||0) + Number(d.byCode[c]||0); }); });
+  const topCodes = Object.keys(agg).sort(function(a,b){ return agg[b]-agg[a]; }).slice(0,5);
+  const nameOf = function(code){
+    try{ const c = (customers||[]).find(function(x){ return x.code === code; }); if(c && c.name) return c.name; }catch(e){}
+    return String(code).slice(0,10);
+  };
+  const topHtml = topCodes.length
+    ? '<div style="font-size:10.5px;color:var(--text4);margin-bottom:4px">花你钱的客户（近 7 天）</div>'
+      + topCodes.map(function(c){ return '<span style="display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0;font-size:11px">' + nameOf(c) + ' · ' + agg[c] + ' 次</span>'; }).join('')
+    : '<span style="color:var(--text4)">近 7 天没有客户花过你的钱</span>';
+
+  /* V7.6 出资结构：把「谁在付钱」摊开。
+     卖家真正的决策点不是"今天花了多少"，而是"我还需不需要为这个人掏钱"。 */
+  const sp = j.split || {};
+  const selfN = Number(sp.selfN || 0), paidN = Number(sp.paidN || 0);
+  const selfCodes = sp.selfCodes || [], pureSelf = sp.pureSelf || [];
+  const selfList = selfCodes.slice(0, 6).map(function(c){
+    const n = Number((sp.selfByCode||{})[c] || 0);
+    return '<span style="display:inline-block;background:rgba(42,138,74,.09);border:1px solid rgba(42,138,74,.25);color:#2a8a4a;border-radius:999px;padding:2px 9px;margin:0 6px 6px 0;font-size:11px">' + nameOf(c) + ' · 自付 ' + n + ' 次</span>';
+  }).join('');
+  let splitHtml = '<div style="font-size:11.5px;line-height:1.9;padding:9px 11px;background:var(--bg);border-radius:9px;margin-bottom:10px">'
+    + '<b>💳 谁在付钱（近 7 天）</b>　'
+    + '<span>平台出资 <b>' + paidN + '</b> 次</span>'
+    + ' ｜ <span style="color:#2a8a4a">客户自付 <b>' + selfN + '</b> 次</span>'
+    + (Number(sp.selfCost||0) > 0 ? '<span style="color:var(--text4)">（折合约 ' + fmtY(sp.selfCost) + '，这部分不花你的钱）</span>' : '')
+    + (selfList ? '<div style="margin-top:6px">' + selfList + '</div>' : '')
+    + (selfN === 0
+        ? '<div style="margin-top:4px;color:var(--text4)">还没有客户自填 Key —— 所有 AI 调用都在花你的余额。想让客户自己承担，把下面「公费体验额度」调小或设 0。</div>'
+        : (pureSelf.length
+            ? '<div style="margin-top:4px;color:#2a8a4a">✅ 这 ' + pureSelf.length + ' 位已完全自给自足（' + pureSelf.slice(0,3).map(nameOf).join('、') + '），你可以停止为他们付费。</div>'
+            : '<div style="margin-top:4px;color:var(--text4)">这些人还在两边都用，按需可逐步收紧公费额度。</div>'))
+    + '</div>';
+
+  let verdict = '';
+  const balKnown = !(j.balance === null || j.balance === undefined);
+  const bal = Number(j.balance || 0);
+  const fcN = Number(j.freeCount || 0);
+  const gqN = Number((j.cfg || {}).guestQuota === undefined ? 30 : (j.cfg || {}).guestQuota);
+  /* 最要紧的一句话先说：现在到底能不能用。以前卖家只能靠"客户有没有抱怨"判断 */
+  if(gqN === 0){
+    verdict = '💳 <b>现在是「客户自付」模式</b>：公费额度已关闭，<b>AI 不花你一分钱</b>，余额充不充都不影响。'
+      + '客户第一次点 AI 会看到明确引导 —— 到「设置 → AI 接入」填一个免费 Key 就能用（智谱 GLM-4-Flash 永久免费，3 分钟）。'
+      + (selfN > 0 ? '<br>近 7 天已有 <b>' + selfN + '</b> 次是客户自掏腰包，说明这条路走得通。' : '<br><span style="color:#a56000">⚠️ 还没有客户自付记录 —— 刚切的模式可能有人还没反应过来，建议在群里发一句「AI 要自己填个免费 Key，3 分钟」。</span>');
+  }else if(!balKnown){
+    verdict = '还没查到余额，点右上角「AI 余额」徽章刷新一次就能算出来。';
+  }else if(bal <= 0 && fcN === 0){
+    verdict = '⚠️ <b>现在 AI 实际是停的</b>：主通道余额 ¥0.00，免费通道 0 条。客户点 AI 只会拿到示例模板，不是真生成。<br>'
+      + '三条路选一条：<b>① 配一条免费通道</b>（0 成本，3 分钟，以后基本不用再充钱）／ <b>② 充 10 元</b>（按你现在这个用量，能撑很久）／ <b>③ 把公费额度设 0</b>（客户自己填，你彻底不掏钱）。';
+  }else if(bal <= 0){
+    verdict = '主通道余额 ¥0.00，但 <b>' + fcN + ' 条免费通道在跑</b>，客户照常能用（模型弱一点）。想恢复质量再充一点就行，不充也不会断。';
+  }else if(j.estDaysLeft === null){
+    verdict = '最近几天几乎没花钱，余额 ' + fmtY(bal) + ' 基本没动。';
+  }else{
+    verdict = '按最近 7 天平均 <b>' + fmtY(j.avgCost) + '/天</b>，余额 ' + fmtY(bal) + ' 还能用约 <b>' + j.estDaysLeft + ' 天</b>。充 50 元 ≈ ' + (j.avgCost > 0.0005 ? Math.floor(50 / j.avgCost) + ' 天' : '很久') + '。';
+  }
+  if(gqN !== 0 && fcN === 0 && bal > 0){
+    verdict += '<br><span style="color:#a56000">💡 还想更省：配一条智谱 GLM-4-Flash（每天 100 万 token 免费），自动任务那块直接变 0 成本 —— 上面「AI 通道 → ① 免费通道」，3 分钟。</span>';
+  }else if(fcN > 0 && gqN !== 0){
+    verdict += '<br><span style="color:#2a8a4a">✅ 已配 ' + fcN + ' 条免费通道，热点/日报/机会/锦囊都走免费，不花你的钱。</span>';
+  }
+
+  box.innerHTML = ''
+    + '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">'
+    +   '<div style="flex:1;min-width:110px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px">'
+    +     '<div style="font-size:10.5px;color:var(--text4)">今日花费（估算）</div>'
+    +     '<div style="font-size:20px;font-weight:700;color:var(--text)">' + fmtY(t.cost) + '</div>'
+    +     '<div style="font-size:10.5px;color:var(--text4)">' + (t.total||0) + ' 次 · 主通道 ' + (t.main||0) + ' / 免费 ' + (t.free||0) + ' / 缓存 ' + (t.cache||0) + '</div>'
+    +   '</div>'
+    +   '<div style="flex:1;min-width:110px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px">'
+    +     '<div style="font-size:10.5px;color:var(--text4)">自动 vs 客户</div>'
+    +     '<div style="font-size:20px;font-weight:700;color:var(--text)">' + bgN + ' <span style="font-size:12px;color:var(--text4)">/ ' + usrN + '</span></div>'
+    +     '<div style="font-size:10.5px;color:var(--text4)">' + (Number((j.cfg||{}).guestQuota) === 0 ? '公费已关闭，只走客户自付' : '客户每人每天 ' + Number((j.cfg||{}).guestQuota || 30) + ' 次') + '</div>'
+    +   '</div>'
+    +   '<div style="flex:1;min-width:110px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px">'
+    +     '<div style="font-size:10.5px;color:var(--text4)">余额 / 预估可用</div>'
+    +     '<div style="font-size:20px;font-weight:700;color:var(--text)">' + (j.balance===null||j.balance===undefined ? '—' : fmtY(j.balance)) + '</div>'
+    +     '<div style="font-size:10.5px;color:var(--text4)">' + (j.estDaysLeft===null||j.estDaysLeft===undefined ? '按当前速度算不出' : '约 ' + j.estDaysLeft + ' 天') + ' · 近 7 天 ' + fmtY(j.costN) + '</div>'
+    +   '</div>'
+    + '</div>'
+    + '<div style="display:flex;gap:6px;align-items:flex-end;height:70px;margin:6px 0 12px">' + bars + '</div>'
+    + splitHtml
+    + '<div style="margin-bottom:10px">' + topHtml + '</div>'
+    + '<div style="font-size:12px;line-height:1.9;padding:9px 11px;background:var(--bg);border-radius:9px">' + verdict + '</div>';
+
+  // 配置区
+  const c = j.cfg || {};
+  const cfgBox = document.getElementById('aiCostCfg');
+  if(cfgBox){
+    cfgBox.innerHTML = ''
+      + '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;font-size:12px">'
+      +   '<div><label style="display:block;font-size:10.5px;color:var(--text4);margin-bottom:4px">每日 AI 总上限（次，0=不限）</label>'
+      +     '<input id="acCap" type="number" min="0" value="' + (c.dailyCap||0) + '" style="width:100px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:12px">'
+      +     '<div style="font-size:10px;color:var(--text4);margin-top:3px">建议 150：够 8 个客户正常用</div></div>'
+      +   '<div><label style="display:block;font-size:10.5px;color:var(--text4);margin-bottom:4px">余额低于多少自动切免费（元）</label>'
+      +     '<input id="acLow" type="number" min="0" value="' + (c.lowBal||5) + '" style="width:100px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:12px">'
+      +     '<div style="font-size:10px;color:var(--text4);margin-top:3px">见底也不会断服</div></div>'
+      +   '<div><label style="display:block;font-size:10.5px;color:var(--text4);margin-bottom:4px">公费额度（每人每天次，0=关闭）</label>'
+      +     '<input id="acGuest" type="number" min="0" value="' + (c.guestQuota===undefined?30:c.guestQuota) + '" style="width:100px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:12px">'
+      +     '<div style="font-size:10px;color:var(--text4);margin-top:3px">0 = 客户必须自填，你一分不花</div></div>'
+      +   '<label style="display:flex;gap:6px;align-items:center;padding-bottom:8px;white-space:nowrap"><input id="acBg" type="checkbox" ' + (c.bgFree!==false?'checked':'') + '> <span style="white-space:nowrap">自动任务优先走免费通道</span></label>'
+      +   '<button class="btn btn-ghost btn-sm" onclick="saveAiCostCfg()">保存设置</button>'
+      + '</div>'
+      + '<div id="acMsg" style="font-size:11.5px;min-height:16px;margin-top:6px;color:var(--text3)"></div>';
+  }
+}
+async function saveAiCostCfg(){
+  const msg = document.getElementById('acMsg');
+  const cap = Number((document.getElementById('acCap')||{}).value || 0);
+  const low = Number((document.getElementById('acLow')||{}).value || 0);
+  const bg  = !!(document.getElementById('acBg')||{}).checked;
+  const gq  = Number((document.getElementById('acGuest')||{}).value || 0);
+  const cfg = getCloudCfg();
+  if(!cfg || !cfg.api){ if(msg){ msg.textContent = '还没配置云端地址'; msg.style.color='#d63a3a'; } return; }
+  try{
+    const r = await fetch(cfg.api.replace(/\/$/,'') + '/ai-cost-config', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ secret: cfg.secret||'', dailyCap: cap, lowBal: low, bgFree: bg, guestQuota: gq })
+    });
+    const j = await r.json();
+    if(msg){ msg.textContent = j && j.ok ? '✅ 已保存，立刻生效' : ('保存失败：' + ((j&&j.reason)||'')); msg.style.color = j && j.ok ? '#2a8a4a' : '#d63a3a'; }
+    /* 不整卡重渲染：会把刚写进去的提示覆盖掉，看着像"点了没反应" */
+  }catch(e){ if(msg){ msg.textContent = '保存失败：' + e.message; msg.style.color='#d63a3a'; } }
+}
+
+/* =====================================================================
+ * V6.75 客户健康度看板
+ * ---------------------------------------------------------------------
+ * 卖家现在只有"客户列表"，但看不出**谁在用、谁快流失**。
+ * 实际数据：平均活跃 1.4 天、44% 客户开通后从未打开 —— 这些人在列表里
+ * 跟活跃客户长得一模一样，等到续费时才发现人早就不用了。
+ * 这里按「最后活跃时间」分档，并给出可直接用的跟进话术。
+ * 数据来源：/status 里的 firstSeen / lastSeen / activeDays（客户打开工作台时上报）
+ * ===================================================================== */
+function daysBetween(a, b){
+  if(!a) return null;
+  const d1 = new Date(a + 'T00:00:00'), d2 = new Date((b||new Date().toISOString().slice(0,10)) + 'T00:00:00');
+  return Math.round((d2 - d1) / 864e5);
+}
+async function loadHealth(){
+  const body = document.getElementById('healthBody');
+  const sub  = document.getElementById('healthSub');
+  if(!body) return;
+  try{
+    const st = await cloudReq('/status', {}, true);
+    if(!st || !st.ok || !Array.isArray(st.data)){ body.innerHTML = '<span style="color:#ff3b30">拉取失败，点右上角刷新重试</span>'; return; }
+    const all = st.data.filter(function(x){ return !x.revoked; });
+    const today = new Date().toISOString().slice(0,10);
+    const groups = {never:[], silent:[], watch:[], active:[]};
+    all.forEach(function(x){
+      if(!x.firstSeen){ groups.never.push(x); return; }
+      const d = daysBetween(x.lastSeen, today);
+      const dd = (d == null) ? 999 : d;
+      if(dd <= 7) groups.active.push(x);
+      else if(dd <= 14) groups.watch.push(x);
+      else groups.silent.push(x);
+    });
+    // 每个客户补上姓名（从本地台账匹配）
+    const nameOf = function(x){
+      const c = (customers||[]).find(function(k){ return k.uid === x.uid; });
+      return (c && c.name && c.name !== x.uid) ? c.name : x.uid;
+    };
+    const total = all.length;
+    if(sub) sub.textContent = '共 ' + total + ' 位（不含停用）';
+    const row = function(x, tone, tip){
+      const d = x.lastSeen ? daysBetween(x.lastSeen, today) : null;
+      const when = x.firstSeen ? (d === 0 ? '今天' : (d === null ? '—' : (d + ' 天前'))) : '从未打开';
+      return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)">' +
+        '<span style="font-weight:600;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(nameOf(x)) + '</span>' +
+        '<span class="tag ' + tone + '" style="flex-shrink:0">' + when + '</span>' +
+        '<span style="color:var(--text3);font-size:11.5px;flex:1;min-width:0">' + tip + '</span>' +
+        '<button class="mini-btn" onclick="copyFollowUp(\'' + x.uid + '\',\'' + tone + '\')">复制话术</button>' +
+      '</div>';
+    };
+    let html = '';
+    if(groups.never.length){
+      html += '<div style="font-weight:700;color:#ff3b30;margin:4px 0 6px">❓ 开通后从未打开（' + groups.never.length + ' 位）—— 优先级最高</div>';
+      html += groups.never.map(function(x){ return row(x, 'refund', '可能卡在第一步，先问他有没有打开成功'); }).join('');
+    }
+    if(groups.silent.length){
+      html += '<div style="font-weight:700;color:#ff9f0a;margin:14px 0 6px">😴 超过 14 天没来（' + groups.silent.length + ' 位）—— 正在流失</div>';
+      html += groups.silent.map(function(x){ return row(x, 'warn', '问一句最近忙不忙，顺手给个能立刻用的建议'); }).join('');
+    }
+    if(groups.watch.length){
+      html += '<div style="font-weight:700;color:var(--text2);margin:14px 0 6px">🙂 7-14 天没来（' + groups.watch.length + ' 位）</div>';
+      html += groups.watch.map(function(x){ return row(x, 'year', '正常波动，可以推一条新功能'); }).join('');
+    }
+    if(groups.active.length){
+      html += '<div style="font-weight:700;color:#34c759;margin:14px 0 6px">🔥 最近 7 天来过（' + groups.active.length + ' 位）</div>';
+      html += groups.active.map(function(x){ return row(x, 'ok', '用得好，可以请他反馈或介绍朋友'); }).join('');
+    }
+    body.innerHTML = html || '<div style="color:#34c759">暂无客户数据</div>';
+    window.__healthGroups = groups;
+  }catch(e){
+    body.innerHTML = '<span style="color:#ff3b30">拉取失败：' + esc(e.message||'') + '</span>';
+  }
+}
+/* 跟进话术：按客户所处阶段给不同的话，不群发同一句 */
+function copyFollowUp(uid, tone){
+  const c = (customers||[]).find(function(k){ return k.uid === uid; });
+  const name = (c && c.name && c.name !== uid) ? c.name : '';
+  const hi = name ? (name + '，') : '';
+  const map = {
+    refund: hi + '你的工作台开通好了，我这边看到好像还没登进去过？是不是链接打不开，或者卡在激活那一步了？你把截图发我，我马上帮你弄好。',
+    warn:   hi + '最近是不是比较忙？工作台那边我给你留了个小建议：先把发过的笔记录进去，它就能算出你的账号健康度，比自己瞎猜准。要不要我帮你弄？',
+    year:   hi + '最近工作台上了几个新东西，有个「采集爆款」挺好用的：复制一下小红书搜索结果，它就能给你 10 个能直接写的选题，试试？',
+    ok:     hi + '看到你最近一直在用，想问你一句：哪个功能最有用、哪里还别扭？我按你的反馈改。另外如果你身边有做号的朋友，也可以推给我。'
+  };
+  const txt = map[tone] || map.ok;
+  try{
+    navigator.clipboard.writeText(txt).then(function(){ Toast('话术已复制，直接发微信'); }).catch(function(){ prompt('复制下面的内容：', txt); });
+  }catch(e){ try{ prompt('复制下面的内容：', txt); }catch(e2){} }
+}
+
+async function healthCheck(){
+  const dot = document.getElementById('hlDot');
+  const txt = document.getElementById('hlText');
+  if(!dot || !txt) return;
+  try{
+    const cfg = getCloudCfg();
+    if(!cfg || !cfg.api){ dot.style.background='#aaa'; txt.textContent='未配置云端'; return; }
+    const ping = await fetch(cfg.api.replace(/\/$/,'') + '/ping', {cache:'no-store'});
+    if(!ping.ok) throw new Error('ping fail');
+    const st = await cloudReq('/status', {}, true);
+    const n = (st && st.ok && Array.isArray(st.data)) ? st.data.length : '?';
+    dot.style.background = '#34c759';
+    txt.textContent = '服务正常 · 激活码 ' + n + ' 条';
+    document.getElementById('healthLight').title = '最后检测：' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+  }catch(e){
+    dot.style.background = '#ff3b30';
+    txt.textContent = '服务异常！点此刷新';
+    document.getElementById('healthLight').title = '无法连接云端服务';
+  }
+}
+/* V6.28 续费管理：从云端拉取 30 天内到期 + 已过期客户，一键复制续费话术 */
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+async function loadRenew(){
+  const box = document.getElementById('renewList');
+  if(!box) return;
+  const cfg = getCloudCfg();
+  if(!cfg || !cfg.api || !cfg.secret){ box.innerHTML = '<span style="color:var(--text4)">请先配置云端防护</span>'; return; }
+  try{
+    const r = await cloudReq('/status', {}, true);
+    if(!r.ok || !Array.isArray(r.data)){ box.innerHTML = '<span style="color:var(--text4)">云端不可达</span>'; return; }
+    const today = new Date(); today.setHours(0,0,0,0);
+    const soon = r.data.filter(x=>x.uid && !x.revoked).map(x=>{
+      const days = Math.round((new Date(x.expireAt+'T00:00:00')-today)/864e5);
+      return { uid:x.uid, code:x.code, expireAt:x.expireAt, days };
+    }).filter(x=>x.days <= 30).sort((a,b)=>a.days-b.days);
+    if(!soon.length){ box.innerHTML = '<span style="color:var(--green)">🎉 暂无 30 天内到期的客户</span>'; return; }
+    box.innerHTML = '<div style="display:flex;flex-direction:column;gap:8px">' + soon.map(x=>{
+      const over = x.days < 0;
+      const tag = over ? '<span style="font-size:9.5px;font-weight:700;color:#d63a3a;background:rgba(255,59,48,.12);padding:1px 7px;border-radius:5px">已过期</span>'
+                       : '<span style="font-size:9.5px;font-weight:700;color:#c2700a;background:rgba(255,149,0,.14);padding:1px 7px;border-radius:5px">剩 '+x.days+' 天</span>';
+      return '<div style="display:flex;align-items:center;gap:10px;background:var(--line2);border-radius:10px;padding:9px 12px;flex-wrap:wrap">' +
+        '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:12.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+esc(x.uid)+' '+tag+'</div>' +
+        '<div style="font-size:11px;color:var(--text3);margin-top:2px">到期 '+x.expireAt+(over?' · 请尽快联系续费':'')+'</div></div>' +
+        '<button class="btn btn-red btn-sm" onclick="copyRenewTxt(this,\''+esc(x.uid)+'\',\''+x.expireAt+'\')">📋 复制续费话术</button>' +
+      '</div>';
+    }).join('') + '</div>';
+  }catch(e){ box.innerHTML = '<span style="color:var(--text4)">云端不可达</span>'; }
+}
+function copyRenewTxt(btn, uid, expireAt){
+  const cfg = getCloudCfg();
+  const link = withSharecode((cfg&&cfg.api ? cfg.api.replace(/\/$/,'') : location.origin) + '/index.html?uid=' + encodeURIComponent(uid));
+  const txt = '【到期提醒】亲爱的 '+uid+'，你的工作台年度会员将于 '+expireAt+' 到期，需要续费请点击下方链接，或直接回复我开通。\n\n你的数据已完整保留，续费后无缝继续使用，不会丢失任何内容。\n👉 专属链接：'+link;
+  const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t);
+  t.select(); try{ document.execCommand('copy'); }catch(err){}
+  document.body.removeChild(t);
+  const old = btn.textContent; btn.textContent = '✓ 已复制'; setTimeout(()=>{ btn.textContent = old; }, 1500);
+}
+
+/* V7.8 活跃度雷达：卖断式收一次钱不叫生意，年费续得上才叫。
+   续不上的死因几乎只有一个 —— 到期那天客户已经两三个月没打开过了。
+   所以这里不报收入，只报「距离变成陌生人还有几天」。 */
+let _reviveRows = [];
+async function loadRevive(){
+  const box = document.getElementById('reviveList');
+  if(!box) return;
+  const cfg = getCloudCfg();
+  if(!cfg || !cfg.api || !cfg.secret){ box.innerHTML = '<span style="color:var(--text4)">请先配置云端防护</span>'; return; }
+  box.innerHTML = '读取中…';
+  try{
+    const r = await cloudReq('/revive', {}, true, true);
+    if(!r.ok || !r.data){ box.innerHTML = '<span style="color:var(--text4)">' + (r.reason || '云端不可达，确认已更新到 V7.8.0') + '</span>'; return; }
+    const d = r.data, rows = d.rows || [];
+    if(!rows.length){ box.innerHTML = '<span style="color:var(--text4)">还没有客户授权记录</span>'; return; }
+
+    const LV = {
+      dead:  {bg:'rgba(255,59,48,.10)', c:'#c92f28', dot:'🔴'},
+      cold:  {bg:'rgba(255,149,0,.13)', c:'#b06000', dot:'🟠'},
+      risk:  {bg:'rgba(120,120,255,.13)', c:'#4a4ac0', dot:'🔵'},
+      watch: {bg:'rgba(255,204,0,.16)', c:'#8a6b00', dot:'🟡'},
+      ok:    {bg:'rgba(52,199,89,.13)', c:'#1a7d38', dot:'🟢'}
+    };
+    const stat = (n, k, label) =>
+      '<div style="background:var(--line2);border-radius:9px;padding:8px 12px;min-width:74px">'
+      + '<div style="font-size:19px;font-weight:800;line-height:1.1;color:' + (k==='dead'?'#c92f28':k==='cold'?'#b06000':k==='ok'?'#1a7d38':'var(--text)') + '">' + n + '</div>'
+      + '<div style="font-size:10px;color:var(--text3);margin-top:2px">' + label + '</div></div>';
+
+    const urgent = (d.dead || 0) + (d.cold || 0);
+    let html = '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px">'
+      + stat(d.total, 'x', '客户总数')
+      + stat(d.ok || 0, 'ok', '🟢 在用')
+      + stat(d.watch || 0, 'watch', '🟡 一周没开')
+      + stat(d.cold || 0, 'cold', '🟠 凉了')
+      + stat(d.dead || 0, 'dead', '🔴 快成陌生人')
+      + stat(d.risk || 0, 'risk', '🔵 从没上线')
+      + '</div>';
+
+    if(urgent > 0){
+      html += '<div style="background:rgba(255,149,0,.10);border:1px solid rgba(255,149,0,.28);border-radius:10px;padding:10px 13px;margin-bottom:11px;font-size:11.5px;line-height:1.85;color:var(--text2)">'
+        + '有 <b style="color:#b06000">' + urgent + '</b> 个客户超过 14 天没打开'
+        + (d.atRiskValue > 0 ? '，按成交价合计 <b style="color:#b06000">¥' + Number(d.atRiskValue).toLocaleString() + '</b>' : '')
+        + '。这一档最好救 —— 一条「你这个月涨了 X 粉」比任何推销都管用。'
+        + '<br>到期前 60 天系统会自动把他们排到最上面。'
+        + '</div>';
+    }
+
+    html += '<div style="display:flex;flex-direction:column;gap:7px">' + rows.map(function(x, xi){
+      const lv = LV[x.level] || LV.ok;
+      const sil = x.silentDays === null ? '从没登录' : (x.silentDays === 0 ? '今天开过' : x.silentDays + ' 天前开过');
+      const due = (x.dueDays === null || x.dueDays === undefined) ? '' :
+        (x.dueDays < 0 ? ' · 已过期 ' + Math.abs(x.dueDays) + ' 天' : ' · 还剩 ' + x.dueDays + ' 天到期');
+      return '<div style="background:var(--line2);border-radius:10px;padding:9px 12px">'
+        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+        +   '<span style="font-size:9.5px;font-weight:800;color:' + lv.c + ';background:' + lv.bg + ';padding:2px 8px;border-radius:5px;white-space:nowrap">' + lv.dot + ' ' + x.tag + '</span>'
+        +   '<b style="font-size:12.5px">' + esc(x.name || x.uid || x.code) + '</b>'
+        +   (x.name && x.uid ? '<span style="font-size:10.5px;color:var(--text4)">' + esc(x.uid) + '</span>' : '')
+        +   '<span style="font-size:10.5px;color:var(--text3);margin-left:auto">' + x.product + (x.price ? ' · ¥' + x.price : '') + '</span>'
+        + '</div>'
+        + '<div style="font-size:10.5px;color:var(--text3);margin-top:4px">' + sil + ' · 累计活跃 ' + x.activeDays + ' 天' + due + '</div>'
+        + (x.level === 'ok' ? '' :
+            '<div style="font-size:10.5px;color:var(--text2);margin-top:5px;line-height:1.7;padding-left:9px;border-left:2px solid ' + lv.c + 'aa">' + esc(x.act) + '</div>'
+            + '<div style="margin-top:6px"><button class="btn btn-ghost btn-sm" style="padding:3px 10px;font-size:10.5px" onclick="copyReviveTxt(this,' + xi + ')">📋 复制该发的话</button></div>')
+        + '</div>';
+    }).join('') + '</div>';
+
+    _reviveRows = rows;
+    box.innerHTML = html;
+  }catch(e){
+    box.innerHTML = '<span style="color:var(--text4)">读取失败：' + esc(e.message || '网络问题') + '</span>';
+  }
+}
+
+function copyReviveTxt(btn, idx){
+  const x = _reviveRows[idx] || {};
+  const name = x.name || x.uid || '你';
+  const sil = x.silentDays;
+  let txt;
+  if(x.level === 'risk'){
+    txt = name + '，你的工作台激活码还没用上。三步就好：\n1）点开我发你的链接\n2）浏览器提示「允许通知/存储」就点允许\n3）把激活码粘进去，回车\n\n卡在哪一步跟我说，我远程看。';
+  }else if(x.level === 'dead'){
+    txt = name + '，好久没见你更新了。我把你这段时间的账号数据翻了一下，有两处挺可惜的，我语音跟你说两句？';
+  }else if(x.level === 'cold'){
+    txt = name + '，最近是不是忙别的去了？你这个号的互动率其实还有空间，我给你挑一个方向，你照着发两三篇试试？';
+  }else{
+    txt = name + '，这周有发吗？有的话把截图发我，我帮你看一眼数据，顺手给你调一下标题。';
+  }
+  if(x.dueDays !== null && x.dueDays !== undefined && x.dueDays >= 0 && x.dueDays <= 60){
+    txt = name + '，你的会员还剩 ' + x.dueDays + ' 天。我先把你这一年的账整理成一页图发你 —— 你自己看值不值，再决定续不续，我不催。';
+  }
+  const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t);
+  t.select(); try{ document.execCommand('copy'); }catch(err){}
+  document.body.removeChild(t);
+  const old = btn.textContent; btn.textContent = '✓ 已复制'; setTimeout(function(){ btn.textContent = old; }, 1500);
+}
+
+/* 检测是否被 service worker 缓存了旧版（用于提示用户强制刷新） */
+function checkSwHint(){
+  try{
+    if(!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.getRegistration().then(reg=>{
+      if(!reg) return;
+      // 如果已激活的 sw 是旧的（v26），黄条提示强制刷新
+      if(reg.active && reg.active.scriptURL){
+        fetch('/sw.js', {cache:'no-store'}).then(r=>r.text()).then(txt=>{
+          const m = txt.match(/const CACHE = 'xhs-wb-v(\d+)'/);
+          if(!m) return;
+          const newVer = parseInt(m[1]);
+          // 从 localStorage 读上次记录版本
+          const oldVer = parseInt(localStorage.getItem('xhs_sw_ver')||'0');
+          if(oldVer && oldVer < newVer){
+            // 已是新版本，删除 sw 让下次重新注册
+            if(oldVer > 0 && oldVer < newVer){
+              reg.unregister().then(()=>{
+                localStorage.setItem('xhs_sw_ver', String(newVer));
+                location.reload();
+              });
+            }
+          } else if(!oldVer){
+            localStorage.setItem('xhs_sw_ver', String(newVer));
+          }
+        });
+      }
+    });
+  }catch(e){}
+}
+function onDiffBannerClick(){
+  const mode = document.getElementById('diffBanner').dataset.mode || 'restore';
+  if(mode === 'restore'){
+    document.getElementById('diffBanner').innerHTML = '<span class="icon">⏳</span> 正在恢复…';
+    restoreCloudMissing();
+  } else {
+    document.getElementById('diffBanner').innerHTML = '<span class="icon">⏳</span> 正在同步…';
+    syncAllToCloud();
+    setTimeout(detectCloudDiff, 1500);
+  }
+}
+
+async function addCustomer(){
+  const name = document.getElementById('cName').value.trim();
+  if(!name){ alert('请输入客户名称'); return; }
+  const plan = document.getElementById('cPlan').value;
+  const days = Math.max(1, parseInt(document.getElementById('cDays').value)||365);
+  // V6.61 加固：uid 必须全局唯一。此前用 customers.length+1 做序号，
+  // 快速连点/同毫秒生成可能撞号 → 新客户会顶掉老客户的授权（严重）。
+  // 现在：取「已用 uid 集合」去重，撞了就换序号重试，最多 50 次。
+  const used = new Set(customers.map(x=>x.uid));
+  let uid = '', seq = 1;
+  for(let i=0;i<50;i++){
+    uid = genCustomerUid(customers.length + seq);
+    if(!used.has(uid)) break;
+    seq++;
+  }
+  if(used.has(uid)){ alert('生成激活码失败，请重试'); return; }
+  const expireAt = addDays(days);
+  const code = buildLicense(uid, expireAt, plan);
+  const link = buildCustomerLink(uid, code);
+  // V6.66 渠道归属（选填）：老流程不填 = 直客，字段留空，与历史数据完全一致
+  const channelId = (document.getElementById('cAgent') || {}).value || '';
+  const priceRaw = (document.getElementById('cPrice') || {}).value || '';
+  const price = Number(priceRaw) || 0;
+  const cust = {id:uid, name, plan, uid, expireAt, code, link, createdAt:fmtDate(new Date()), refunded:false};
+  if(channelId) cust.channelId = channelId;
+  if(price > 0) cust.price = price;
+  customers.push(cust);
+  // V6.66 关键：先把客户落到本地并渲染，再做云端登记/渠道记账。
+  // 这样即使云端或渠道接口抖动，客户也已经在列表里、不会"建了却看不见"。
+  save();
+  document.getElementById('cName').value='';
+  if(document.getElementById('cPrice')) document.getElementById('cPrice').value='';
+  render();
+  // 云端登记（配置后）
+  const okCloud = await issueToCloud(cust);
+  // V6.66 自动为归属渠道记一笔首年返点（服务端按渠道费率现算，不信任前端金额）
+  if(channelId && price > 0){
+    const ar = await agentsReq({ action:'addDeal', agentId:channelId, customer:name, price:price, custUid:uid, isRenew:false });
+    if(ar && ar.ok){
+      const ag = agentById(channelId);
+      Toast('已为渠道「' + (ag?ag.name:'') + '」记首年返点 ' + money(ar.fee) + '（' + ar.rate + '%）');
+    } else {
+      alert('⚠️ 客户已生成，但渠道返点记账失败：' + ((ar&&ar.reason)||'网络异常') + '\n请到「渠道管理」手动补录。');
+    }
+    loadAgents();
+  }
+  if(okCloud) copyDeliver(uid);
+  else alert('⚠️ 云端登记失败，请检查云端防护配置');
+}
+
+function copyDeliver(uid){
+  const c = customers.find(x=>x.uid===uid); if(!c) return;
+  /* V7.9.2 交付话术重写：原来的版本有两个真问题 ——
+     ① 台账里 link 为空时（手工建/导入的客户），话术里"专属链接"后面是空白，
+        客户拿到一串没有链接的消息，只能回来问；
+     ② 只写"打开链接 → 输入激活码"，没告诉他进去先干什么，第一屏就卡住。
+     现在：链接缺了就地补、把"第一步做什么"写死、售后入口带上。 */
+  const _base = location.origin + location.pathname.replace(/[^/]*$/, '');
+  /* 台账里可能存的是相对路径（手工补录/旧数据），发出去客户点不开 —— 统一补成绝对地址 */
+  let _link = String(c.link || '').trim();
+  if(!_link || !/^https?:\/\//i.test(_link)){
+    _link = _base + (_link ? _link.replace(/^\.?\//,'') : ('index.html?uid=' + c.uid + '&new=1&code=' + encodeURIComponent(c.code)));
+  }
+  _link = withSharecode(_link);   // V7.12.2 旧台账里存的裸链接 / 缺码链接，发出去前统一补码
+  const _wx = (function(){ try{ return (typeof getContactInfo==='function' && getContactInfo().wechat) || 'R26184352Y'; }catch(e){ return 'R26184352Y'; } })();
+  const _days = (function(){ try{ return daysLeft(c.expireAt); }catch(e){ return 0; } })();
+  const txt = [
+    '【Crazy Friday · 小红书 AI 运营工作台 · 开通通知】',
+    '',
+    '账号：' + c.name,
+    '有效期：' + c.expireAt + (_days > 0 ? ('（' + _days + ' 天）') : ''),
+    '',
+    /* V7.9.4：话术里不再出现激活码。
+       原因：客户手上同时有「链接」和「一长串码」时，一定会以为要先填码，
+       然后发现链接点开就能用，双方都尴尬。码只作卖家后台留档（列表里有
+       「复制激活码」按钮），客户真需要时再单独发。 */
+    '一、开通链接（点开就能用，不用填任何东西）',
+    _link,
+    '',
+    '二、开始用（三步）',
+    '1. 点上面链接，等 3 秒进入工作台（第一次进去就已经是会员，不用再激活）',
+    '2. 进左侧「经营驾驶舱」，把小红书后台数据页截图上传，数字会自动识别',
+    '3. 按它给出的诊断和这周选题，发出第一篇',
+    '',
+    '三、几个说明',
+    '· 手机端：用手机浏览器打开，菜单里选「添加到主屏幕」，以后像 App 一样全屏打开',
+    '· 别在微信里点开用：微信内和手机浏览器是两套存储，数据不互通',
+    '· 换电脑或清了浏览器缓存：重新点这个链接即可，数据会自动恢复',
+    '· 链接仅限本人使用，请不要转发',
+    '· 如果哪天提示要激活码，跟我说一声，我给你一串',
+    '',
+    '有任何问题直接找我：' + _wx
+  ].join('\n');
+  copyText2(txt);
+  alert('客户已生成！交付话术已复制，直接粘贴发给客户即可。\n\n' + txt);
+}
+function copyText2(t){
+  if(navigator.clipboard){ navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t)); }
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function extendDays(uid){
+  const c = customers.find(x=>x.uid===uid); if(!c) return;
+  const d = prompt('延长多少天？', '30');
+  if(!d) return;
+  const add = parseInt(d)||0;
+  if(add<=0){ alert('请输入大于 0 的天数'); return; }
+  const base = Math.max(daysLeft(c.expireAt), 0);
+  c.expireAt = addDays(base + add);
+  c.code = buildLicense(c.uid, c.expireAt, c.plan);
+  save(); render(); alert('已延长 '+add+' 天，新到期日：'+c.expireAt+'，新激活码已更新');
+}
+async function setExpired(uid){
+  const c = customers.find(x=>x.uid===uid); if(!c) return;
+  if(!confirm('确认停用「'+c.name+'」？客户打开后将立即被锁定（数据保留）。')) return;
+  await revokeInCloud(c);
+  c.expireAt = addDays(-1);
+  c.code = buildLicense(c.uid, c.expireAt, c.plan);
+  save(); render(); alert('已停用并云端吊销。客户下次打开立即锁定，数据保留。');
+}
+async function reEnable(uid){
+  const c = customers.find(x=>x.uid===uid); if(!c) return;
+  const d = prompt('重新启用，到期日期？（格式 2027-08-26）', addDays(365));
+  if(!d) return;
+  c.expireAt = d;
+  c.code = buildLicense(c.uid, c.expireAt, c.plan);
+  await unrevokeInCloud(c);
+  save(); render(); alert('已重新启用，新到期日：'+d+'，新激活码已更新');
+}
+/* ===== 退货登记（软删除）：客户记录永久保留，可随时恢复 ===== */
+function refundCustomer(uid){
+  const c = customers.find(x=>x.uid===uid); if(!c) return;
+  if(!confirm('确认登记「'+c.name+'」退货？\n\n客户记录将永久保留（不会丢失），可在「已退货」中随时查看或恢复。\n客户设备上的数据不受影响。')) return;
+  c.refunded = true;
+  c.refundedAt = fmtDate(new Date());
+  save(); render();
+  alert('已登记退货 ✅\n记录已永久保留，可在「已退货」筛选下查看，也可随时恢复。');
+}
+function restoreCustomer(uid){
+  const c = customers.find(x=>x.uid===uid); if(!c) return;
+  c.refunded = false; delete c.refundedAt;
+  save(); render();
+  alert('已恢复「'+c.name+'」为正常客户。');
+}
+function setFilter(f){
+  custFilter = f;
+  syncFilterTabs();
+  render();
+}
+function syncFilterTabs(){
+  document.querySelectorAll('.cf-tab').forEach(el=>el.classList.toggle('active', el.dataset.f===custFilter));
+}
+function filteredCustomers(){
+  return customers.filter(c=>{
+    if(c.refunded) return custFilter==='all' || custFilter==='refunded';
+    const dl = daysLeft(c.expireAt);
+    if(custFilter==='active') return dl>0;
+    if(custFilter==='inactive') return dl<=0;
+    return true;
+  });
+}
+function copyLink(uid){ const c=customers.find(x=>x.uid===uid); if(c) copyText2(withSharecode(c.link)); }
+function copyCode(uid){ const c=customers.find(x=>x.uid===uid); if(c) copyText2(c.code); }
+function exportCsv(){
+  if(!customers.length){ alert('还没有客户'); return; }
+  const rows = [['名称','套餐','UID','开通日','到期日','已用天数','最近活跃(云端)','状态','退货日期','激活码','链接','创建时间']];
+  customers.forEach(c=>{
+    const u = usageInfo(c);
+    const state = c.refunded ? '已退货' : (c.revoked ? '已作废' : (daysLeft(c.expireAt)<=0 ? '已到期/停用' : '生效中'));
+    rows.push([c.name,c.plan,c.uid,c.createdAt,c.expireAt,u.elapsed+'天',u.lastSeen||'',state,c.refundedAt||'',c.code,c.link,c.createdAt]);
+  });
+  const csv = '\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='CrazyFriday_客户名单.csv'; a.click();
+}
+function openLinkToWorkbench(){
+  location.href = (CF_P && CF_P !== 'xhs') ? ('p-home.html?p=' + encodeURIComponent(CF_P)) : 'index.html';
+}
+
+/* ===== V6.14 多产品：客户专属链接 =====
+ * 小红书（无 p）→ index.html?uid=xxx（与之前完全一致）
+ * 其它产品 → p-home.html?p=<产品ID>&uid=xxx（产品壳入口，后续可替换为产品专属页面）
+ *
+ * V6.68 重要修复：链接现在**自带激活码**（&code=）。
+ * 在此之前链接里只有 uid，客户点开先撞上一个「请输入激活码」的门，
+ * 得回去翻聊天记录找那串 CF-XXXX 再复制粘贴 —— 体检发现 44% 的客户
+ * 开通后从未打开过，根因就在这里：不是不想用，是第一步就进不去。
+ * 现在客户点开链接即自动激活、直接进工作台。
+ * 安全：激活码本就是同一条消息里发给客户本人的；「一码一机」机制不变，
+ * 链接被转发到别人设备上也激活不了。 */
+function buildCustomerLink(uid, code){
+  const base = location.origin + location.pathname.replace(/[^/]*$/,'');
+  // V6.55 &new=1：标记为「新客户开通链接」。客户端据此以链接身份进入、跳过设备找回，
+  // 避免卖家在常用浏览器上给新客户开通时被认成上一个客户（串号/看不到激活门）。
+  let link;
+  if(CF_P && CF_P !== 'xhs'){
+    link = base + 'p-home.html?p=' + encodeURIComponent(CF_P) + '&uid=' + uid + '&new=1';
+  }else{
+    link = base + 'index.html?uid=' + uid + '&new=1';
+  }
+  // V6.68：把激活码带进链接，客户点开即自动激活
+  const _c = String(code || '').trim();
+  if(_c) link += '&code=' + encodeURIComponent(_c);
+  let api = DEFAULT_API || '';
+  try{
+    const cfg = getCloudCfg();
+    if(cfg && cfg.api) api = cfg.api;
+  }catch(e){}
+  if(api && /^https?:\/\//i.test(api) && api.replace(/\/$/,'') !== location.origin.replace(/\/$/,'')){
+    link += '&cloud=' + encodeURIComponent(api.replace(/\/$/,''));
+  }
+  return withSharecode(link);
+}
+
+function render(){
+  const stat = document.getElementById('statBox');
+  /* V7.9.3：加上 revoked 判断。以前作废的码也算「生效中」，
+     实测 15 条记录里 3 条早已作废，卖家以为有 15 个客户在续费池里。 */
+  const live = customers.filter(c=>!c.refunded && !c.revoked);
+  const active = live.filter(c=>daysLeft(c.expireAt)>0).length;
+  const expiring = live.filter(c=>daysLeft(c.expireAt)>0 && daysLeft(c.expireAt)<=30).length;
+  const expired = live.filter(c=>daysLeft(c.expireAt)<=0).length;
+  const refunded = customers.filter(c=>c.refunded).length;
+  const revoked = customers.filter(c=>c.revoked && !c.refunded).length;
+  stat.innerHTML = `
+    <div class="st-card"><div class="st-num">${customers.length}</div><div class="st-label">累计客户（永久保留）</div></div>
+    <div class="st-card"><div class="st-num" style="color:var(--green)">${active}</div><div class="st-label">生效中</div></div>
+    <div class="st-card"><div class="st-num" style="color:var(--orange)">${expiring}</div><div class="st-label">30 天内到期</div></div>
+    <div class="st-card"><div class="st-num" style="color:var(--red)">${expired}</div><div class="st-label">已到期</div></div>
+    <div class="st-card"><div class="st-num" style="color:var(--text3)">${revoked}</div><div class="st-label">已作废（不算客户）</div></div>
+    <div class="st-card"><div class="st-num" style="color:var(--text3)">${refunded}</div><div class="st-label">已退货（留档）</div></div>`;
+
+  const box = document.getElementById('tableBox');
+  const list = filteredCustomers();
+  document.getElementById('countLabel').textContent = '共 ' + customers.length + ' 位 · 显示 ' + list.length + ' 位';
+  if(!customers.length){
+    box.innerHTML = '<div class="empty">还没有客户，先在左侧添加第一位客户 🎉</div>';
+    return;
+  }
+  if(!list.length){
+    box.innerHTML = '<div class="empty">当前筛选下没有客户</div>';
+    return;
+  }
+  const rows = [...list].reverse().map(c=>{
+    const dl = daysLeft(c.expireAt);
+    const u = usageInfo(c);
+    let tag;
+    if(c.refunded) tag = '<span class="tag refund">已退货</span>';
+    else if(c.revoked) tag = '<span class="tag exp" title="这个激活码已被停用，客户打不开">已作废</span>';
+    else if(dl<=0) tag = '<span class="tag exp">已到期</span>';
+    else if(dl<=30) tag = '<span class="tag warn">剩 '+dl+' 天</span>';
+    else tag = '<span class="tag ok">剩 '+dl+' 天</span>';
+    const lastSeenHtml = c.refunded ? '<span style="color:var(--text3)">已留档</span>'
+      : u.cloud ? ('最近活跃 <b>'+u.lastSeen+'</b>') : '<span style="color:var(--text3)">未上报</span>';
+    // V6.66 渠道归属（老客户无该字段 → 显示「直客」，与历史表现一致）
+    const chId = c.channelId || c.agentId;
+    const ag = chId ? agentById(chId) : null;
+    const agentHtml = chId
+      ? '<span class="tag year">' + esc(ag ? ag.name : '渠道已删除') + '</span>'
+      : '<span style="color:var(--text3)">直客</span>';
+    const useHtml = '<div style="font-size:11.5px;color:var(--text2);line-height:1.7">已用 <b style="color:var(--text);font-size:13px">'+u.elapsed+'</b> 天' +
+      (u.cloud && u.active ? ' <span style="color:var(--text3)">· 活跃 '+u.active+' 天</span>' : '') +
+      '<br>'+lastSeenHtml+'</div>';
+    return `<tr class="${c.refunded?'row-refund':''}">
+      <td><b>${c.name}</b>${c.refunded?' <span style="font-size:10px;color:var(--text3)">('+c.refundedAt+')</span>':''}<br><span class="tag ${c.plan==='尊享版'?'pro':'year'}">${c.plan}</span></td>
+      <td class="mono">${c.uid}</td>
+      <td>${agentHtml}</td>
+      <td>${c.expireAt}<br>${tag}</td>
+      <td>${useHtml}</td>
+      <td class="mono">${c.code}</td>
+      <td><div class="link-row"><span class="mono" style="max-width:180px;overflow:hidden;text-overflow:ellipsis">${esc(withSharecode(c.link))}</span></div></td>
+      <td>${getCloudCfg()?'<span class="tag ok">云</span>':''}<div class="row-actions" style="margin-top:4px">
+        <button class="mini-btn" onclick="copyLink('${c.uid}')">复制链接</button>
+        <button class="mini-btn" onclick="copyCode('${c.uid}')">复制激活码</button>
+        <button class="mini-btn" onclick="copyDeliver('${c.uid}')">交付话术</button>
+        ${c.refunded
+          ? '<button class="mini-btn" style="color:var(--green)" onclick="restoreCustomer(\''+c.uid+'\')">恢复客户</button>'
+          : '<button class="mini-btn" onclick="extendDays(\''+c.uid+'\')">延长</button>'+
+            '<button class="mini-btn" onclick="setExpired(\''+c.uid+'\')">停用</button>'+
+            '<button class="mini-btn" onclick="reEnable(\''+c.uid+'\')">重启</button>'+
+            '<button class="mini-btn danger" onclick="refundCustomer(\''+c.uid+'\')">退货</button>'}
+      </div></td>
+    </tr>`;
+  }).join('');
+  box.innerHTML = `<div class="cf-tabs">
+      <span class="cf-tab ${custFilter==='all'?'active':''}" data-f="all" onclick="setFilter('all')">全部</span>
+      <span class="cf-tab ${custFilter==='active'?'active':''}" data-f="active" onclick="setFilter('active')">生效中</span>
+      <span class="cf-tab ${custFilter==='inactive'?'active':''}" data-f="inactive" onclick="setFilter('inactive')">停用/到期</span>
+      <span class="cf-tab ${custFilter==='refunded'?'active':''}" data-f="refunded" onclick="setFilter('refunded')">已退货</span>
+    </div>
+    <table>
+    <tr><th>客户</th><th>UID</th><th>渠道</th><th>到期</th><th>使用时长</th><th>激活码</th><th>专属链接</th><th>操作</th></tr>
+    ${rows}
+  </table>`;
+}
+/* =====================================================================
+ * V6.66 渠道管理（客户归属 + 首年/续费双费率返点）
+ * ---------------------------------------------------------------------
+ * 与 V6.65「代理（分销）」的区别：
+ *  - 渠道不申报，客户由卖家建号时直接归属（channelId）
+ *  - 双费率：首年 rateFirst（默认 40%）/ 续费 rateRenew（默认 15%）
+ *  - 渠道端只读，无发码权
+ *  1) agents.json 存服务端，换设备可见
+ *  2) 密钥不落 localStorage，创建时展示一次，之后只回掩码
+ *  3) 老客户无 channelId/agentId → 一律「直客」，零影响
+ * ===================================================================== */
+/* V6.66 修复：本页此前多处调用 Toast() 但页面从未定义它（既有隐患），
+ * 一旦执行到就抛 ReferenceError，把后面的 render()/save() 一起打断。
+ * 这里补一个轻量 toast（不依赖任何外部库）。 */
+function Toast(msg){
+  try{
+    let el = document.getElementById('cfToast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'cfToast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);' +
+        'background:#1c1c1e;color:#fff;padding:11px 22px;border-radius:12px;font-size:13px;font-weight:600;' +
+        'opacity:0;transition:.25s;pointer-events:none;z-index:9999;max-width:86vw;text-align:center;' +
+        'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';
+      document.body.appendChild(el);
+    }
+    el.textContent = String(msg == null ? '' : msg);
+    el.style.opacity = '1';
+    el.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.style.opacity = '0'; el.style.transform = 'translateX(-50%) translateY(20px)'; }, 2400);
+  }catch(e){ console.warn('[Crazy Friday] toast 失败', e); }
+}
+
+let AGENTS = [];
+let AGENT_DEALS = [];
+
+/* 与既有云端同步逻辑保持一致：密钥存在本地配置里（seller.html 不在服务端存密钥）。
+ * 之前直接引用未定义的 SELLER_SECRET 会抛 ReferenceError，把整个 render() 打断。 */
+function sellerSecret(){
+  try{
+    const cfg = getCloudCfg();
+    if(cfg && cfg.secret) return cfg.secret;
+  }catch(e){}
+  return '';
+}
+
+async function agentsReq(payload){
+  try{
+    const r = await fetch('/api/agents', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(Object.assign({ secret: sellerSecret() }, payload))
+    });
+    return await r.json();
+  }catch(e){ return { ok:false, reason:'网络异常' }; }
+}
+
+async function loadAgents(){
+  const box = document.getElementById('agentList');
+  if(!box) return;
+  const secret = sellerSecret();
+  if(!secret){ box.innerHTML = '<div class="empty">请先在上方「云端防护配置」填入卖家密钥</div>'; return; }
+  try{
+    const r = await fetch('/api/agents?secret=' + encodeURIComponent(secret));
+    const j = await r.json();
+    if(!j.ok){ box.innerHTML = '<div class="empty">加载失败：' + esc(j.reason||'') + '</div>'; return; }
+    AGENTS = j.agents || [];
+    AGENT_DEALS = j.deals || [];
+    renderAgents(j.totalPending || 0);
+  }catch(e){
+    box.innerHTML = '<div class="empty">加载失败，请检查网络</div>';
+  }
+}
+
+function agentById(id){ return AGENTS.find(a => a.id === id); }
+
+function renderAgents(totalPending){
+  const box = document.getElementById('agentList');
+  const pendEl = document.getElementById('agentPending');
+  if(pendEl){
+    pendEl.textContent = AGENTS.length ? ('共 ' + AGENTS.length + ' 个渠道 · 待结 ' + money(totalPending)) : '';
+  }
+  // 同步「归属渠道」下拉
+  const sel = document.getElementById('cAgent');
+  if(sel){
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">— 直客（无渠道）—</option>' +
+      AGENTS.filter(a => a.status === 'active')
+        .map(a => '<option value="' + a.id + '">' + esc(a.name) + '（首年' + a.rateFirst + '% / 续费' + a.rateRenew + '%）</option>').join('');
+    sel.value = cur;
+  }
+
+  if(!AGENTS.length){
+    box.innerHTML = '<div class="empty">还没有渠道 🎉 在上面填入名称即可创建第一个</div>';
+    document.getElementById('agentDeals').innerHTML = '';
+    return;
+  }
+
+  box.innerHTML = AGENTS.map(a => {
+    const paused = a.status === 'paused';
+    return `<div style="border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;${paused?'opacity:.6':''}">
+      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+        <b style="font-size:13.5px">${esc(a.name)}</b>
+        <span class="tag ${paused?'exp':'ok'}">${paused?'已暂停':'生效中'}</span>
+        <span class="tag pro">首年 ${a.rateFirst}%</span>
+        <span class="tag year">续费 ${a.rateRenew}%</span>
+        ${a.contact?'<span style="font-size:11px;color:var(--text3)">'+esc(a.contact)+'</span>':''}
+        <span style="margin-left:auto;font-size:11px;color:var(--text3)" class="mono">${esc(a.id)}</span>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:12px">
+        <span>客户 <b style="font-size:14px">${a.custCount}</b> 位${a.custCount!==a.custActive?'（生效 '+a.custActive+'）':''}</span>
+        <span style="color:var(--text3)">客户付费 <b style="color:var(--text);font-size:14px">${money(a.gmv)}</b></span>
+        <span style="color:var(--orange)">待结 <b style="font-size:14px">${money(a.pendingAmount)}</b></span>
+        <span style="color:var(--green)">已结 <b style="font-size:14px">${money(a.settledAmount)}</b></span>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:5px">
+        返点构成：首年 ${money(a.firstAmount)} · 续费 ${money(a.renewAmount)}
+      </div>
+      <div class="row-actions" style="margin-top:10px">
+        <button class="mini-btn" onclick="copyAgentLink('${a.id}')">复制渠道链接</button>
+        <button class="mini-btn" onclick="showAgentCusts('${a.id}')">客户名单</button>
+        <button class="mini-btn" onclick="showAgentDeals('${a.id}')">返点明细</button>
+        <button class="mini-btn" onclick="addRenewDeal('${a.id}')">📈 记续费</button>
+        <button class="mini-btn" onclick="settleAgent('${a.id}')">结算</button>
+        <button class="mini-btn" onclick="toggleAgent('${a.id}')">${paused?'启用':'暂停'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* 渠道密钥不在服务端明文回传（只给掩码）。
+ * 「复制渠道链接」需先确认，再现场重置密钥（旧链接立即失效）。 */
+async function copyAgentLink(id){
+  const a = agentById(id); if(!a) return;
+  if(!confirm('为安全起见，渠道链接中的密钥每次获取都会重新生成。\n\n生成后【旧链接将立即失效】，需要把新链接发给他。\n\n确定继续？')) return;
+  const j = await agentsReq({ action:'resetKey', id });
+  if(!j.ok){ alert('生成失败：' + (j.reason||'')); return; }
+  const _sc = (typeof sharecodeNow === 'function') ? sharecodeNow() : (new URLSearchParams(location.search).get('sharecode') || '');
+  const link = location.origin + '/agent.html?k=' + encodeURIComponent(j.agent.agentKey) + (_sc ? '&sharecode=' + encodeURIComponent(_sc) : '');
+  copyText2(link);
+  alert('✅ 渠道链接已复制（密钥已重置，请发给 ' + a.name + '）\n\n' +
+    link + '\n\n⚠️ 此链接含渠道身份，请勿发到群里。');
+}
+
+async function toggleAgent(id){
+  const a = agentById(id); if(!a) return;
+  const next = a.status === 'paused' ? 'active' : 'paused';
+  const j = await agentsReq({ action:'update', id, status:next });
+  if(!j.ok){ alert('操作失败：' + (j.reason||'')); return; }
+  Toast(next === 'paused' ? (a.name + ' 已暂停') : (a.name + ' 已启用'));
+  loadAgents();
+}
+
+async function settleAgent(id){
+  const a = agentById(id); if(!a) return;
+  if(a.pendingAmount <= 0){ alert('该渠道没有待结算的返点'); return; }
+  if(!confirm('确认结算 ' + a.name + ' 的 ' + money(a.pendingAmount) +
+    '（' + a.pendingCount + ' 笔）？\n\n结算后这些记录会标记为已结清，请先在微信完成转账。')) return;
+  const j = await agentsReq({ action:'settle', id });
+  if(!j.ok){ alert('结算失败：' + (j.reason||'')); return; }
+  Toast('✅ 已结算 ' + money(j.amount) + '（' + j.count + ' 笔）');
+  loadAgents();
+}
+
+/* 📈 记续费：客户第二年续费后，按续费费率给渠道记一笔 */
+async function addRenewDeal(id){
+  const a = agentById(id); if(!a) return;
+  const name = prompt('续费客户名称：', '');
+  if(name === null) return;
+  /* V6.76 续费默认价按该客户原价带出：老客 299、新客 499，避免手动填错 */
+  let _defPrice = 499;
+  try{
+    const _hit = (typeof customers !== 'undefined' ? customers : []).find(x => x.name === name || x.uid === name);
+    if(_hit && _hit.price) _defPrice = _hit.price;
+    else if(_hit){ _defPrice = 499; }
+  }catch(e){}
+  const priceStr = prompt('客户本次续费实收金额（元）：', String(_defPrice));
+  if(priceStr === null) return;
+  const price = Number(priceStr) || 0;
+  if(price <= 0){ alert('金额必须大于 0'); return; }
+  const j = await agentsReq({ action:'addDeal', agentId:id, customer:name || '未具名客户', price, isRenew:true });
+  if(!j.ok){ alert('记账失败：' + (j.reason||'')); return; }
+  Toast('✅ 已按续费 ' + j.rate + '% 记 ' + money(j.fee));
+  loadAgents();
+}
+
+/* 渠道客户名单（从服务端聚合结果直接读，实时反映 customers.json） */
+function showAgentCusts(id){
+  const a = agentById(id); if(!a) return;
+  const cs = a.customers || [];
+  const today = new Date().toISOString().slice(0,10);
+  document.getElementById('agentDeals').innerHTML =
+    '<div style="font-size:12px;font-weight:700;margin:14px 0 8px">👥 ' + esc(a.name) + ' 的客户名单（' + cs.length + ' 位）</div>' +
+    (cs.length ? '<div class="table-wrap"><table style="min-width:620px"><tr><th>客户</th><th>UID</th><th>开通</th><th>到期</th><th>状态</th><th>实收</th></tr>' +
+      cs.slice().reverse().map(c => {
+        const dl = Math.round((new Date(c.expireAt) - new Date(today)) / 86400000);
+        let st = c.refunded ? '<span class="tag refund">已退货</span>'
+          : (dl <= 0 ? '<span class="tag exp">已到期</span>'
+          : (dl <= 30 ? '<span class="tag warn">剩 ' + dl + ' 天</span>' : '<span class="tag ok">剩 ' + dl + ' 天</span>'));
+        return '<tr><td><b>' + esc(c.name) + '</b>' + (c.renewCount > 0 ? ' <span class="tag year">已续 ' + c.renewCount + '</span>' : '') + '</td>' +
+          '<td class="mono">' + esc(c.uid) + '</td><td>' + esc(c.createdAt) + '</td><td>' + esc(c.expireAt) + '</td>' +
+          '<td>' + st + '</td><td>' + (c.price ? money(c.price) : '<span style="color:var(--text3)">—</span>') + '</td></tr>';
+      }).join('') + '</table></div>'
+    : '<div class="empty">该渠道名下还没有客户</div>');
+}
+
+function showAgentDeals(id){
+  const a = agentById(id); if(!a) return;
+  const mine = AGENT_DEALS.filter(d => d.agentId === id);
+  document.getElementById('agentDeals').innerHTML =
+    '<div style="font-size:12px;font-weight:700;margin:14px 0 8px">📒 ' + esc(a.name) + ' 的返点明细（' + mine.length + ' 笔）</div>' +
+    (mine.length ? '<div class="table-wrap"><table style="min-width:680px"><tr><th>客户</th><th>类型</th><th>实收</th><th>比例</th><th>返点</th><th>日期</th><th>状态</th><th>操作</th></tr>' +
+      mine.slice().reverse().map(d => {
+        let st = d.settled ? '<span class="tag ok">已结算</span>' : '<span class="tag warn">待结算</span>';
+        const acts = d.settled ? '<span style="color:var(--text3);font-size:11px">已结清</span>'
+          : '<button class="mini-btn danger" onclick="rejectDeal(\''+d.id+'\')">驳回</button>';
+        return '<tr><td><b>' + esc(d.customer) + '</b></td>' +
+          '<td>' + (d.isRenew ? '<span class="tag year">续费</span>' : '<span class="tag pro">首年</span>') + '</td>' +
+          '<td>' + money(d.price) + '</td><td>' + d.rate + '%</td>' +
+          '<td style="color:var(--green);font-weight:700">' + money(d.fee) + '</td>' +
+          '<td>' + esc(d.createdAt) + '</td><td>' + st + '</td><td>' + acts + '</td></tr>';
+      }).join('') + '</table></div>'
+    : '<div class="empty">还没有返点记录</div>');
+}
+
+async function rejectDeal(dealId){
+  if(!confirm('驳回这笔返点？（驳回后不计入结算）')) return;
+  const d = AGENT_DEALS.find(x=>x.id===dealId);
+  const j = await agentsReq({ action:'reject', dealId });
+  if(!j.ok){ alert('失败：' + (j.reason||'')); return; }
+  Toast('已驳回'); loadAgents();
+  if(d) setTimeout(function(){ showAgentDeals(d.agentId); }, 300);
+}
+
+async function addAgent(){
+  const name = document.getElementById('agName').value.trim();
+  const rateFirst = document.getElementById('agRate').value;
+  const rateRenew = document.getElementById('agRateRenew').value;
+  const contact = document.getElementById('agContact').value.trim();
+  const msg = document.getElementById('agentMsg');
+  if(!name){ msg.style.color = 'var(--red)'; msg.textContent = '请填写渠道名称'; return; }
+  msg.style.color = 'var(--text3)'; msg.textContent = '创建中…';
+  const j = await agentsReq({ action:'create', name, rateFirst, rateRenew, contact });
+  if(!j.ok){ msg.style.color = 'var(--red)'; msg.textContent = j.reason || '创建失败'; return; }
+  const _sc = (typeof sharecodeNow === 'function') ? sharecodeNow() : (new URLSearchParams(location.search).get('sharecode') || '');
+  const link = location.origin + '/agent.html?k=' + encodeURIComponent(j.agent.agentKey) + (_sc ? '&sharecode=' + encodeURIComponent(_sc) : '');
+  msg.style.color = 'var(--green)'; msg.textContent = '✅ 已创建，渠道链接已复制';
+  copyText2(link);
+  document.getElementById('agName').value = '';
+  document.getElementById('agContact').value = '';
+  alert('🎉 渠道「' + j.agent.name + '」已创建，链接已复制：\n\n' + link +
+    '\n\n首年返点：' + j.agent.rateFirst + '%　续费返点：' + j.agent.rateRenew +
+    '%\n\n⚠️ 这条链接含渠道身份，请单独发给他，不要发群。');
+  loadAgents();
+}
+
+function money(n){ return '¥' + (Math.round(Number(n||0)*100)/100).toLocaleString('zh-CN'); }
+
+/* V6.72：autoSetupCloud 此前只定义、从未调用 —— 导致新浏览器打开后台
+ * 永远显示「未配置云端 / 客户 0」。必须在 render / 拉客户之前先配置。 */
+autoSetupCloud();
+
+render();
+loadAgents();
+renderCloudStatus();
+setTimeout(syncAllToCloud, 600);
+fetchUsage();
+refreshAiStatus();
+// V6.75 打开后台即查一次 AI 余额（之后每 10 分钟自查一次）
+setTimeout(function(){ try{ checkAiBalance('quiet'); }catch(e){} }, 900);
+setInterval(function(){ try{ checkAiBalance('quiet'); }catch(e){} }, 10*60*1000);
+// V6.75 客户健康度
+setTimeout(function(){ try{ loadHealth(); }catch(e){} }, 1200);
+// V7.5 成本看板（钱花在哪 / 还能撑几天）
+setTimeout(function(){ try{ loadAiCost(); }catch(e){}; try{ loadImgState(); }catch(e){} }, 1400);
+setInterval(function(){ try{ loadAiCost(); }catch(e){} }, 5*60*1000);
+setTimeout(detectCloudDiff, 1500);
+healthCheck();
+setInterval(healthCheck, 30000);
+loadRenew();
+setInterval(loadRenew, 60000);
+// V7.8 活跃度雷达
+setTimeout(function(){ try{ loadRevive(); }catch(e){} }, 1600);
+setInterval(function(){ try{ loadRevive(); }catch(e){} }, 10*60*1000);
+</script>
+<div style="text-align:center;margin-top:26px;padding:10px 0 30px;font-size:10px;color:var(--text4);line-height:1.8">
+  Crazy Friday. · 卖家管理端 · 仅限本人使用<br>客户工作数据仅保存在客户本机，本后台无法查看 · <a href="javascript:void(0)" onclick="openLegal()" style="color:inherit;text-decoration:underline;text-underline-offset:2px;opacity:.8">隐私与数据条款</a>
+</div>
+</body>
+</html>

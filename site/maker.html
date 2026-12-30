@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发者主页 — Crazy Friday</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="store">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main>
+      <div class="wrap">
+        <div class="maker-head">
+          <div class="maker-ava">CF</div>
+          <div style="min-width:0">
+            <h1>Crazy Friday <span class="tag green" style="height:22px">官方</span></h1>
+            <p class="bio">做 AI 工作台与可交付系统。自研超脑工坊、造物工坊、AI Store，也接企业定制与门店系统。下面的产品按真实状态标注，内测的写内测，筹备的写筹备。</p>
+            <div class="maker-stats">
+              <div><b>6</b><span>公开产品</span></div>
+              <div><b>3</b><span>已上线</span></div>
+              <div><b>3</b><span>服务类型</span></div>
+              <div><b>2026.03</b><span>首次公开</span></div>
+            </div>
+          </div>
+          <div class="acts">
+            <a class="btn btn-ghost" href="module.html?m=partners">商务合作</a>
+            <a class="btn btn-primary" href="module.html?m=enterprise">发起定制</a>
+          </div>
+        </div>
+
+        <div style="padding:26px 0 64px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+            <div class="chips" id="mTabs">
+              <button class="chip on" data-t="all">全部</button>
+              <button class="chip" data-t="product">产品</button>
+              <button class="chip" data-t="service">服务</button>
+              <button class="chip" data-t="case">作品与案例</button>
+            </div>
+            <span style="margin-left:auto;font-size:11.5px;color:var(--ink-3)">官方身份由平台账号权限确定，不代表客户效果认证</span>
+          </div>
+          <div class="plist" id="mList"></div>
+          <div id="mCases" style="display:none;margin-top:6px">
+            <div class="results" style="grid-template-columns:repeat(3,1fr)" id="caseGrid"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const official = PRODUCTS.filter(p => p.ownership === 'official');
+  let tab = 'all';
+
+  function draw(){
+    const host = $('#mList');
+    let arr = official;
+    if(tab === 'product') arr = official.filter(p => p.integration !== 'service');
+    if(tab === 'service') arr = official.filter(p => p.integration === 'service');
+    $('#mCases').style.display = tab === 'case' ? 'block' : 'none';
+    host.style.display = tab === 'case' ? 'none' : 'grid';
+    host.innerHTML = arr.map(productCard).join('');
+    if(!arr.length && tab !== 'case'){
+      host.innerHTML = `<div class="empty" style="grid-column:1/-1"><h4>这个分类还没有公开条目</h4><p>没有内容时不补造产品。</p></div>`;
+    }
+  }
+  $('#mTabs').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    $$('#mTabs .chip').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); tab = b.dataset.t; draw();
+  });
+
+  $('#caseGrid').innerHTML = CASES.map(c => `
+    <a class="rcard" href="module.html?m=cases">
+      <div class="thumb" style="background:linear-gradient(150deg,${c.color}14,#F2F5F3)">
+        <span class="thumb-badge">${c.type}</span>
+        <div class="stage" style="display:grid;place-items:center">
+          <span style="width:46px;height:46px;border-radius:12px;background:${c.color};color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px">${c.mark}</span>
+        </div>
+      </div>
+      <div class="meta">
+        <h3>${c.name}</h3>
+        <div class="desc">${c.line}</div>
+        <div class="foot"><span class="tag" style="height:20px">${c.status}</span><span style="margin-left:auto;color:var(--ink-3)">${c.span}</span></div>
+      </div>
+    </a>`).join('');
+
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# 运行数据（客户台账、授权码、设备、渠道记录）不入库
+data/*
+!data/.gitkeep
+
+node_modules/
+*.log
+.DS_Store
+.env
+.env.*
+*.bak*
+*.tmp

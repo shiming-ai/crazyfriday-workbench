@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发布我的产品 — AI Store</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="store">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main>
+      <div class="wrap">
+        <div class="page-head">
+          <div class="eyebrow">AI Store · 入驻</div>
+          <h1>发布我的产品</h1>
+          <p class="sub">官网、SaaS、工具、AI 应用、行业工作台、技能与模板都可以提交。基础入驻免费，人工审核通过后进入自然榜单。</p>
+        </div>
+
+        <div class="steps" id="steps">
+          <div class="step on" data-s="1"><span class="n">1</span>基本信息</div>
+          <div class="step" data-s="2"><span class="n">2</span>接入方式</div>
+          <div class="step" data-s="3"><span class="n">3</span>声明与提交</div>
+        </div>
+
+        <div class="form-grid">
+          <form id="form" novalidate>
+            <!-- STEP 1 -->
+            <fieldset class="fset" data-step="1" style="border:0;padding:0;margin:0">
+              <div class="field">
+                <label for="f-name">产品名称 <span class="req">*</span></label>
+                <input class="input" id="f-name" placeholder="例如：小野的报名工作台" maxlength="40">
+                <div class="errmsg">填写产品名称，40 字以内</div>
+              </div>
+
+              <div class="field">
+                <label for="f-url">官网或访问地址 <span class="req">*</span></label>
+                <input class="input" id="f-url" placeholder="https://" inputmode="url">
+                <div class="hint">需要是你可以验证归属的域名。提交后我们会用 DNS 或根目录文件两种方式之一核验。</div>
+                <div class="errmsg">填写完整地址，以 http:// 或 https:// 开头</div>
+              </div>
+
+              <div class="field">
+                <label for="f-one">一句话说明它解决什么问题 <span class="req">*</span></label>
+                <input class="input" id="f-one" placeholder="例如：让活动报名从收集到汇总只用一套表" maxlength="60">
+                <div class="hint"><span id="oneCount">0</span>/60 · 不要写“最强”“第一”，写具体动作。</div>
+                <div class="errmsg">用一句具体的话说明用途</div>
+              </div>
+
+              <div class="field">
+                <label>分类 <span class="req">*</span></label>
+                <div class="chips" id="catPick">
+                  <button type="button" class="chip" data-v="办公与研究">办公与研究</button>
+                  <button type="button" class="chip" data-v="图片与设计">图片与设计</button>
+                  <button type="button" class="chip" data-v="视频与音乐">视频与音乐</button>
+                  <button type="button" class="chip" data-v="开发与自动化">开发与自动化</button>
+                  <button type="button" class="chip" data-v="内容与运营">内容与运营</button>
+                  <button type="button" class="chip" data-v="企业与门店">企业与门店</button>
+                </div>
+                <div class="errmsg">选择至少一个分类</div>
+              </div>
+
+              <div class="field">
+                <label for="f-desc">详细介绍</label>
+                <textarea class="textarea" id="f-desc" placeholder="它适合谁、能完成什么、有哪些限制。写清楚限制反而更容易通过审核。" maxlength="600"></textarea>
+                <div class="hint"><span id="descCount">0</span>/600</div>
+              </div>
+            </fieldset>
+
+            <!-- STEP 2 -->
+            <fieldset class="fset" data-step="2" style="display:none;border:0;padding:0;margin:0">
+              <div class="field">
+                <label>用户怎么用你的产品 <span class="req">*</span></label>
+                <div class="radio-row" id="modePick">
+                  <label class="radio on"><input type="radio" name="mode" value="native" checked>
+                    <span><b>平台原生</b><span>在 Crazy Friday 内直接打开使用，需要提供接口或嵌入方案。</span></span></label>
+                  <label class="radio"><input type="radio" name="mode" value="external">
+                    <span><b>站外官网</b><span>点击后跳转你的官网。最快通过审核，但账号与计费在你那边。</span></span></label>
+                  <label class="radio"><input type="radio" name="mode" value="service">
+                    <span><b>人工服务</b><span>咨询、定制、交付类。用预约或联系动作，不伪装成一键安装。</span></span></label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-price">价格模式 <span class="req">*</span></label>
+                <select class="select" id="f-price">
+                  <option value="">请选择</option>
+                  <option>免费</option>
+                  <option>免费 + 付费升级</option>
+                  <option>订阅制</option>
+                  <option>按次 / 按量计费</option>
+                  <option>按项目报价</option>
+                  <option>以官网为准</option>
+                </select>
+                <div class="hint">没有可靠价格时选“以官网为准”，不要标免费来吸引点击。</div>
+                <div class="errmsg">选择价格模式</div>
+              </div>
+
+              <div class="field">
+                <label for="f-cover">封面与截图</label>
+                <div class="card" style="border-style:dashed;padding:22px;text-align:center;background:#FCFDFC">
+                  <div style="display:flex;justify-content:center;margin-bottom:8px;color:var(--ink-3)">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8.6M7.6 12.4 12 8l4.4 4.4"/><path d="M4.4 4.6h15.2"/></svg>
+                  </div>
+                  <div style="font-size:12.5px;font-weight:600">拖入图片，或点击选择</div>
+                  <div style="font-size:11.5px;color:var(--ink-3);margin-top:3px">PNG / JPG，单张不超过 5MB，最多 5 张</div>
+                  <div style="font-size:11px;color:var(--ink-4);margin-top:8px">演示环境不会真实上传</div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-tags">标签</label>
+                <input class="input" id="f-tags" placeholder="用逗号分隔，最多 5 个，例如：表单, 报名, 导出">
+              </div>
+            </fieldset>
+
+            <!-- STEP 3 -->
+            <fieldset class="fset" data-step="3" style="display:none;border:0;padding:0;margin:0">
+              <div class="field">
+                <label for="f-data">数据处理说明 <span class="req">*</span></label>
+                <textarea class="textarea" id="f-data" placeholder="用户数据存在哪里、是否用于训练、如何删除。这一项会公开展示。" style="min-height:80px"></textarea>
+                <div class="errmsg">简要说明数据处理方式</div>
+              </div>
+
+              <div class="field">
+                <label for="f-mail">联系邮箱 <span class="req">*</span></label>
+                <input class="input" id="f-mail" placeholder="用于审核结果与补资料通知，不公开展示">
+                <div class="errmsg">填写有效邮箱</div>
+              </div>
+
+              <div class="field" style="display:flex;flex-direction:column;gap:11px">
+                <label class="check"><input type="checkbox" id="c1">
+                  <span>我确认对该产品有提交与展示的权利，素材可公开使用。客户项目已做脱敏或取得许可。</span></label>
+                <label class="check"><input type="checkbox" id="c2">
+                  <span>我理解入驻不等于平台认证或质量保证，也不代表平台代收款、统一积分。</span></label>
+                <label class="check"><input type="checkbox" id="c3">
+                  <span>我同意审核规则：草稿 → 待审核 → 补资料 / 驳回 / 通过 → 公开，修订需重新审核。</span></label>
+                <div class="errmsg" id="agreeErr" style="display:none">三项都需要勾选</div>
+              </div>
+
+              <div style="display:flex;gap:9px;margin-top:4px;flex-wrap:wrap">
+                <button type="button" class="btn btn-ghost" id="backBtn2">上一步</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">提交审核</button>
+                <button type="button" class="btn btn-quiet" id="draftBtn">存为草稿</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside style="display:flex;flex-direction:column;gap:12px">
+            <div class="aside-card">
+              <h4>审核会看什么</h4>
+              <ol>
+                <li>地址能打开，且你能证明域名归属。</li>
+                <li>一句话说清了用途，不是“赋能一切”。</li>
+                <li>价格与接入方式与实际一致。</li>
+                <li>限制写清楚了，没有夸大效果。</li>
+                <li>客户素材已脱敏或取得许可。</li>
+              </ol>
+            </div>
+            <div class="aside-card" style="background:#fff">
+              <h4>时间与状态</h4>
+              <div class="kv"><span>人工初审</span><b>1–3 个工作日</b></div>
+              <div class="kv"><span>基础入驻</span><b>免费</b></div>
+              <div class="kv"><span>域名核验</span><b>DNS / 文件二选一</b></div>
+              <div class="kv"><span>公开前</span><b>需你确认版本</b></div>
+              <div style="font-size:11px;color:var(--ink-4);margin-top:9px;line-height:1.55">推广位是单独服务，需素材审核与付款核验，不影响自然排名。</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  let step = 1;
+  const DRAFT_KEY = 'cf_listing_draft';
+
+  const one = $('#f-one'), desc = $('#f-desc');
+  one.addEventListener('input', () => $('#oneCount').textContent = one.value.length);
+  desc.addEventListener('input', () => $('#descCount').textContent = desc.value.length);
+
+  // 分类多选
+  let cats = [];
+  $('#catPick').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    b.classList.toggle('on');
+    cats = $$('#catPick .chip.on').map(x => x.dataset.v);
+  });
+
+  // 接入方式
+  $$('#modePick .radio').forEach(r => r.addEventListener('click', () => {
+    $$('#modePick .radio').forEach(x => x.classList.remove('on'));
+    r.classList.add('on');
+  }));
+
+  function go(n){
+    step = n;
+    $$('#form fieldset').forEach(f => f.style.display = (+f.dataset.step === n) ? 'flex' : 'none');
+    $$('#steps .step').forEach(s => {
+      const i = +s.dataset.s;
+      s.classList.toggle('on', i === n);
+      s.classList.toggle('done', i < n);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function mark(id, ok){
+    const el = $('#'+id), f = el.closest('.field');
+    el.classList.toggle('err', !ok);
+    f && f.classList.toggle('invalid', !ok);
+    return ok;
+  }
+
+  function valid1(){
+    let ok = true;
+    ok = mark('f-name', $('#f-name').value.trim().length >= 2) && ok;
+    ok = mark('f-url', /^https?:\/\/.+/.test($('#f-url').value.trim())) && ok;
+    ok = mark('f-one', $('#f-one').value.trim().length >= 6) && ok;
+    const catOk = cats.length > 0;
+    $('#catPick').closest('.field').classList.toggle('invalid', !catOk);
+    ok = ok && catOk;
+    return ok;
+  }
+  function valid2(){
+    let ok = true;
+    ok = mark('f-price', !!$('#f-price').value) && ok;
+    return ok;
+  }
+  function valid3(){
+    let ok = true;
+    ok = mark('f-data', $('#f-data').value.trim().length >= 8) && ok;
+    ok = mark('f-mail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-mail').value.trim())) && ok;
+    const agree = $('#c1').checked && $('#c2').checked && $('#c3').checked;
+    $('#agreeErr').style.display = agree ? 'none' : 'block';
+    return ok && agree;
+  }
+
+  // 第一步提交（表单里只有一个 submit，用于最后一步；这里给第 1、2 步加自动前进）
+  $('#form').addEventListener('keydown', e => {
+    if(e.key === 'Enter' && e.target.tagName !== 'TEXTAREA'){
+      e.preventDefault();
+      if(step === 1 && valid1()) go(2);
+      else if(step === 2 && valid2()) go(3);
+    }
+  });
+
+  // 动态插入"下一步"
+  $$('#form fieldset').forEach(f => {
+    const n = +f.dataset.step;
+    if(n < 3){
+      const btn = document.createElement('div');
+      btn.style.cssText = 'display:flex;gap:9px;margin-top:4px';
+      btn.innerHTML = `<button type="button" class="btn btn-primary">下一步</button>` +
+        (n === 2 ? `<button type="button" class="btn btn-ghost" data-back>上一步</button>` : '');
+      f.appendChild(btn);
+      btn.querySelector('.btn-primary').addEventListener('click', () => {
+        if(n === 1 && valid1()) go(2);
+        if(n === 2 && valid2()) go(3);
+      });
+      const back = btn.querySelector('[data-back]');
+      back && back.addEventListener('click', () => go(1));
+    }
+  });
+
+  $('#backBtn2').addEventListener('click', () => go(2));
+
+  // 草稿
+  function collect(){
+    return {
+      name:$('#f-name').value, url:$('#f-url').value, one:$('#f-one').value,
+      desc:$('#f-desc').value, cats, mode:($('input[name=mode]:checked')||{}).value,
+      price:$('#f-price').value, tags:$('#f-tags').value, data:$('#f-data').value, mail:$('#f-mail').value
+    };
+  }
+  $('#draftBtn').addEventListener('click', () => {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(collect()));
+    toast('草稿已保存在本机浏览器', 'ok');
+  });
+  (function restore(){
+    try{
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if(!d) return;
+      $('#f-name').value = d.name||''; $('#f-url').value = d.url||'';
+      $('#f-one').value = d.one||''; $('#f-desc').value = d.desc||'';
+      $('#f-price').value = d.price||''; $('#f-tags').value = d.tags||'';
+      $('#f-data').value = d.data||''; $('#f-mail').value = d.mail||'';
+      cats = d.cats||[];
+      $$('#catPick .chip').forEach(c => c.classList.toggle('on', cats.includes(c.dataset.v)));
+      if(d.mode) $$('#modePick .radio').forEach(r => {
+        const on = r.querySelector('input').value === d.mode;
+        r.classList.toggle('on', on); if(on) r.querySelector('input').checked = true;
+      });
+      $('#oneCount').textContent = one.value.length;
+      $('#descCount').textContent = desc.value.length;
+      toast('已恢复上次草稿');
+    }catch(e){}
+  })();
+
+  // 提交
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!valid3()){ toast('还有必填项没有完成'); return; }
+    const id = 'CF-' + new Date().toISOString().slice(2,10).replace(/-/g,'') + '-' + Math.floor(Math.random()*900+100);
+    localStorage.removeItem(DRAFT_KEY);
+    document.querySelector('.form-grid').innerHTML = `
+      <div style="grid-column:1/-1;max-width:640px">
+        <div class="card card-pad" style="padding:30px">
+          <span class="tag warn" style="height:24px">待审核</span>
+          <h2 style="font-size:22px;letter-spacing:-.03em;margin-top:14px">提交成功，进入人工初审</h2>
+          <p style="color:var(--ink-2);margin-top:8px;line-height:1.7">
+            审核编号 <b style="color:var(--ink)">${id}</b>。结果会发到 ${$('#f-mail') ? '' : ''}你填写的邮箱，通常 1–3 个工作日。
+            需要补资料时状态会变成「补资料」，不会直接驳回。
+          </p>
+          <div style="display:flex;gap:9px;margin-top:20px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="store.html">回到应用广场</a>
+            <a class="btn btn-ghost" href="module.html?m=studio-listings">查看我的入驻</a>
+          </div>
+          <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--ink-3);line-height:1.7">
+            接下来会依次核验：地址可访问 → 域名归属 → 使用体验 → 素材与许可。全部通过后才会公开，公开版本不会被未审修订覆盖。
+          </div>
+        </div>
+      </div>`;
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

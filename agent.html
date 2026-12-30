@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#121214">
+<meta name="robots" content="noindex,nofollow">
+<title>Crazy Friday. · 渠道中心</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:#f4f4f6;color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:14px;line-height:1.6;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 0 64px}
+
+  /* ============ 顶部：深色品牌头 + 收益主卡 ============ */
+  .top{position:relative;background:#121214;padding:22px 18px 86px;overflow:hidden}
+  .top::before{
+    content:'';position:absolute;left:-90px;top:-120px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,36,66,.42),transparent 66%);filter:blur(6px);
+  }
+  .top::after{
+    content:'';position:absolute;right:-70px;bottom:-90px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,87,120,.22),transparent 68%);
+  }
+  .top .grain{position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+    background-size:16px 16px;pointer-events:none}
+  .brandrow{position:relative;z-index:2;display:flex;align-items:center;gap:9px}
+  .logo{width:30px;height:30px;border-radius:8px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .brandtxt{color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.3px}
+  .brandtxt small{display:block;font-size:9.5px;font-weight:500;letter-spacing:1.6px;color:rgba(255,255,255,.42);margin-top:1px}
+  .lockchip{margin-left:auto;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:10px;font-weight:600;
+    padding:4px 10px;border-radius:20px;white-space:nowrap}
+  .who{position:relative;z-index:2;color:#fff;font-size:25px;font-weight:800;letter-spacing:-.6px;margin-top:18px}
+  .who span{display:block;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:0;margin-top:4px}
+  .ratetags{position:relative;z-index:2;display:flex;gap:7px;margin-top:20px}
+  .rt{font-size:11px;font-weight:800;padding:5px 13px;border-radius:20px;letter-spacing:.2px}
+  .rt.a{background:linear-gradient(135deg,#ff2442,#ff5778);color:#fff;box-shadow:0 3px 10px rgba(255,36,66,.35)}
+  .rt.b{background:rgba(255,255,255,.13);color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.1)}
+
+  /* 悬浮的收益主卡（压在深色头上的白卡） */
+  .earncard{
+    position:relative;z-index:3;margin:-60px 14px 0;background:#fff;border-radius:20px;
+    box-shadow:0 10px 30px rgba(18,18,20,.13),0 2px 6px rgba(18,18,20,.06);
+    padding:18px 18px 16px;border:1px solid rgba(255,255,255,.9);
+  }
+  .earnlabel{font-size:11px;color:var(--text3);font-weight:600;display:flex;align-items:center;gap:5px}
+  .earnlabel .dot{width:6px;height:6px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 0 3px rgba(255,149,0,.15)}
+  .earnbig{font-size:33px;font-weight:800;letter-spacing:-1.2px;margin-top:6px;line-height:1.1;
+    background:linear-gradient(135deg,#ff2442,#ff7a4d);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent}
+  .earnsub{display:flex;align-items:center;gap:14px;margin-top:12px;padding-top:13px;border-top:1px dashed var(--line)}
+  .earnsub .k{flex:1}
+  .earnsub .k .v{font-size:16px;font-weight:800;letter-spacing:-.3px}
+  .earnsub .k .n{font-size:10.5px;color:var(--text3);margin-top:1px}
+  .earnsub .sep{width:1px;height:26px;background:var(--line)}
+
+  /* ============ 内容区 ============ */
+  .body{padding:16px 14px 0}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 13px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .mini .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-size:15px;margin-bottom:9px}
+  .mini .n{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1}
+  .mini .l{font-size:10.5px;color:var(--text3);margin-top:5px;font-weight:500}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);overflow:hidden}
+  .cardhd{padding:15px 17px 12px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line2)}
+  .cardhd .hico{width:28px;height:28px;border-radius:9px;background:var(--redSoft);display:flex;
+    align-items:center;justify-content:center;font-size:14px}
+  .cardhd h3{font-size:13.5px;font-weight:800;margin:0;letter-spacing:-.2px}
+  .cardhd .cnt{margin-left:auto;font-size:10.5px;color:var(--text3);font-weight:600;
+    background:var(--line2);padding:3px 9px;border-radius:20px}
+  .cbody{padding:4px 17px 6px}
+  .hint{font-size:11px;color:var(--text3);line-height:1.75;padding:0 17px 13px}
+
+  .it{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2)}
+  .it:last-child{border-bottom:none}
+  .av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:800;flex-shrink:0;letter-spacing:-.5px}
+  .av.g{background:linear-gradient(135deg,#eafaf1,#d6f4e2);color:#1f9d55}
+  .av.o{background:linear-gradient(135deg,#fff5e6,#ffe9cc);color:#c97a00}
+  .av.r{background:linear-gradient(135deg,#fff4f2,#ffe0da);color:#d43d2a}
+  .av.n{background:var(--line2);color:var(--text3)}
+  .mid{flex:1;min-width:0}
+  .t1{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    display:flex;align-items:center;gap:6px}
+  .t1 b{overflow:hidden;text-overflow:ellipsis}
+  .t2{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.55}
+  .amt{font-size:15px;font-weight:800;color:var(--green);white-space:nowrap;text-align:right;letter-spacing:-.3px;flex-shrink:0}
+  .amt small{display:block;font-size:9.5px;font-weight:600;color:var(--text3);margin-top:3px;letter-spacing:0}
+  .amt.pending{color:var(--orange)}
+
+  .pill{font-size:9.5px;padding:2.5px 8px;border-radius:20px;font-weight:800;display:inline-block;flex-shrink:0}
+  .pill.ok{background:var(--soft-green);color:#1f9d55}
+  .pill.warn{background:var(--soft-orange);color:#c97a00}
+  .pill.off{background:var(--soft-red);color:#d43d2a}
+  .pill.gray{background:var(--line2);color:var(--text3)}
+  .pill.blue{background:var(--soft-blue);color:#0a6fcc}
+  .pill.purple{background:var(--soft-purple);color:#8a3fc4}
+
+  .empty{text-align:center;padding:30px 10px;color:var(--text3)}
+  .empty .ei{font-size:30px;opacity:.32;margin-bottom:9px}
+  .empty .et{font-size:12.5px;line-height:1.85}
+
+  /* 「这是什么」说明卡（V7.12.7 新增） */
+  .wbody{padding:14px 17px 15px}
+  .wlead{font-size:12px;color:var(--text2);line-height:1.9;margin:0 0 12px}
+  .wlead b{color:var(--text);font-weight:800}
+  .steps{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .step{display:flex;align-items:center;gap:10px;background:#f8f8fa;border:1px solid var(--line2);border-radius:12px;padding:9px 11px}
+  .step .sn{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#ff2442,#ff5778);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .step .stx{flex:1;min-width:0}
+  .step .stx b{font-size:12px;display:block;line-height:1.55}
+  .step .stx span{font-size:10.5px;color:var(--text3);line-height:1.55;display:block}
+  .mini-btn{flex-shrink:0;border:1px solid var(--line);background:#fff;color:var(--text2);font-size:10.5px;font-weight:700;padding:6px 11px;border-radius:20px;cursor:pointer;line-height:1.2}
+  .mini-btn:active{background:var(--line2)}
+  .lnk{border-top:1px dashed var(--line);padding-top:4px}
+  .lnkrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .lnk .lk{font-size:10px;color:var(--text3);width:64px;flex-shrink:0;font-weight:600}
+  .lnk code{flex:1;min-width:0;font-size:10px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f2f2f5;padding:5px 8px;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .calc{margin-top:11px;font-size:11px;color:var(--text3);line-height:1.85;background:#fff8ee;border:1px solid #ffe8c7;border-radius:10px;padding:8px 11px}
+  .calc b{color:var(--text2)}
+
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(10px);background:#1b1b1f;color:#fff;font-size:12px;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+
+  /* 提示说明区 */
+  .tips{margin:2px 0 0}
+  .tip{display:flex;gap:11px;padding:13px 15px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;margin-bottom:9px}
+  .tip .ti{font-size:15px;flex-shrink:0;line-height:1.5}
+  .tip .tt{font-size:11.5px;color:var(--text2);line-height:1.85}
+  .tip .tt b{color:var(--text);font-weight:800}
+
+  .foot{text-align:center;font-size:10px;color:var(--text4);margin-top:22px;line-height:2;padding:0 20px}
+
+  /* 拦截页 */
+  .gate{text-align:center;padding:72px 26px}
+  .gate .gi{width:66px;height:66px;border-radius:20px;background:var(--redSoft);display:flex;
+    align-items:center;justify-content:center;font-size:30px;margin:0 auto 18px}
+  .gate .gt{font-size:18px;font-weight:800;margin-bottom:9px;letter-spacing:-.3px}
+  .gate .gs{font-size:13px;color:var(--text3);line-height:1.95}
+  .gate .gs b{color:var(--text2)}
+
+  .skel{background:linear-gradient(90deg,var(--line2) 25%,#f7f7f9 50%,var(--line2) 75%);
+    background-size:200% 100%;animation:sk 1.3s infinite;border-radius:12px}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .fade{animation:fd .45s cubic-bezier(.16,1,.3,1) both}
+  @keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  @media (max-width:360px){
+    .earnbig{font-size:29px}
+    .who{font-size:22px}
+    .grid{gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* =====================================================================
+ * Crazy Friday. 渠道中心（V6.66 / 视觉重做 V6.67）
+ * ---------------------------------------------------------------------
+ * 定位：渠道把【自己的客户】带到平台付费，这里是他的「查账看板」。
+ * 渠道端**纯只读**：看不到发码入口、看不到客户工作数据、看不到其他渠道。
+ * 本次重做只动「看得见的部分」，接口、{me,customers,deals} 契约完全不变。
+ * ===================================================================== */
+var Q = new URLSearchParams(location.search);
+var CH_KEY = Q.get('k') || '';
+var API = location.origin;
+
+var ME = null, CUSTS = [], DEALS = [];
+var PENDING = 0, SETTLED = 0, PENDING_CNT = 0, GMV = 0;
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function money(n){
+  var v = Math.round(Number(n || 0) * 100) / 100;
+  return '¥' + v.toLocaleString('zh-CN', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+}
+var SC_NOW = (function(){
+  try{ var mm=/[?&]sharecode=([^&#]+)/.exec(location.search||''); if(mm) return decodeURIComponent(mm[1]);
+       return ''; }
+  catch(e){ return ''; }
+})();
+var PREF = location.origin + location.pathname.replace(/[^/]*$/, '');
+var DEMO_URL = PREF + '?demo=1&from=lp' + (SC_NOW ? '&sharecode=' + SC_NOW : '');
+var BUY_URL  = PREF + 'buy.html' + (SC_NOW ? '?sharecode=' + SC_NOW : '');
+
+var _tt = null;
+function toast(msg){
+  if(!_tt){ _tt = document.createElement('div'); _tt.className = 'toast'; document.body.appendChild(_tt); }
+  _tt.textContent = msg; _tt.classList.add('on');
+  clearTimeout(_tt._timer);
+  _tt._timer = setTimeout(function(){ _tt.classList.remove('on'); }, 1800);
+}
+function copyText(t){
+  return new Promise(function(res){
+    function fb(x){
+      try{
+        var ta = document.createElement('textarea'); ta.value = x;
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+      }catch(e){ return false; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ res(true); }, function(){ res(fb(t)); });
+    } else { res(fb(t)); }
+  });
+}
+function copyLink(kind){
+  var u = kind === 'demo' ? DEMO_URL : BUY_URL;
+  copyText(u).then(function(ok){
+    toast(ok ? (kind === 'demo' ? '体验链接已复制 ✅' : '购买页链接已复制 ✅') : '复制未成功，请长按链接手动复制');
+  });
+}
+/* 首字头像：中文取首字、英文取首字母 */
+function initials(name){
+  var s = String(name || '').trim();
+  if(!s) return '客';
+  var c = s.replace(/^[A-Za-z0-9]+/, '');
+  return (c || s).slice(0, 1);
+}
+function activeCount(){
+  return CUSTS.filter(function(c){ return !c.refunded && c.daysLeft > 0; }).length;
+}
+function expiringCount(){
+  return CUSTS.filter(function(c){ return !c.refunded && c.daysLeft > 0 && c.daysLeft <= 30; }).length;
+}
+
+function gate(icon, title, sub){
+  document.getElementById('app').innerHTML =
+    '<div class="gate"><div class="gi">' + icon + '</div>' +
+    '<div class="gt">' + title + '</div>' +
+    '<div class="gs">' + sub + '</div></div>';
+}
+
+function skeleton(){
+  document.getElementById('app').innerHTML =
+    '<div class="top"><div class="brandrow"><div class="logo"><img src="icon-192.png" alt="Crazy Friday"></div>' +
+      '<div class="brandtxt">Crazy Friday.<small>CHANNEL CENTER</small></div></div>' +
+      '<div class="who" style="opacity:.25">加载中…</div></div>' +
+    '<div class="earncard"><div class="skel" style="height:12px;width:90px"></div>' +
+      '<div class="skel" style="height:30px;width:160px;margin-top:12px"></div>' +
+      '<div class="skel" style="height:44px;margin-top:16px"></div></div>' +
+    '<div class="body"><div class="grid">' +
+      '<div class="skel" style="height:104px"></div><div class="skel" style="height:104px"></div>' +
+    '</div></div>';
+}
+
+async function api(payload){
+  var r = await fetch(API + '/api/agents/report', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(Object.assign({ key: CH_KEY }, payload))
+  });
+  return await r.json();
+}
+
+function custTag(c){
+  if(c.refunded) return '<span class="pill gray">已退货</span>';
+  if(c.daysLeft <= 0) return '<span class="pill off">已到期</span>';
+  if(c.daysLeft <= 30) return '<span class="pill warn">剩 ' + c.daysLeft + ' 天</span>';
+  return '<span class="pill ok">剩 ' + c.daysLeft + ' 天</span>';
+}
+function custAv(c){
+  if(c.refunded) return '<div class="av n">↩</div>';
+  if(c.daysLeft <= 0) return '<div class="av r">' + esc(initials(c.name)) + '</div>';
+  if(c.daysLeft <= 30) return '<div class="av o">' + esc(initials(c.name)) + '</div>';
+  return '<div class="av g">' + esc(initials(c.name)) + '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+
+  /* ---- 我的客户 ---- */
+  var custHtml = CUSTS.length
+    ? CUSTS.map(function(c){
+        var sub = '开通 ' + esc(c.createdAt || '—') + ' · 到期 ' + esc(c.expireAt || '—');
+        if(c.renewCount > 0) sub += ' · 已续费 ' + c.renewCount + ' 次';
+        return '<div class="it">' + custAv(c) +
+          '<div class="mid"><div class="t1"><b>' + esc(c.name) + '</b>' + custTag(c) + '</div>' +
+          '<div class="t2">' + sub + '</div></div></div>';
+      }).join('')
+    : '<div class="empty"><div class="ei">👥</div><div class="et">还没有客户<br>你在平台开通的客户会自动出现在这里</div></div>';
+
+  /* ---- 返点记录 ---- */
+  var dealHtml = DEALS.length
+    ? DEALS.slice().reverse().map(function(d){
+        var kind = d.isRenew ? '<span class="pill blue">续费</span>' : '<span class="pill purple">首年</span>';
+        var st = d.settled
+          ? '<span class="pill ok">已结</span>'
+          : '<span class="pill warn">待结</span>';
+        return '<div class="it"><div class="av ' + (d.isRenew ? 'o' : 'g') + '" style="font-size:16px">' +
+          (d.isRenew ? '🔄' : '💰') + '</div>' +
+          '<div class="mid"><div class="t1"><b>' + esc(d.customer) + '</b>' + kind + st + '</div>' +
+          '<div class="t2">' + esc(d.createdAt || '—') + ' · 客户付费 ' + money(d.price) +
+          ' · 比例 ' + d.rate + '%</div></div>' +
+          '<div class="amt' + (d.settled ? '' : ' pending') + '">' + money(d.fee) +
+          '<small>' + (d.settled ? '已结算' : '待结算') + '</small></div></div>';
+      }).join('')
+    : '<div class="empty"><div class="ei">📒</div><div class="et">还没有返点记录<br>客户在平台付费后会自动记账</div></div>';
+
+  var expN = expiringCount();
+
+  app.innerHTML =
+    /* ============ 顶部品牌 + 收益主卡 ============ */
+    '<div class="top">' +
+      '<div class="grain"></div>' +
+      '<div class="brandrow">' +
+        '<div class="logo"><img src="icon-192.png" alt="Crazy Friday"></div>' +
+        '<div class="brandtxt">Crazy Friday.<small>CHANNEL CENTER</small></div>' +
+        '<div class="lockchip">🔒 只读看板</div>' +
+      '</div>' +
+      '<div class="who">' + esc(ME.name) +
+        '<span>' + esc(ME.contact || '渠道合作') + ' · 合作关系生效中</span>' +
+      '</div>' +
+      '<div class="ratetags">' +
+        '<span class="rt a">首年 ' + ME.rateFirst + '%</span>' +
+        '<span class="rt b">续费 ' + ME.rateRenew + '%</span>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="earncard fade">' +
+      '<div class="earnlabel"><span class="dot"></span>待结算返点</div>' +
+      '<div class="earnbig">' + money(PENDING) + '</div>' +
+      '<div class="earnsub">' +
+        '<div class="k"><div class="v" style="color:var(--green)">' + money(SETTLED) + '</div>' +
+          '<div class="n">累计已结</div></div>' +
+        '<div class="sep"></div>' +
+        '<div class="k"><div class="v">' + PENDING_CNT + ' 笔</div>' +
+          '<div class="n">待结笔数</div></div>' +
+        '<div class="sep"></div>' +
+        '<div class="k"><div class="v">' + money(GMV) + '</div>' +
+          '<div class="n">客户累计付费</div></div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="body">' +
+      /* ============ 双格速览 ============ */
+      '<div class="grid">' +
+        '<div class="mini"><div class="ic" style="background:var(--soft-blue);color:#0a6fcc">👥</div>' +
+          '<div class="n">' + CUSTS.length + '</div><div class="l">我的客户（全部）</div></div>' +
+        '<div class="mini"><div class="ic" style="background:var(--soft-green);color:#1f9d55">✅</div>' +
+          '<div class="n" style="color:var(--green)">' + activeCount() + '</div>' +
+          '<div class="l">生效中' + (expN ? '（' + expN + ' 位临近到期）' : '') + '</div></div>' +
+      '</div>' +
+
+      /* ============ 这是什么（V7.12.7） ============ */
+      '<div class="card fade">' +
+        '<div class="cardhd"><div class="hico">💡</div><h3>这是什么？</h3>' +
+          '<span class="cnt">30 秒看懂</span></div>' +
+        '<div class="wbody">' +
+          '<div class="wlead">这是 <b>Crazy Friday 小红书 AI 工作台</b> 的<b>渠道合作看板</b>。' +
+            '产品是给小红书博主 / 商家用的 AI 运营工作台：选题、写稿、发布检查、排期、数据复盘、变现，' +
+            '30 个功能页面，电脑手机都能用，数据存在客户自己的设备里。</div>' +
+          '<div class="wlead">你带客户来开通，<b>平台负责收款、开号、交付和售后</b>；' +
+            '你按约定比例拿返点，<b>不用自己收钱、不用管售后</b>。</div>' +
+          '<div class="steps">' +
+            '<div class="step"><span class="sn">1</span><div class="stx"><b>发体验链接，让客户先试</b>' +
+              '<span>点开就是体验版（带演示数据），免费看全部功能</span></div>' +
+              '<button class="mini-btn" onclick="copyLink(\'demo\')">复制</button></div>' +
+            '<div class="step"><span class="sn">2</span><div class="stx"><b>客户要开通 → 发购买页给客户</b>' +
+              '<span>客户在购买页下单，或把客户微信发平台；钱走平台</span></div>' +
+              '<button class="mini-btn" onclick="copyLink(\'buy\')">复制</button></div>' +
+            '<div class="step"><span class="sn">3</span><div class="stx"><b>平台开通后自动入账</b>' +
+              '<span>客户出现在「我的客户」，返点进「返点记录」，按月结算</span></div></div>' +
+          '</div>' +
+          '<div class="lnk">' +
+            '<div class="lnkrow"><span class="lk">体验链接</span><code>' + esc(DEMO_URL) + '</code></div>' +
+            '<div class="lnkrow"><span class="lk">购买 / 开通页</span><code>' + esc(BUY_URL) + '</code></div>' +
+          '</div>' +
+          '<div class="calc">🧮 <b>返点怎么算</b>：客户实付金额 × 你的比例。' +
+            '本渠道：首年 <b>' + ME.rateFirst + '%</b>、续费 <b>' + ME.rateRenew + '%</b>，' +
+            '一笔一笔记在「返点记录」，待结金额在最上面那张卡。</div>' +
+        '</div>' +
+      '</div>' +
+
+      /* ============ 客户 ============ */
+      '<div class="card fade">' +
+        '<div class="cardhd"><div class="hico">👥</div><h3>我的客户</h3>' +
+          '<span class="cnt">共 ' + CUSTS.length + ' 位</span></div>' +
+        '<div class="hint">这些是你在平台开通的客户。临近到期会标 🔔，方便你提醒他们续费。</div>' +
+        '<div class="cbody">' + custHtml + '</div>' +
+      '</div>' +
+
+      /* ============ 返点 ============ */
+      '<div class="card fade">' +
+        '<div class="cardhd"><div class="hico">📒</div><h3>返点记录</h3>' +
+          '<span class="cnt">待结 ' + PENDING_CNT + ' 笔</span></div>' +
+        '<div class="hint">首年按 <b>' + ME.rateFirst + '%</b>、续费按 <b>' + ME.rateRenew + '%</b> 计算，' +
+          '由平台按你的费率自动记账。</div>' +
+        '<div class="cbody">' + dealHtml + '</div>' +
+      '</div>' +
+
+      /* ============ 说明 ============ */
+      '<div class="tips">' +
+        '<div class="tip"><div class="ti">🔒</div><div class="tt"><b>关于权限</b>：本页是<b>只读看板</b>，' +
+          '可随时查看自己带来的客户与返点。客户的激活码、账号内容、运营数据由平台与客户各自保管，此处无法查看。</div></div>' +
+        '<div class="tip"><div class="ti">🧾</div><div class="tt"><b>关于结算</b>：默认<b>按月结算</b>，' +
+          '结算后对应记录会标为「已结」。客户退款会相应扣回。</div></div>' +
+        '<div class="tip"><div class="ti">📌</div><div class="tt"><b>关于归属</b>：客户由平台开通时直接归属你，' +
+          '<b>你不需要提交任何申报</b>。</div></div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="foot">Crazy Friday. · 渠道中心<br>本页仅供授权渠道使用 · 请勿转发</div>';
+}
+
+async function load(){
+  var j = await api({ action: 'list' });
+  if(!j.ok){ gate('🔒', '无法进入', j.reason || '渠道密钥无效'); return; }
+  ME = j.me; CUSTS = j.customers || []; DEALS = j.deals || [];
+  PENDING = j.pendingAmount || 0; SETTLED = j.settledAmount || 0;
+  PENDING_CNT = j.pendingCount || 0; GMV = j.gmv || 0;
+  render();
+}
+
+(function init(){
+  if(!CH_KEY){
+    gate('🔗', '链接不完整',
+      '请使用你的上级发给你的<b>专属渠道链接</b>打开本页。<br>链接里带着 <b>k=</b> 参数。');
+    return;
+  }
+  skeleton();
+  load().catch(function(){
+    gate('📡', '加载失败', '网络似乎不太顺畅，请下拉刷新重试。');
+  });
+})();
+</script>
+</body>
+</html>

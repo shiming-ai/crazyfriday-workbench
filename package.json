@@ -1,0 +1,10 @@
+{
+  "name": "crazy-friday-workbench",
+  "version": "7.12.7",
+  "private": true,
+  "description": "Crazy Friday. 小红书AI运营工作台（静态页面 + 授权 API 一体托管）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

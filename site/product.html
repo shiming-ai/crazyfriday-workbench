@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品详情 — AI Store</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="store">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main>
+      <div class="wrap">
+        <nav class="crumb" aria-label="面包屑">
+          <a href="store.html">AI Store</a>
+          <span>/</span>
+          <span id="crumbCat">产品</span>
+          <span>/</span>
+          <span id="crumbName" style="color:var(--ink-2)"></span>
+        </nav>
+        <div id="pdRoot"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const slug = new URLSearchParams(location.search).get('slug') || 'chaonao';
+  const p = PRODUCTS.find(x => x.slug === slug) || PRODUCTS[0];
+  document.title = p.name + ' — AI Store';
+
+  const actText = p.integration === 'external' ? '访问官网'
+                : p.integration === 'service' ? '发起咨询'
+                : (p.status === 'live' ? '立即使用' : '申请内测');
+
+  const ownerLabel = p.ownership === 'official' ? '平台自营' : '第三方';
+  const intLabel = p.integration === 'external' ? '站外官网' : p.integration === 'service' ? '人工服务' : '平台原生';
+  const statusLabel = p.status === 'live' ? '可用' : p.status === 'beta' ? '内测' : '筹备';
+  const statusCls = p.status === 'live' ? 'green' : p.status === 'beta' ? '' : 'warn';
+
+  const cover = `<div class="pd-cover" style="background:
+      radial-gradient(620px 320px at 22% -6%, ${p.color}2E, transparent 68%),
+      linear-gradient(160deg,#F7F9F8,#EFF3F1)">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px">
+        <div style="width:74px;height:74px;border-radius:18px;background:${p.color};color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;box-shadow:0 16px 40px -12px ${p.color}80">${p.mark}</div>
+        <div style="font-size:19px;font-weight:700;letter-spacing:-.02em">${p.name}</div>
+        <div style="font-size:12px;color:var(--ink-3)">${p.integration==='external'?'站外服务 · 点击后跳转官网':'平台内可直接使用'}</div>
+      </div>
+      <div style="position:absolute;left:16px;bottom:14px;font-size:11px;color:#7C878E;background:rgba(255,255,255,.7);padding:2px 7px;border-radius:5px">封面为产品标识示意，非界面截图</div>
+    </div>`;
+
+  /* 工作台是本平台的旗舰自营产品，详情页直接给一个「真能点的窗口」——
+     访客不用注册、不用跳站，在页面里就能把产品翻一遍。其他产品仍用静态封面。 */
+  const DESK = '/';   // 工作台地址（fix-domain.sh 会替换成绝对地址）
+  const livePreview = p.slug === 'xiaohongshu-desk' ? `
+    <div class="pd-live">
+      <div class="pd-live-chrome">
+        <span class="pd-live-dots"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+        <span class="pd-live-url">${location.host}<span class="pd-live-path">/?demo=1</span></span>
+        <a class="pd-live-fs" href="${DESK}?demo=1" target="_blank" rel="noopener">全屏打开 ↗</a>
+      </div>
+      <div class="pd-live-tabs">
+        <button class="on" data-pg="dashboard">工作台首页</button>
+        <button data-pg="topics">选题雷达</button>
+        <button data-pg="create">AI 创作</button>
+        <button data-pg="schedule">发布计划</button>
+        <button data-pg="analytics">数据复盘</button>
+        <button data-pg="money">变现管理</button>
+        <button data-pg="assets">素材库</button>
+      </div>
+      <div class="pd-live-stage" id="pdStage">
+        <div class="pd-live-scaler" id="pdScaler">
+          <iframe id="pdFrame" title="小红书 AI 运营工作台 · 在线演示" src="${DESK}?demo=1&embed=1"></iframe>
+        </div>
+        <div class="pd-live-veil" id="pdVeil"><span class="sp"></span>正在载入工作台…</div>
+      </div>
+      <div class="pd-live-note"><b>这是真实产品界面，不是截图。</b>　可以直接点侧边栏、翻页面、按 ⌘K 调命令面板。数据为模拟示例，不会写入任何真实账号。</div>
+    </div>` : '';
+
+  $('#crumbCat').textContent = p.cats[0];
+  $('#crumbName').textContent = p.name;
+
+  const similar = PRODUCTS.filter(x => x.slug !== p.slug && x.cats.some(c => p.cats.includes(c))).slice(0,3);
+
+  const headHtml = `
+        <div class="pd-head">
+          <span class="pico" style="background:${p.color};width:56px;height:56px;border-radius:13px;font-size:20px">${p.mark}</span>
+          <div style="min-width:0">
+            <h1>${p.name}</h1>
+            <p class="one">${p.one}</p>
+            <div class="pd-meta">
+              <span class="tag ${p.ownership==='official'?'green':'line'}">${ownerLabel}</span>
+              <span class="tag">${intLabel}</span>
+              <span class="tag ${statusCls}">${statusLabel}</span>
+              ${p.tags.map(t=>`<span class="tag line">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>`;
+
+  $('#pdRoot').innerHTML = `
+    ${livePreview ? `<div class="pd-top">${headHtml}</div>` : ''}
+    ${livePreview}
+    <div class="pd">
+      <div>
+        ${livePreview ? '' : headHtml}
+
+        ${livePreview ? '' : cover}
+
+        <section class="pd-sec">
+          <h2>这是什么</h2>
+          <p class="pd-body">${p.desc}</p>
+        </section>
+
+        <section class="pd-sec">
+          <h2>能做什么</h2>
+          <ul class="pd-list">${p.caps.map(c=>`<li><span class="dot"></span><span>${c}</span></li>`).join('')}</ul>
+        </section>
+
+        <section class="pd-sec">
+          <h2>限制与边界</h2>
+          <ul class="pd-list">${p.limits.map(c=>`<li><span class="dot warn"></span><span>${c}</span></li>`).join('')}</ul>
+        </section>
+
+        <section class="pd-sec">
+          <h2>数据与隐私</h2>
+          <p class="pd-body">${p.data}</p>
+        </section>
+
+        <section class="pd-sec">
+          <h2>开发者</h2>
+          <div class="card card-pad" style="display:flex;align-items:center;gap:13px;max-width:520px">
+            <span class="maker-ava" style="width:44px;height:44px;border-radius:11px;font-size:15px">${p.ownership==='official'?'CF':p.name[0]}</span>
+            <div style="flex:1;min-width:0">
+              <b style="font-size:13.5px">${p.ownership==='official'?'Crazy Friday 官方':p.maker}</b>
+              <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px">${p.ownership==='official'?'平台自营产品与自研能力':'第三方开发者 · 信息由提交方提供'}</div>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="maker.html">查看主页</a>
+          </div>
+        </section>
+
+        ${similar.length ? `<section class="pd-sec">
+          <h2>相似产品</h2>
+          <div class="plist" style="grid-template-columns:repeat(2,1fr)">${similar.map(productCard).join('')}</div>
+        </section>` : ''}
+      </div>
+
+      <aside>
+        <div class="buy-card">
+          <div class="price">${p.price}${/积分|订阅|报价|为准/.test(p.price)?'':'<small> 起</small>'}</div>
+          <div class="note">${p.priceNote}</div>
+          <button class="btn btn-primary btn-block" id="mainAct">${actText}</button>
+          <div class="rows">
+            <div class="r"><span>接入方式</span><b>${intLabel}</b></div>
+            <div class="r"><span>当前状态</span><b>${statusLabel}</b></div>
+            <div class="r"><span>产品归属</span><b>${ownerLabel}</b></div>
+            <div class="r"><span>更新时间</span><b>${p.updated}</b></div>
+          </div>
+          <div class="fine">价格与可用状态可能变化，以官方页面或开通页为准。站外产品不代表平台托管、统一积分或代收款。</div>
+        </div>
+      </aside>
+    </div>`;
+
+  /* 预览窗：切 tab 优先走 postMessage（同源时瞬间切页，不重载），跨域则退回改 src */
+  (function(){
+    const frame = document.getElementById('pdFrame');
+    if(!frame) return;
+    const veil = document.getElementById('pdVeil');
+    const tabs = [].slice.call(document.querySelectorAll('.pd-live-tabs button'));
+    let loaded = false, sameOrigin = false;
+    try{ sameOrigin = new URL(frame.src, location.href).origin === location.origin; }catch(e){}
+    /* 桌面版等比缩放：iframe 内部按 1120px 渲染（工作台在 >900px 才是桌面布局），
+       外层按实际容器宽度缩，这样窗口里看到的是「电脑上的工作台」，不是手机版。 */
+    const stage = document.getElementById('pdStage');
+    const scaler = document.getElementById('pdScaler');
+    const DESIGN_W = 1120, DESIGN_H = 780;
+    function fit(){
+      if(!stage || !scaler) return;
+      const w = stage.clientWidth || 900;
+      if(window.innerWidth <= 860){
+        /* 手机端不缩放：直接给移动版，字看得清、手指点得到 */
+        scaler.style.transform = 'none';
+        scaler.style.width = '100%';
+        scaler.style.height = '100%';
+        frame.style.width = '100%';
+        frame.style.height = '100%';
+        stage.style.height = '560px';
+        return;
+      }
+      const scale = Math.min(1, w / DESIGN_W);
+      scaler.style.transform = 'scale(' + scale + ')';
+      scaler.style.width = DESIGN_W + 'px';
+      scaler.style.height = DESIGN_H + 'px';
+      frame.style.width = DESIGN_W + 'px';
+      frame.style.height = DESIGN_H + 'px';
+      stage.style.height = Math.round(DESIGN_H * scale) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    frame.addEventListener('load', function(){
+      loaded = true;
+      if(veil) veil.classList.add('hide');
+    });
+    setTimeout(function(){ if(veil) veil.classList.add('hide'); }, 9000);
+    tabs.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        tabs.forEach(function(b){ b.classList.toggle('on', b === btn); });
+        const pg = btn.getAttribute('data-pg');
+        if(loaded && sameOrigin){
+          try{ frame.contentWindow.postMessage({ __cfNav: pg }, location.origin); return; }catch(e){}
+        }
+        frame.src = DESK + '?demo=1&embed=1&page=' + pg;
+      });
+    });
+  })();
+
+  $('#mainAct').addEventListener('click', () => {
+    if(p.integration === 'external'){
+      toast('外部链接：' + (p.url||'') + '（演示环境不跳转）');
+    } else if(p.integration === 'service'){
+      location.href = 'module.html?m=enterprise';
+    } else if(p.status === 'live'){
+      location.href = p.route || 'index.html';
+    } else {
+      location.href = 'task.html?demo=' + encodeURIComponent(p.name + ' 内测体验');
+    }
+  });
+})();
+</script>
+</body>
+</html>
